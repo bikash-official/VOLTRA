@@ -87,10 +87,10 @@ export function buildContentSeoMeta(page: ContentPageLike): {
   description: string;
   og_image: string | null;
 } {
-  const rawTitle = (page.seo?.title || page.title || "CoreWave Editorial").trim();
-  const title = rawTitle.includes("CoreWave")
+  const rawTitle = (page.seo?.title || page.title || "VOLTRA Editorial").trim();
+  const title = rawTitle.includes("VOLTRA")
     ? rawTitle
-    : `${rawTitle} | CoreWave Commerce Australia`;
+    : `${rawTitle} | VOLTRA Australia`;
 
   const fallbackDesc = (
     page.excerpt ||
@@ -99,7 +99,7 @@ export function buildContentSeoMeta(page: ContentPageLike): {
       .replace(/\s+/g, " ")
       .trim()
   ).slice(0, 158);
-  const description = (page.seo?.description || fallbackDesc || "CoreWave Commerce Australia hardware insights and guides.").slice(0, 160);
+  const description = (page.seo?.description || fallbackDesc || "VOLTRA Australia hardware insights and guides.").slice(0, 160);
   const og_image = page.seo?.og_image || page.hero_image_url || null;
 
   return { title, description, og_image };

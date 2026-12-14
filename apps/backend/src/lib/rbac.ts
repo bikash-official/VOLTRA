@@ -248,7 +248,7 @@ export const PERMISSION_MATRIX: Record<StaffRole, readonly AdminRouteGroup[]> = 
 const STAFF_ROLE_SET = new Set<string>(STAFF_ROLES);
 
 /**
- * Normalizes a persisted user role value into a canonical CoreWave StaffRole.
+ * Normalizes a persisted user role value into a canonical VOLTRA StaffRole.
  * Legacy CLI-created admins (`"admin"` or unset `metadata.role`) resolve to `"super_admin"`,
  * and legacy `"support"` resolves to `"support_agent"`. Explicit unknown strings fail closed (`null`).
  */

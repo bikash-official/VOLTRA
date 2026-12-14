@@ -38,11 +38,11 @@ const Overview = ({
       {/* Account Greeting Header */}
       <div className="rounded-card border border-border-subtle bg-surface-page p-5 small:p-6 shadow-card-rest flex flex-col tablet:flex-row tablet:items-center justify-between gap-3">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-corewave-cyan-hover font-semibold">
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-voltra-cyan-hover font-semibold">
             {company ? "B2B Corporate Account" : "Customer Dashboard"}
           </p>
           <h1
-            className="text-2xl font-bold text-corewave-graphite mt-0.5"
+            className="text-2xl font-bold text-voltra-dark mt-0.5"
             data-testid="welcome-message"
             data-value={customer?.first_name}
           >
@@ -52,7 +52,7 @@ const Overview = ({
         <div className="text-xs text-text-secondary bg-surface-subtle border border-border-subtle rounded-control px-3 py-2">
           Signed in as:{" "}
           <span
-            className="font-semibold font-mono text-corewave-graphite"
+            className="font-semibold font-mono text-voltra-dark"
             data-testid="customer-email"
             data-value={customer?.email}
           >
@@ -69,17 +69,17 @@ const Overview = ({
               <span className="font-mono uppercase tracking-wider font-semibold">
                 Company Name
               </span>
-              <Buildings className="w-4 h-4 text-corewave-blue" />
+              <Buildings className="w-4 h-4 text-voltra-cyan-text" />
             </div>
             <p
-              className="text-lg font-bold text-corewave-graphite truncate"
+              className="text-lg font-bold text-voltra-dark truncate"
               data-testid="overview-company-name"
             >
               {company.name}
             </p>
             <LocalizedClientLink
               href="/account/company"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-corewave-blue hover:text-corewave-blue-hover rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus w-fit"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-voltra-cyan-text hover:text-voltra-cyan-hover rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus w-fit"
             >
               <span>Manage company</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -91,10 +91,10 @@ const Overview = ({
               <span className="font-mono uppercase tracking-wider font-semibold">
                 Spending Limit
               </span>
-              <ShieldCheck className="w-4 h-4 text-corewave-cyan-hover" />
+              <ShieldCheck className="w-4 h-4 text-voltra-cyan-hover" />
             </div>
             <p
-              className="text-lg font-bold font-mono tabular-nums text-corewave-graphite"
+              className="text-lg font-bold font-mono tabular-nums text-voltra-dark"
               data-testid="overview-spending-limit"
             >
               {formattedSpendingLimit}
@@ -112,7 +112,7 @@ const Overview = ({
               <CheckCircle className="w-4 h-4 text-status-supplier" />
             </div>
             <p
-              className="text-lg font-bold font-mono tabular-nums text-corewave-graphite"
+              className="text-lg font-bold font-mono tabular-nums text-voltra-dark"
               data-testid="overview-pending-approvals"
             >
               {numPendingApprovals}{" "}
@@ -122,7 +122,7 @@ const Overview = ({
             </p>
             <LocalizedClientLink
               href="/account/approvals"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-corewave-blue hover:text-corewave-blue-hover rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus w-fit"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-voltra-cyan-text hover:text-voltra-cyan-hover rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus w-fit"
             >
               <span>Review approvals</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -139,7 +139,7 @@ const Overview = ({
           </h3>
           <div className="flex items-baseline gap-x-2">
             <span
-              className="text-3xl font-bold font-mono tabular-nums text-corewave-graphite"
+              className="text-3xl font-bold font-mono tabular-nums text-voltra-dark"
               data-testid="customer-profile-completion"
               data-value={getProfileCompletion(customer)}
             >
@@ -155,7 +155,7 @@ const Overview = ({
           </h3>
           <div className="flex items-baseline gap-x-2">
             <span
-              className="text-3xl font-bold font-mono tabular-nums text-corewave-graphite"
+              className="text-3xl font-bold font-mono tabular-nums text-voltra-dark"
               data-testid="addresses-count"
               data-value={customer?.addresses?.length || 0}
             >
@@ -168,7 +168,7 @@ const Overview = ({
 
       {/* Recent Orders */}
       <div className="flex flex-col gap-y-3">
-        <Heading level="h3" className="text-lg font-bold text-corewave-graphite">
+        <Heading level="h3" className="text-lg font-bold text-voltra-dark">
           Recent Orders
         </Heading>
         <div className="flex flex-col gap-y-2.5" data-testid="orders-wrapper">
@@ -189,7 +189,7 @@ const Overview = ({
 
       {/* Previously Purchased Hardware */}
       <div className="flex flex-col gap-y-3">
-        <Heading level="h3" className="text-lg font-bold text-corewave-graphite">
+        <Heading level="h3" className="text-lg font-bold text-voltra-dark">
           Previously Purchased Items
         </Heading>
         <div

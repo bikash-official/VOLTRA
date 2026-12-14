@@ -1,4 +1,4 @@
-# CoreWave Commerce — Hybrid AWS + Supabase Postgres/Storage + Upstash Redis Architecture
+# VOLTRA — Hybrid AWS + Supabase Postgres/Storage + Upstash Redis Architecture
 # Managed data plane (RDS & ElastiCache) is replaced by Supabase Postgres + Storage and Upstash Redis.
 # AWS hosts VPC, ECS Fargate, ALB, WAFv2, CloudFront CDN, S3 fallback bucket, Dual-ACM, and Secrets Manager.
 

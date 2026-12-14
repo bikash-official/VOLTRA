@@ -1,4 +1,4 @@
-# CoreWave Commerce — Production Infrastructure Variables Example (ap-southeast-2)
+# VOLTRA — Production Infrastructure Variables Example (ap-southeast-2)
 # Copy to `infrastructure/production.tfvars` (or `terraform.tfvars`) once domain ownership,
 # dual-ACM certificates, reviewed legal pages, and Secrets Manager keys are ready.
 # HYBRID STACK: AWS ECS/ALB/WAF/CloudFront/S3-fallback + Supabase Pro Postgres/Storage + Upstash Redis.
@@ -18,7 +18,7 @@ ecs_backend_memory          = "2048"
 ecs_storefront_cpu          = "512"
 ecs_storefront_memory       = "1024"
 waf_mode                    = "full"
-media_bucket_name           = "corewave-media-prod"
+media_bucket_name           = "voltra-media-prod"
 media_bucket_force_destroy  = false
 secret_recovery_window_days = 30
 
@@ -27,10 +27,10 @@ supabase_storage_bucket     = "media"
 supabase_storage_endpoint   = ""
 supabase_storage_public_url = ""
 
-# Independent CoreWave production domain (replace placeholders after ACM validation)
-storefront_domain            = "corewave.com.au"
-api_domain                   = "api.corewave.com.au"
-alb_origin_domain            = "origin.corewave.com.au"
+# Independent VOLTRA production domain (replace placeholders after ACM validation)
+storefront_domain            = "voltra.com.au"
+api_domain                   = "api.voltra.com.au"
+alb_origin_domain            = "origin.voltra.com.au"
 include_www_alias            = true
 manage_acm_certificates      = false
 manage_dns_records           = false

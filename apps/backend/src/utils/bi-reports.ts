@@ -287,7 +287,7 @@ export function buildBiReport(params: {
       variant_id: vid,
       sku: l.sku || "—",
       title: l.title || "Hardware Item",
-      brand: l.brand_name || "CoreWave",
+      brand: l.brand_name || "VOLTRA",
       units: 0,
       incGst: 0,
       exGst: 0,

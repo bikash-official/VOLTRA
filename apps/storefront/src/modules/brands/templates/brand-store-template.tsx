@@ -36,7 +36,7 @@ export default function BrandStoreTemplate({
             <li>
               <LocalizedClientLink
                 href="/"
-                className="hover:text-corewave-graphite rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                className="hover:text-voltra-dark rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
               >
                 Home
               </LocalizedClientLink>
@@ -45,20 +45,20 @@ export default function BrandStoreTemplate({
             <li>
               <LocalizedClientLink
                 href="/brands"
-                className="hover:text-corewave-graphite rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                className="hover:text-voltra-dark rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
               >
                 Brands
               </LocalizedClientLink>
             </li>
             <li aria-hidden="true">/</li>
-            <li className="font-medium text-corewave-graphite truncate">
+            <li className="font-medium text-voltra-dark truncate">
               {brandLabel}
             </li>
           </ol>
         </nav>
 
         {/* Brand Store Hero Banner */}
-        <section className="rounded-card border border-border-subtle bg-gradient-to-r from-corewave-navy via-corewave-graphite to-corewave-slate p-6 text-white shadow-card-rest">
+        <section className="rounded-card border border-border-subtle bg-gradient-to-r from-voltra-black via-voltra-dark to-voltra-elevated p-6 text-white shadow-card-rest">
           <div className="flex flex-col small:flex-row small:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <BrandEmblem
@@ -66,8 +66,8 @@ export default function BrandStoreTemplate({
                 size="lg"
               />
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-corewave-cyan font-semibold">
-                  Official CoreWave Brand Store
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-voltra-cyan font-semibold">
+                  Official VOLTRA Brand Store
                 </p>
                 <h1 className="text-2xl small:text-3xl font-bold mt-0.5">
                   {brandLabel}
@@ -76,7 +76,7 @@ export default function BrandStoreTemplate({
             </div>
 
             <div className="flex items-center gap-3 text-xs font-mono text-slate-300 shrink-0 tabular-nums">
-              <span className="rounded-full border border-corewave-cyan/35 bg-corewave-cyan/10 px-3 py-1 text-corewave-cyan font-semibold">
+              <span className="rounded-full border border-voltra-cyan/35 bg-voltra-cyan/10 px-3 py-1 text-voltra-cyan font-semibold">
                 {productCount} {productCount === 1 ? "product" : "products"}
               </span>
               <span>{currencyCode.toUpperCase()} · Incl. GST</span>
@@ -106,7 +106,7 @@ export default function BrandStoreTemplate({
           </Suspense>
         ) : (
           <div className="rounded-card border border-border-subtle bg-surface-page p-10 text-center shadow-card-rest">
-            <p className="text-sm font-semibold text-corewave-graphite">
+            <p className="text-sm font-semibold text-voltra-dark">
               No products found for {brandLabel}
             </p>
             <p className="mt-1 text-xs text-text-secondary">
@@ -115,13 +115,13 @@ export default function BrandStoreTemplate({
             <div className="mt-4 flex items-center justify-center gap-3">
               <LocalizedClientLink
                 href="/brands"
-                className="inline-flex h-9 items-center rounded-control bg-corewave-blue px-4 text-xs font-semibold text-white hover:bg-corewave-blue-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                className="inline-flex h-9 items-center rounded-control bg-voltra-cyan px-4 text-xs font-semibold text-voltra-black hover:bg-voltra-cyan-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
               >
                 Back to All Brands
               </LocalizedClientLink>
               <LocalizedClientLink
                 href="/store"
-                className="inline-flex h-9 items-center rounded-control border border-border-subtle px-4 text-xs font-semibold text-corewave-graphite hover:bg-surface-subtle transition-colors"
+                className="inline-flex h-9 items-center rounded-control border border-border-subtle px-4 text-xs font-semibold text-voltra-dark hover:bg-surface-subtle transition-colors"
               >
                 Browse All Hardware
               </LocalizedClientLink>

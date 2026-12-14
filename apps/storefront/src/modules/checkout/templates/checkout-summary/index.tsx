@@ -19,7 +19,7 @@ const CheckoutSummary = async ({ cart }: { cart: B2BCart }) => {
         <div>
           <Heading
             level="h2"
-            className="text-base font-bold text-corewave-graphite"
+            className="text-base font-bold text-voltra-dark"
           >
             Order Summary
           </Heading>

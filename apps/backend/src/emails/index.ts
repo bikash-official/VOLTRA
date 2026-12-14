@@ -14,39 +14,39 @@ import {
   type ShippingNoticeEmailProps,
 } from "./shipping-notice";
 
-export type CoreWaveEmailPayload =
+export type VOLTRAEmailPayload =
   | { template: "order-confirmation"; props: OrderConfirmationEmailProps }
   | { template: "shipping-notice"; props: ShippingNoticeEmailProps }
   | { template: "rma-update"; props: RmaUpdateEmailProps }
   | { template: "quote-approval"; props: QuoteApprovalEmailProps };
 
-export interface RenderedCoreWaveEmail {
+export interface RenderedVOLTRAEmail {
   subject: string;
   html: string;
   text: string;
 }
 
-export async function renderCoreWaveEmail(
-  payload: CoreWaveEmailPayload
-): Promise<RenderedCoreWaveEmail> {
+export async function renderVOLTRAEmail(
+  payload: VOLTRAEmailPayload
+): Promise<RenderedVOLTRAEmail> {
   let element: React.ReactElement;
   let subject: string;
 
   switch (payload.template) {
     case "order-confirmation":
-      subject = `CoreWave Order #${payload.props.orderNumber} Confirmed`;
+      subject = `VOLTRA Order #${payload.props.orderNumber} Confirmed`;
       element = React.createElement(OrderConfirmationEmail, payload.props);
       break;
     case "shipping-notice":
-      subject = `CoreWave Order #${payload.props.orderNumber} Dispatched (${payload.props.carrierName})`;
+      subject = `VOLTRA Order #${payload.props.orderNumber} Dispatched (${payload.props.carrierName})`;
       element = React.createElement(ShippingNoticeEmail, payload.props);
       break;
     case "rma-update":
-      subject = `CoreWave RMA #${payload.props.rmaNumber} Update — ${payload.props.statusLabel}`;
+      subject = `VOLTRA RMA #${payload.props.rmaNumber} Update — ${payload.props.statusLabel}`;
       element = React.createElement(RmaUpdateEmail, payload.props);
       break;
     case "quote-approval":
-      subject = `CoreWave B2B Quote #${payload.props.quoteNumber} Approved for ${payload.props.companyName}`;
+      subject = `VOLTRA B2B Quote #${payload.props.quoteNumber} Approved for ${payload.props.companyName}`;
       element = React.createElement(QuoteApprovalEmail, payload.props);
       break;
   }

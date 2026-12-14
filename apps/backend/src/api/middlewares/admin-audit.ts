@@ -189,6 +189,19 @@ export const adminAuditMiddleware = async (
       if (typeof p.id === "string" && p.id) {
         markHttpAuditCorrelation(target.resourceType, p.id, requestId);
       }
+      // Global middleware executes before route param parsing, so extract URL segment IDs directly
+      const prodMatch = cleanPath.match(/\/admin\/products\/([^/]+)/);
+      if (prodMatch?.[1]) {
+        markHttpAuditCorrelation("product", prodMatch[1], requestId);
+      }
+      const varMatch = cleanPath.match(/\/variants\/([^/]+)/);
+      if (varMatch?.[1]) {
+        markHttpAuditCorrelation("product_variant", varMatch[1], requestId);
+      }
+      const invMatch = cleanPath.match(/\/admin\/inventory-items\/([^/]+)/);
+      if (invMatch?.[1]) {
+        markHttpAuditCorrelation("inventory_item", invMatch[1], requestId);
+      }
     };
     markAllHttpCorrelations(target.resourceId);
 

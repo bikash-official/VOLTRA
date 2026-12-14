@@ -29,18 +29,20 @@ export async function NavigationHeader({
           </Suspense>
 
           <LocalizedClientLink
-            className="small:order-1 flex items-center gap-2.5 w-fit shrink-0 rounded-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-corewave-blue"
+            className="small:order-1 flex items-center gap-2.5 w-fit shrink-0 rounded-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan"
             href="/"
+            aria-label="VOLTRA Home"
+            data-testid="nav-brand-logo"
           >
-            <LogoIcon />
-            <span className="flex flex-col leading-none">
-              <span className="text-sm mobile:text-base font-bold tracking-tight text-corewave-graphite">
-                CoreWave
-              </span>
-              <span className="hidden mobile:block font-mono text-[9px] uppercase tracking-[0.16em] text-corewave-cyan-hover font-semibold">
-                Commerce AU
-              </span>
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/voltra-logo.svg"
+              alt="VOLTRA"
+              width={136}
+              height={24}
+              className="h-6 mobile:h-7 w-auto drop-shadow-[0_0_12px_rgba(0,229,255,0.35)]"
+            />
+            <span className="sr-only">VOLTRA</span>
           </LocalizedClientLink>
         </div>
 
@@ -48,7 +50,7 @@ export async function NavigationHeader({
           <Search currencyCode={currencyCode} categories={categories} />
 
           <div
-            className="hidden tablet:block h-5 w-px bg-border-subtle mx-0.5"
+            className="hidden tablet:block h-5 w-px bg-white/15 mx-0.5"
             aria-hidden="true"
           />
 

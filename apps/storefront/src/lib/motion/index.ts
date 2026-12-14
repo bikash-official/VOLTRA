@@ -7,15 +7,21 @@ export {
   PageTransition,
 } from "./primitives"
 export {
-  CW_EASE_OUT,
-  CW_SPRING_DRAWER,
-  CW_SPRING_MICRO,
+  angledSlide,
+  clipReveal,
+  glowPulse,
   heroItemVariants,
   heroShowcaseVariants,
   heroStaggerContainer,
+  logoReveal,
   megaMenuVariants,
   mobileDrawerVariants,
   pageTransitionVariants,
   rightDrawerVariants,
+  VT_DURATION,
+  VT_EASE_EXPO,
+  VT_EASE_SNAP,
+  VT_SPRING_DRAWER,
+  VT_SPRING_MICRO,
 } from "./variants"
 export { AnimatePresence, m, m as motion, useReducedMotion } from "motion/react"

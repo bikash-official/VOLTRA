@@ -94,7 +94,7 @@ export function EmployeesCreateForm({
               type="email"
               name="email"
               onChange={handleChange}
-              placeholder="alex.chen@corewave.local"
+              placeholder="alex.chen@voltra.local"
             />
           </div>
           <div className="flex flex-col gap-2">

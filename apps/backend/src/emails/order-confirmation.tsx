@@ -1,10 +1,10 @@
 import { Button, Column, Hr, Row, Section, Text } from "@react-email/components";
 import * as React from "react";
 import {
-  COREWAVE_EMAIL_COLORS,
-  CoreWaveEmailLayout,
+  VOLTRA_EMAIL_COLORS,
+  VoltraEmailLayout,
   formatAud,
-} from "./corewave-email-layout";
+} from "./voltra-email-layout";
 
 export interface OrderConfirmationLineItem {
   title: string;
@@ -43,8 +43,8 @@ export function OrderConfirmationEmail({
   orderUrl,
 }: OrderConfirmationEmailProps) {
   return (
-    <CoreWaveEmailLayout
-      preview={`CoreWave order #${orderNumber} confirmed (${formatAud(totalAud)} AUD Incl. GST)`}
+    <VoltraEmailLayout
+      preview={`VOLTRA order #${orderNumber} confirmed (${formatAud(totalAud)} AUD Incl. GST)`}
       eyebrow={`Order Confirmed · #${orderNumber}`}
       heading={`Thanks ${customerName}, we have locked in your hardware order.`}
     >
@@ -53,7 +53,7 @@ export function OrderConfirmationEmail({
           margin: "0 0 16px 0",
           fontSize: "14px",
           lineHeight: "22px",
-          color: COREWAVE_EMAIL_COLORS.textSecondary,
+          color: VOLTRA_EMAIL_COLORS.textSecondary,
         }}
       >
         Your order placed on <strong>{orderDateAu}</strong> is confirmed and
@@ -65,8 +65,8 @@ export function OrderConfirmationEmail({
 
       <Section
         style={{
-          backgroundColor: COREWAVE_EMAIL_COLORS.subtleBg,
-          border: `1px solid ${COREWAVE_EMAIL_COLORS.border}`,
+          backgroundColor: VOLTRA_EMAIL_COLORS.subtleBg,
+          border: `1px solid ${VOLTRA_EMAIL_COLORS.border}`,
           borderRadius: "8px",
           padding: "14px 16px",
           marginBottom: "18px",
@@ -79,7 +79,7 @@ export function OrderConfirmationEmail({
             fontWeight: 700,
             textTransform: "uppercase",
             letterSpacing: "0.12em",
-            color: COREWAVE_EMAIL_COLORS.graphite,
+            color: VOLTRA_EMAIL_COLORS.graphite,
           }}
         >
           Order Summary ({shippingMethod})
@@ -91,7 +91,7 @@ export function OrderConfirmationEmail({
             style={{
               paddingBottom: "8px",
               marginBottom: "8px",
-              borderBottom: `1px solid ${COREWAVE_EMAIL_COLORS.border}`,
+              borderBottom: `1px solid ${VOLTRA_EMAIL_COLORS.border}`,
             }}
           >
             <Column style={{ width: "70%" }}>
@@ -100,7 +100,7 @@ export function OrderConfirmationEmail({
                   margin: 0,
                   fontSize: "13px",
                   fontWeight: 600,
-                  color: COREWAVE_EMAIL_COLORS.graphite,
+                  color: VOLTRA_EMAIL_COLORS.graphite,
                 }}
               >
                 {item.title}
@@ -109,7 +109,7 @@ export function OrderConfirmationEmail({
                 style={{
                   margin: "2px 0 0 0",
                   fontSize: "11px",
-                  color: COREWAVE_EMAIL_COLORS.textMuted,
+                  color: VOLTRA_EMAIL_COLORS.textMuted,
                 }}
               >
                 {item.sku ? `SKU: ${item.sku} · ` : ""}Qty: {item.quantity}
@@ -121,7 +121,7 @@ export function OrderConfirmationEmail({
                   margin: 0,
                   fontSize: "13px",
                   fontWeight: 700,
-                  color: COREWAVE_EMAIL_COLORS.graphite,
+                  color: VOLTRA_EMAIL_COLORS.graphite,
                 }}
               >
                 {formatAud(item.unitPriceAud * item.quantity)}
@@ -132,56 +132,56 @@ export function OrderConfirmationEmail({
 
         <Row style={{ marginTop: "6px" }}>
           <Column>
-            <Text style={{ margin: "2px 0", fontSize: "12px", color: COREWAVE_EMAIL_COLORS.textSecondary }}>
+            <Text style={{ margin: "2px 0", fontSize: "12px", color: VOLTRA_EMAIL_COLORS.textSecondary }}>
               Subtotal
             </Text>
           </Column>
           <Column style={{ textAlign: "right" }}>
-            <Text style={{ margin: "2px 0", fontSize: "12px", color: COREWAVE_EMAIL_COLORS.graphite }}>
+            <Text style={{ margin: "2px 0", fontSize: "12px", color: VOLTRA_EMAIL_COLORS.graphite }}>
               {formatAud(subtotalAud)}
             </Text>
           </Column>
         </Row>
         <Row>
           <Column>
-            <Text style={{ margin: "2px 0", fontSize: "12px", color: COREWAVE_EMAIL_COLORS.textSecondary }}>
+            <Text style={{ margin: "2px 0", fontSize: "12px", color: VOLTRA_EMAIL_COLORS.textSecondary }}>
               Shipping ({shippingMethod})
             </Text>
           </Column>
           <Column style={{ textAlign: "right" }}>
-            <Text style={{ margin: "2px 0", fontSize: "12px", color: COREWAVE_EMAIL_COLORS.graphite }}>
+            <Text style={{ margin: "2px 0", fontSize: "12px", color: VOLTRA_EMAIL_COLORS.graphite }}>
               {shippingAud === 0 ? "Free" : formatAud(shippingAud)}
             </Text>
           </Column>
         </Row>
         <Row>
           <Column>
-            <Text style={{ margin: "2px 0", fontSize: "12px", color: COREWAVE_EMAIL_COLORS.textSecondary }}>
+            <Text style={{ margin: "2px 0", fontSize: "12px", color: VOLTRA_EMAIL_COLORS.textSecondary }}>
               Includes 10% Australian GST
             </Text>
           </Column>
           <Column style={{ textAlign: "right" }}>
-            <Text style={{ margin: "2px 0", fontSize: "12px", color: COREWAVE_EMAIL_COLORS.graphite }}>
+            <Text style={{ margin: "2px 0", fontSize: "12px", color: VOLTRA_EMAIL_COLORS.graphite }}>
               {formatAud(gstAud)}
             </Text>
           </Column>
         </Row>
-        <Hr style={{ borderColor: COREWAVE_EMAIL_COLORS.border, margin: "10px 0" }} />
+        <Hr style={{ borderColor: VOLTRA_EMAIL_COLORS.border, margin: "10px 0" }} />
         <Row>
           <Column>
-            <Text style={{ margin: 0, fontSize: "14px", fontWeight: 700, color: COREWAVE_EMAIL_COLORS.graphite }}>
+            <Text style={{ margin: 0, fontSize: "14px", fontWeight: 700, color: VOLTRA_EMAIL_COLORS.graphite }}>
               Total Paid (AUD)
             </Text>
           </Column>
           <Column style={{ textAlign: "right" }}>
-            <Text style={{ margin: 0, fontSize: "15px", fontWeight: 800, color: COREWAVE_EMAIL_COLORS.blue }}>
+            <Text style={{ margin: 0, fontSize: "15px", fontWeight: 800, color: VOLTRA_EMAIL_COLORS.blue }}>
               {formatAud(totalAud)}
             </Text>
           </Column>
         </Row>
         {shippingAddressLines && shippingAddressLines.length > 0 && (
           <>
-            <Hr style={{ borderColor: COREWAVE_EMAIL_COLORS.border, margin: "12px 0" }} />
+            <Hr style={{ borderColor: VOLTRA_EMAIL_COLORS.border, margin: "12px 0" }} />
             <Text
               style={{
                 margin: "0 0 4px 0",
@@ -189,7 +189,7 @@ export function OrderConfirmationEmail({
                 fontWeight: 700,
                 textTransform: "uppercase",
                 letterSpacing: "0.1em",
-                color: COREWAVE_EMAIL_COLORS.textMuted,
+                color: VOLTRA_EMAIL_COLORS.textMuted,
               }}
             >
               Delivery Address
@@ -201,7 +201,7 @@ export function OrderConfirmationEmail({
                   margin: "1px 0",
                   fontSize: "12px",
                   lineHeight: "18px",
-                  color: COREWAVE_EMAIL_COLORS.graphite,
+                  color: VOLTRA_EMAIL_COLORS.graphite,
                 }}
               >
                 {line}
@@ -214,7 +214,7 @@ export function OrderConfirmationEmail({
       <Button
         href={orderUrl}
         style={{
-          backgroundColor: COREWAVE_EMAIL_COLORS.blue,
+          backgroundColor: VOLTRA_EMAIL_COLORS.blue,
           color: "#FFFFFF",
           fontSize: "13px",
           fontWeight: 700,
@@ -226,6 +226,6 @@ export function OrderConfirmationEmail({
       >
         View Order &amp; Tax Invoice
       </Button>
-    </CoreWaveEmailLayout>
+    </VoltraEmailLayout>
   );
 }

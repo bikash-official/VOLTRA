@@ -172,17 +172,17 @@ const SearchPanel = ({
       : undefined
 
   return (
-    <div className="flex flex-col max-h-[82vh] overflow-hidden bg-surface-page">
+    <div className="flex flex-col max-h-[82vh] overflow-hidden bg-voltra-dark text-white">
       {/* Top Search Bar */}
-      <div className="flex items-center gap-3 border-b border-border-subtle px-4 small:px-5">
-        <MagnifyingGlass className="shrink-0 w-5 h-5 text-corewave-blue" />
+      <div className="flex items-center gap-3 border-b border-white/10 px-4 small:px-5">
+        <MagnifyingGlass className="shrink-0 w-5 h-5 text-voltra-cyan" />
         <input
           type="search"
           role="combobox"
           aria-expanded="true"
           aria-controls="instant-search-listbox"
           aria-activedescendant={activeDescendantId}
-          aria-label="Search CoreWave hardware catalogue"
+          aria-label="Search VOLTRA hardware catalogue"
           value={inputValue}
           onChange={(event) => {
             setInputValue(event.target.value)
@@ -192,7 +192,7 @@ const SearchPanel = ({
           onKeyDown={handleKeyDown}
           placeholder="Search CPUs, GPUs (e.g. RTX), RAM, SKUs, MPNs..."
           autoFocus
-          className="w-full bg-transparent py-4 text-sm small:text-base text-corewave-graphite outline-none placeholder:text-text-muted"
+          className="w-full bg-transparent py-4 text-sm small:text-base text-white outline-none placeholder:text-voltra-muted-dark"
           data-testid="search-input"
         />
         <div className="flex items-center gap-2 shrink-0">
@@ -200,7 +200,7 @@ const SearchPanel = ({
             <button
               type="button"
               onClick={() => triggerQuery("")}
-              className="rounded-control px-2 py-1 text-xs font-medium text-text-muted hover:text-corewave-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+              className="rounded-control px-2 py-1 text-xs font-medium text-voltra-muted-dark hover:text-voltra-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan"
             >
               Clear
             </button>
@@ -209,7 +209,7 @@ const SearchPanel = ({
             type="button"
             onClick={onClose}
             aria-label="Close search overlay"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-control border border-border-subtle text-text-secondary hover:text-corewave-graphite hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-control border border-white/15 text-slate-300 hover:border-voltra-cyan hover:text-voltra-cyan hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan"
           >
             <XMark className="w-4 h-4" />
           </button>
@@ -222,14 +222,14 @@ const SearchPanel = ({
         {recentSearches.length > 0 && (
           <div>
             <div className="flex items-center justify-between mb-2">
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-text-muted font-semibold flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-voltra-muted-dark font-semibold flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-voltra-cyan" aria-hidden="true" />
                 <span>Recent Searches</span>
               </p>
               <button
                 type="button"
                 onClick={clearRecentSearches}
-                className="text-[11px] font-medium text-text-muted hover:text-status-oos rounded px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                className="text-[11px] font-medium text-voltra-muted-dark hover:text-status-oos-bright rounded px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan"
               >
                 Clear
               </button>
@@ -240,7 +240,7 @@ const SearchPanel = ({
                   key={term}
                   type="button"
                   onClick={() => triggerQuery(term)}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface-subtle hover:border-corewave-blue hover:text-corewave-blue px-3 py-1 text-xs font-medium text-corewave-graphite transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-voltra-elevated hover:border-voltra-cyan hover:text-voltra-cyan px-3 py-1 text-xs font-medium text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan"
                 >
                   {term}
                 </button>
@@ -252,7 +252,7 @@ const SearchPanel = ({
         {/* Suggested Categories */}
         {suggestedCategories.length > 0 && (
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-text-muted font-semibold mb-2">
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-voltra-muted-dark font-semibold mb-2">
               Suggested Categories
             </p>
             <div className="flex flex-wrap gap-2">
@@ -266,10 +266,10 @@ const SearchPanel = ({
                     href={`/categories/${cat.handle}`}
                     onClick={() => handleNavigateTarget()}
                     className={clx(
-                      "inline-flex items-center gap-1.5 rounded-control border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus",
+                      "inline-flex items-center gap-1.5 rounded-control border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan",
                       isActive
-                        ? "border-corewave-blue bg-corewave-blue text-white"
-                        : "border-border-subtle bg-surface-subtle text-corewave-graphite hover:border-corewave-blue hover:text-corewave-blue"
+                        ? "border-voltra-cyan bg-voltra-cyan text-voltra-black"
+                        : "border-white/15 bg-voltra-elevated text-slate-200 hover:border-voltra-cyan hover:text-voltra-cyan"
                     )}
                   >
                     <span>{cat.name}</span>
@@ -284,17 +284,17 @@ const SearchPanel = ({
         {/* Search Results Body */}
         {!hasInput ? (
           <div
-            className="rounded-control border border-dashed border-border-subtle bg-surface-subtle/60 p-6 text-center"
+            className="rounded-control border border-dashed border-white/15 bg-voltra-card p-6 text-center"
             data-testid="search-idle"
           >
-            <p className="text-sm font-medium text-corewave-graphite">
+            <p className="text-sm font-medium text-white">
               Search across CPUs, GPUs, Motherboards, RAM, Storage &amp; Systems
             </p>
-            <p className="text-xs text-text-muted mt-1">
-              Use <kbd className="font-mono border rounded px-1">↑</kbd>{" "}
-              <kbd className="font-mono border rounded px-1">↓</kbd> to
+            <p className="text-xs text-voltra-muted-dark mt-1">
+              Use <kbd className="font-mono border border-white/20 rounded px-1">↑</kbd>{" "}
+              <kbd className="font-mono border border-white/20 rounded px-1">↓</kbd> to
               navigate results and{" "}
-              <kbd className="font-mono border rounded px-1">Enter</kbd> to
+              <kbd className="font-mono border border-white/20 rounded px-1">Enter</kbd> to
               open.
             </p>
           </div>
@@ -321,19 +321,19 @@ const SearchPanel = ({
           </div>
         ) : !hasResults ? (
           <div
-            className="rounded-control border border-border-subtle bg-surface-subtle p-7 text-center flex flex-col items-center gap-3"
+            className="rounded-control border border-white/10 bg-voltra-card p-7 text-center flex flex-col items-center gap-3"
             data-testid="search-no-results"
           >
-            <p className="text-sm font-semibold text-corewave-graphite">
+            <p className="text-sm font-semibold text-white">
               No hardware found for &quot;{query}&quot;.
             </p>
-            <p className="text-xs text-text-secondary max-w-md">
+            <p className="text-xs text-slate-300 max-w-md">
               Try checking your spelling, searching by SKU/MPN, or browse our
               hardware{" "}
               <LocalizedClientLink
                 href="/store"
                 onClick={onNavigate}
-                className="font-semibold text-corewave-blue underline hover:text-corewave-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
+                className="font-semibold text-voltra-cyan underline hover:text-voltra-cyan-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan rounded"
               >
                 Categories
               </LocalizedClientLink>{" "}
@@ -341,7 +341,7 @@ const SearchPanel = ({
               <LocalizedClientLink
                 href="/pc-builder"
                 onClick={onNavigate}
-                className="font-semibold text-corewave-cyan-hover underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
+                className="font-semibold text-voltra-cyan hover:text-voltra-cyan-hover underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan rounded"
               >
                 Custom PC Builder
               </LocalizedClientLink>
@@ -351,13 +351,13 @@ const SearchPanel = ({
         ) : (
           <div className="flex flex-col gap-y-3">
             <div className="flex items-center justify-between">
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-text-muted font-semibold">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-voltra-muted-dark font-semibold">
                 Top Results ({items.length})
               </p>
               <LocalizedClientLink
                 href={`/search?q=${encodeURIComponent(query.trim())}`}
                 onClick={() => handleNavigateTarget()}
-                className="text-xs font-semibold text-corewave-blue hover:text-corewave-blue-hover inline-flex items-center gap-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                className="text-xs font-semibold text-voltra-cyan hover:text-voltra-cyan-hover inline-flex items-center gap-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan"
               >
                 <span>View all results</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -398,7 +398,7 @@ const SearchPanel = ({
       </div>
 
       {/* Keyboard Shortcuts Footer */}
-      <div className="hidden small:flex items-center justify-between border-t border-border-subtle bg-surface-subtle px-5 py-2.5 text-[11px] text-text-muted font-mono">
+      <div className="hidden small:flex items-center justify-between border-t border-white/10 bg-voltra-black px-5 py-2.5 text-[11px] text-voltra-muted-dark font-mono">
         <span>Press Cmd/Ctrl + K or / anytime</span>
         <span>300ms debounced instant search</span>
       </div>

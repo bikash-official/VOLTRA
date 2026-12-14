@@ -43,12 +43,12 @@ export default function CategoryTemplate({
 
         {currentCategory.products?.length === 0 ? (
           <Container className="flex flex-col gap-3 justify-center text-center items-center py-12 text-sm text-neutral-500 rounded-card border border-border-subtle bg-surface-page">
-            <Text className="font-semibold text-corewave-graphite">
+            <Text className="font-semibold text-voltra-dark">
               No products found for this category.
             </Text>
             <LocalizedClientLink
               href="/store"
-              className="inline-flex h-9 items-center gap-2 rounded-control border border-border-subtle bg-surface-subtle px-4 text-xs font-semibold text-corewave-graphite hover:border-corewave-blue hover:text-corewave-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+              className="inline-flex h-9 items-center gap-2 rounded-control border border-border-subtle bg-surface-subtle px-4 text-xs font-semibold text-voltra-dark hover:border-voltra-cyan-text hover:text-voltra-cyan-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
             >
               <span>Browse all hardware</span>
               <ArrowUturnLeft className="w-4 h-4" />

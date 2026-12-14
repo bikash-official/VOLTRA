@@ -24,7 +24,7 @@ export interface StorefrontVariantAvailability {
   total_stocked: number
   total_reserved: number
   total_net_available: number
-  corewave_net_available: number
+  voltra_net_available: number
   partner_net_available: number
   dispatch_business_days: number | null
   carrier_transit_days: number | null
@@ -110,7 +110,7 @@ export async function enrichProductsWithAvailability(
         inventory_quantity: resolved.total_net_available,
         metadata: {
           ...(variant.metadata ?? {}),
-          _corewave_availability: resolved,
+          _voltra_availability: resolved,
           condition_grade:
             resolved.condition.condition_category === "open_box" &&
             resolved.condition.open_box_grade

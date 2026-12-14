@@ -1,12 +1,12 @@
 {
-  "name": "@corewave/backend",
+  "name": "@voltra/backend",
   "version": "0.0.1",
   "private": true,
-  "description": "CoreWave Commerce backend API, workflows, and operations admin console.",
-  "author": "CoreWave Commerce",
+  "description": "VOLTRA Commerce backend API, workflows, and operations admin console.",
+  "author": "VOLTRA Commerce",
   "license": "MIT",
   "keywords": [
-    "corewave",
+    "voltra",
     "postgres",
     "typescript",
     "ecommerce",

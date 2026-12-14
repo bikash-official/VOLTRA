@@ -152,11 +152,11 @@ export default function ProductReviewsTab({
           className="rounded-control border border-border-subtle bg-surface-subtle p-6 text-center"
           data-testid="reviews-empty-state"
         >
-          <p className="text-sm font-semibold text-corewave-graphite">
+          <p className="text-sm font-semibold text-voltra-dark">
             No reviews yet — be the first to review this product
           </p>
           <p className="mt-1 text-xs text-text-secondary">
-            Only genuine customer reviews approved by CoreWave moderation are
+            Only genuine customer reviews approved by VOLTRA moderation are
             published here.
           </p>
         </div>
@@ -168,7 +168,7 @@ export default function ProductReviewsTab({
             data-testid="reviews-aggregate-summary"
           >
             <div className="flex items-baseline gap-2">
-              <span className="font-mono text-4xl font-bold text-corewave-graphite tabular-nums">
+              <span className="font-mono text-4xl font-bold text-voltra-dark tabular-nums">
                 {average !== null ? average.toFixed(1) : "—"}
               </span>
               <span className="font-mono text-sm text-neutral-500">/ 5.0</span>
@@ -201,7 +201,7 @@ export default function ProductReviewsTab({
                   <span className="w-7 font-mono tabular-nums">{row.stars}★</span>
                   <div className="flex-1 h-2 rounded-full bg-surface-muted overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-corewave-blue"
+                      className="h-full rounded-full bg-voltra-cyan-text"
                       style={{ width: `${row.percent}%` }}
                     />
                   </div>
@@ -262,7 +262,7 @@ export default function ProductReviewsTab({
                     </span>
                   )}
                 </div>
-                <p className="text-sm font-semibold text-corewave-graphite">
+                <p className="text-sm font-semibold text-voltra-dark">
                   {review.title}
                 </p>
                 <p className="mt-1 text-xs text-neutral-600 leading-relaxed">
@@ -279,19 +279,19 @@ export default function ProductReviewsTab({
 
       {/* Write a Review Section */}
       <div className="rounded-control border border-border-subtle bg-surface-subtle p-5">
-        <h3 className="text-sm font-bold text-corewave-graphite">
+        <h3 className="text-sm font-bold text-voltra-dark">
           Write a review
         </h3>
 
         {!customer ? (
           <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
             <p className="text-xs text-text-secondary">
-              Sign in with your CoreWave customer account to submit a verified
+              Sign in with your VOLTRA customer account to submit a verified
               or general review.
             </p>
             <LocalizedClientLink
               href="/account"
-              className="inline-flex items-center rounded-control bg-corewave-blue px-4 py-2 text-xs font-semibold text-white hover:bg-corewave-blue-hover transition-colors"
+              className="inline-flex items-center rounded-control bg-voltra-cyan px-4 py-2 text-xs font-semibold text-voltra-black hover:bg-voltra-cyan-hover transition-colors"
             >
               Sign in to review
             </LocalizedClientLink>
@@ -299,7 +299,7 @@ export default function ProductReviewsTab({
         ) : (
           <form onSubmit={handleSubmit} className="mt-3 flex flex-col gap-3" noValidate>
             <div>
-              <span className="block text-xs font-medium text-corewave-graphite mb-1">
+              <span className="block text-xs font-medium text-voltra-dark mb-1">
                 Rating
               </span>
               <div className="inline-flex items-center gap-1">
@@ -330,7 +330,7 @@ export default function ProductReviewsTab({
             <div>
               <label
                 htmlFor="review-title-input"
-                className="block text-xs font-medium text-corewave-graphite mb-1"
+                className="block text-xs font-medium text-voltra-dark mb-1"
               >
                 Headline
               </label>
@@ -342,14 +342,14 @@ export default function ProductReviewsTab({
                 placeholder="Summarise thermal, noise, or build experience"
                 maxLength={120}
                 required
-                className="w-full rounded-control border border-border-subtle bg-white px-3 py-2 text-xs text-corewave-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                className="w-full rounded-control border border-border-subtle bg-white px-3 py-2 text-xs text-voltra-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
               />
             </div>
 
             <div>
               <label
                 htmlFor="review-body-input"
-                className="block text-xs font-medium text-corewave-graphite mb-1"
+                className="block text-xs font-medium text-voltra-dark mb-1"
               >
                 Review
               </label>
@@ -361,7 +361,7 @@ export default function ProductReviewsTab({
                 rows={3}
                 maxLength={2000}
                 required
-                className="w-full rounded-control border border-border-subtle bg-white px-3 py-2 text-xs text-corewave-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                className="w-full rounded-control border border-border-subtle bg-white px-3 py-2 text-xs text-voltra-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
               />
             </div>
 
@@ -387,7 +387,7 @@ export default function ProductReviewsTab({
                 type="submit"
                 disabled={submitting}
                 data-testid="submit-review-button"
-                className="inline-flex items-center gap-1.5 rounded-control bg-corewave-blue px-4 py-2 text-xs font-semibold text-white hover:bg-corewave-blue-hover disabled:opacity-60 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-control bg-voltra-cyan px-4 py-2 text-xs font-semibold text-voltra-black hover:bg-voltra-cyan-hover disabled:opacity-60 transition-colors"
               >
                 {submitting && <Spinner className="w-3.5 h-3.5 animate-spin" />}
                 <span>Submit review</span>

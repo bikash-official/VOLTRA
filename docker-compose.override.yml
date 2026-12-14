@@ -1,4 +1,4 @@
-# Local Docker Compose overrides for CoreWave Commerce development.
+# Local Docker Compose overrides for VOLTRA development.
 # Usage for one-off database migration + initial Australia seed:
 #   docker compose --profile migrate run --rm backend-migrate
 
@@ -16,13 +16,13 @@ services:
     restart: unless-stopped
 
   backend-migrate:
-    image: corewave-backend:local
-    container_name: corewave-backend-migrate
+    image: voltra-backend:local
+    container_name: voltra-backend-migrate
     profiles: ["migrate"]
     command: ["./node_modules/.bin/medusa", "db:migrate"]
     environment:
       NODE_ENV: production
-      DATABASE_URL: postgres://corewave:corewave_local@postgres:5432/corewave_dev?ssl_mode=disable
+      DATABASE_URL: postgres://voltra:voltra_local@postgres:5432/voltra_dev?ssl_mode=disable
       REDIS_URL: redis://redis:6379
       JWT_SECRET: local_dev_jwt_secret_12345
       COOKIE_SECRET: local_dev_cookie_secret_12345
@@ -30,16 +30,16 @@ services:
       ADMIN_CORS: http://localhost:9000
       AUTH_CORS: http://localhost:8000,http://localhost:9000
       MEDUSA_BACKEND_URL: http://localhost:9000
-      COREWAVE_PICKUP_POSTCODES: 2000-2234,2555-2574,2745-2770
-      COREWAVE_SEED_ADMIN: "true"
-      COREWAVE_SEED_ADMIN_EMAIL: admin@corewave.com.au
-      COREWAVE_SEED_ADMIN_PASSWORD: CoreWaveAdmin123!
-      COREWAVE_SEED_BUYER_EMAIL: buyer@corewave.com.au
-      COREWAVE_SEED_BUYER_PASSWORD: CoreWaveBuyer123!
+      VOLTRA_PICKUP_POSTCODES: 2000-2234,2555-2574,2745-2770
+      VOLTRA_SEED_ADMIN: "true"
+      VOLTRA_SEED_ADMIN_EMAIL: admin@voltra.com.au
+      VOLTRA_SEED_ADMIN_PASSWORD: VoltraAdmin123!
+      VOLTRA_SEED_BUYER_EMAIL: buyer@voltra.com.au
+      VOLTRA_SEED_BUYER_PASSWORD: VoltraBuyer123!
     depends_on:
       postgres:
         condition: service_healthy
       redis:
         condition: service_healthy
     networks:
-      - corewave-network
+      - voltra-network

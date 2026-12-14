@@ -7,11 +7,11 @@
 
 # terraform {
 #   backend "s3" {
-#     bucket               = "corewave-terraform-state-ap-southeast-2"
-#     key                  = "corewave/terraform.tfstate"
+#     bucket               = "voltra-terraform-state-ap-southeast-2"
+#     key                  = "voltra/terraform.tfstate"
 #     workspace_key_prefix = "env"
 #     region               = "ap-southeast-2"
-#     dynamodb_table       = "corewave-terraform-locks"
+#     dynamodb_table       = "voltra-terraform-locks"
 #     encrypt              = true
 #   }
 # }

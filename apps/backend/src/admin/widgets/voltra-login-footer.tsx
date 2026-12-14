@@ -1,7 +1,7 @@
 import { defineWidgetConfig } from "@medusajs/admin-sdk";
 import { Text } from "@medusajs/ui";
 
-const CoreWaveLoginFooterWidget = () => {
+const VOLTRALoginFooterWidget = () => {
   return (
     <div
       className="mt-4 w-full rounded-lg border px-3.5 py-2.5 text-center"
@@ -11,7 +11,7 @@ const CoreWaveLoginFooterWidget = () => {
       }}
     >
       <Text size="xsmall" style={{ color: "#94A3B8" }}>
-        CoreWave Australia Local Sandbox · AUD (Incl. 10% GST) · Sydney Warehouse
+        VOLTRA Australia Local Sandbox · AUD (Incl. 10% GST) · Sydney Warehouse
       </Text>
     </div>
   );
@@ -19,7 +19,7 @@ const CoreWaveLoginFooterWidget = () => {
 
 export const config = defineWidgetConfig({
   zone: "login.after",
-  id: "corewave-login-footer",
+  id: "voltra-login-footer",
 });
 
-export default CoreWaveLoginFooterWidget;
+export default VOLTRALoginFooterWidget;

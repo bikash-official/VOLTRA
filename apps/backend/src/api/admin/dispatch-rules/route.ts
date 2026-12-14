@@ -29,7 +29,7 @@ export const GET = async (
     })),
     ttl_minutes: Math.max(
       1,
-      Number(process.env.COREWAVE_RESERVATION_TTL_MINUTES || 15)
+      Number(process.env.VOLTRA_RESERVATION_TTL_MINUTES || 15)
     ),
     carrier_disclaimer:
       "Local AU carrier transit days and pickup zones are development rules feeding the server dispatch-ETA calculator.",

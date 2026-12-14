@@ -1,6 +1,6 @@
 "use client"
 
-import { CW_EASE_OUT } from "@/lib/motion"
+import { VT_EASE_EXPO } from "@/lib/motion"
 import ProductQaTab from "@/modules/products/components/product-qa"
 import ProductReviewsTab from "@/modules/products/components/product-reviews"
 import { ChevronDown } from "@medusajs/icons"
@@ -120,7 +120,7 @@ const SpecificationsContent = ({ product }: ProductTabsProps) => {
               >
                 {row.label}
               </th>
-              <td className="px-4 py-3 font-mono text-xs small:text-sm text-corewave-graphite break-words">
+              <td className="px-4 py-3 font-mono text-xs small:text-sm text-voltra-dark break-words">
                 {row.value}
               </td>
             </tr>
@@ -135,7 +135,7 @@ const DescriptionContent = ({ product }: ProductTabsProps) => {
   return (
     <div className="max-w-3xl text-sm small:text-base text-neutral-700 leading-relaxed space-y-3">
       {product.subtitle && (
-        <p className="font-medium text-corewave-graphite">{product.subtitle}</p>
+        <p className="font-medium text-voltra-dark">{product.subtitle}</p>
       )}
       <Markdown
         components={{
@@ -145,12 +145,12 @@ const DescriptionContent = ({ product }: ProductTabsProps) => {
             </Text>
           ),
           h2: ({ children }) => (
-            <h2 className="text-lg font-semibold text-corewave-graphite mt-5 mb-2">
+            <h2 className="text-lg font-semibold text-voltra-dark mt-5 mb-2">
               {children}
             </h2>
           ),
           h3: ({ children }) => (
-            <h3 className="text-base font-semibold text-corewave-graphite mt-4 mb-1.5">
+            <h3 className="text-base font-semibold text-voltra-dark mt-4 mb-1.5">
               {children}
             </h3>
           ),
@@ -219,16 +219,16 @@ const ProductTabs = ({ product }: ProductTabsProps) => {
                 className={clx(
                   "relative px-4 py-3 text-sm font-semibold transition-colors duration-micro rounded-t-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus",
                   isSelected
-                    ? "text-corewave-blue"
-                    : "text-neutral-600 hover:text-corewave-graphite"
+                    ? "text-voltra-cyan-text"
+                    : "text-neutral-600 hover:text-voltra-dark"
                 )}
               >
                 <span>{tab.label}</span>
                 {isSelected && (
                   <m.span
                     layoutId={shouldReduceMotion ? undefined : "pdp-tab-indicator"}
-                    transition={{ duration: 0.22, ease: CW_EASE_OUT }}
-                    className="absolute inset-x-0 bottom-0 h-0.5 bg-corewave-blue"
+                    transition={{ duration: 0.22, ease: VT_EASE_EXPO }}
+                    className="absolute inset-x-0 bottom-0 h-0.5 bg-voltra-cyan-text"
                   />
                 )}
               </button>
@@ -246,7 +246,7 @@ const ProductTabs = ({ product }: ProductTabsProps) => {
               initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={shouldReduceMotion ? undefined : { opacity: 0, y: -4 }}
-              transition={{ duration: 0.18, ease: CW_EASE_OUT }}
+              transition={{ duration: 0.18, ease: VT_EASE_EXPO }}
             >
               {currentTab.content}
             </m.div>
@@ -265,7 +265,7 @@ const ProductTabs = ({ product }: ProductTabsProps) => {
             <AccordionPrimitive.Item key={tab.key} value={tab.key}>
               <AccordionPrimitive.Header asChild>
                 <h2>
-                  <AccordionPrimitive.Trigger className="group flex w-full items-center justify-between px-5 py-4 text-left text-sm font-semibold text-corewave-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
+                  <AccordionPrimitive.Trigger className="group flex w-full items-center justify-between px-5 py-4 text-left text-sm font-semibold text-voltra-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
                     <span>{tab.label}</span>
                     <ChevronDown className="text-neutral-500 transition-transform duration-ui group-data-[state=open]:rotate-180" />
                   </AccordionPrimitive.Trigger>

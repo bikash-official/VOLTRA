@@ -1,32 +1,32 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: corewave-postgres
+    container_name: voltra-postgres
     environment:
-      POSTGRES_USER: corewave
-      POSTGRES_PASSWORD: corewave_local
-      POSTGRES_DB: corewave_dev
+      POSTGRES_USER: voltra
+      POSTGRES_PASSWORD: voltra_local
+      POSTGRES_DB: voltra_dev
     ports:
       - "5432:5432"
     volumes:
-      - corewave_pgdata:/var/lib/postgresql/data
+      - voltra_pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U corewave -d corewave_dev"]
+      test: ["CMD-SHELL", "pg_isready -U voltra -d voltra_dev"]
       interval: 5s
       timeout: 5s
       retries: 10
       start_period: 10s
     networks:
-      - corewave-network
+      - voltra-network
 
   redis:
     image: redis:7-alpine
-    container_name: corewave-redis
+    container_name: voltra-redis
     ports:
       - "6379:6379"
     command: ["redis-server", "--appendonly", "yes"]
     volumes:
-      - corewave_redisdata:/data
+      - voltra_redisdata:/data
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -34,20 +34,20 @@ services:
       retries: 10
       start_period: 5s
     networks:
-      - corewave-network
+      - voltra-network
 
   backend:
-    image: corewave-backend:local
+    image: voltra-backend:local
     build:
       context: .
       dockerfile: apps/backend/Dockerfile
-    container_name: corewave-backend
+    container_name: voltra-backend
     ports:
       - "9000:9000"
     environment:
       NODE_ENV: production
       PORT: "9000"
-      DATABASE_URL: postgres://corewave:corewave_local@postgres:5432/corewave_dev?ssl_mode=disable
+      DATABASE_URL: postgres://voltra:voltra_local@postgres:5432/voltra_dev?ssl_mode=disable
       REDIS_URL: redis://redis:6379
       JWT_SECRET: local_dev_jwt_secret_12345
       COOKIE_SECRET: local_dev_cookie_secret_12345
@@ -55,7 +55,7 @@ services:
       ADMIN_CORS: http://localhost:9000
       AUTH_CORS: http://localhost:8000,http://localhost:9000
       MEDUSA_BACKEND_URL: http://localhost:9000
-      COREWAVE_PICKUP_POSTCODES: 2000-2234,2555-2574,2745-2770
+      VOLTRA_PICKUP_POSTCODES: 2000-2234,2555-2574,2745-2770
     depends_on:
       postgres:
         condition: service_healthy
@@ -68,7 +68,7 @@ services:
       retries: 12
       start_period: 60s
     networks:
-      - corewave-network
+      - voltra-network
 
   storefront:
     build:
@@ -79,7 +79,7 @@ services:
         NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY: ${NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY:-pk_placeholder_build}
         NEXT_PUBLIC_BASE_URL: http://localhost:8000
         NEXT_PUBLIC_DEFAULT_REGION: au
-    container_name: corewave-storefront
+    container_name: voltra-storefront
     ports:
       - "8000:8000"
     environment:
@@ -96,15 +96,15 @@ services:
       backend:
         condition: service_healthy
     networks:
-      - corewave-network
+      - voltra-network
 
 volumes:
-  corewave_pgdata:
-    name: corewave_pgdata
-  corewave_redisdata:
-    name: corewave_redisdata
+  voltra_pgdata:
+    name: voltra_pgdata
+  voltra_redisdata:
+    name: voltra_redisdata
 
 networks:
-  corewave-network:
-    name: corewave-network
+  voltra-network:
+    name: voltra-network
     driver: bridge

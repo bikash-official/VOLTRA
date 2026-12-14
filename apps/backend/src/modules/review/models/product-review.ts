@@ -15,7 +15,7 @@ export const ProductReview = model.define("product_review", {
   product_id: model.text().searchable(),
   customer_id: model.text().nullable(),
   order_id: model.text().nullable(),
-  author_name: model.text().default("CoreWave Customer"),
+  author_name: model.text().default("VOLTRA Customer"),
   rating: model.number(),
   title: model.text(),
   body: model.text(),

@@ -255,7 +255,7 @@ const backfillBrandsStep = createStep(
           featured: item.featured,
           sort_order: item.sort_order,
           seo: {
-            title: `${item.name} Hardware Store | CoreWave Commerce Australia`,
+            title: `${item.name} Hardware Store | VOLTRA Australia`,
             description: `Shop authentic ${item.name} components in AUD (Incl. 10% GST).`,
           },
         });

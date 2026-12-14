@@ -45,12 +45,12 @@ export default function BundleCard({
 
   return (
     <article
-      className="flex flex-col justify-between rounded-card border border-border-subtle bg-surface-page p-5 shadow-card-rest hover:border-corewave-cyan/60 hover:shadow-card-hover transition-all"
+      className="flex flex-col justify-between rounded-card border border-border-subtle bg-surface-page p-5 shadow-card-rest hover:border-voltra-cyan/60 hover:shadow-card-hover transition-all"
       data-testid={`bundle-card-${bundle.id}`}
     >
       <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-2">
-          <span className="rounded-full bg-corewave-cyan/15 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-corewave-cyan-hover">
+          <span className="rounded-full bg-voltra-cyan/15 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-voltra-cyan-hover">
             HARDWARE BUNDLE
           </span>
           {bundle.pricing.savingsPercent > 0 && (
@@ -60,7 +60,7 @@ export default function BundleCard({
           )}
         </div>
 
-        <h3 className="text-base font-bold text-corewave-graphite">
+        <h3 className="text-base font-bold text-voltra-dark">
           {bundle.name}
         </h3>
         {bundle.description && (
@@ -73,10 +73,10 @@ export default function BundleCard({
           {bundle.items.map((item) => (
             <li
               key={item.id}
-              className="flex items-center justify-between gap-2 text-corewave-graphite"
+              className="flex items-center justify-between gap-2 text-voltra-dark"
             >
               <span className="truncate">
-                <span className="font-mono font-semibold text-corewave-blue mr-1">
+                <span className="font-mono font-semibold text-voltra-cyan-text mr-1">
                   {item.qty}×
                 </span>
                 {item.variant?.product_title || item.product_variant_id}
@@ -98,7 +98,7 @@ export default function BundleCard({
         <div>
           <div className="flex items-baseline gap-2">
             <span
-              className="font-mono text-lg font-bold text-corewave-graphite tabular-nums"
+              className="font-mono text-lg font-bold text-voltra-dark tabular-nums"
               data-testid={`bundle-price-${bundle.id}`}
             >
               {convertToLocale({
@@ -125,7 +125,7 @@ export default function BundleCard({
           disabled={!regionId}
           onClick={handleAddBundle}
           data-testid={`add-bundle-${bundle.id}`}
-          className="inline-flex h-9 items-center gap-1.5 rounded-control bg-corewave-blue hover:bg-corewave-blue-hover px-3.5 text-xs font-semibold text-white transition-colors disabled:opacity-50"
+          className="inline-flex h-9 items-center gap-1.5 rounded-control bg-voltra-cyan hover:bg-voltra-cyan-hover px-3.5 text-xs font-semibold text-voltra-black transition-colors disabled:opacity-50"
         >
           {added ? (
             <>

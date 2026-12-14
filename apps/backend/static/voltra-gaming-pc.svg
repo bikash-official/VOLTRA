@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="none">
+  <rect width="640" height="640" rx="32" fill="#000000"/>
+  <rect x="170" y="90" width="300" height="460" rx="20" fill="#1E293B" stroke="#00E5FF" stroke-width="4"/>
+  <rect x="200" y="130" width="240" height="330" rx="10" fill="#0A0A0A" stroke="#334155" stroke-width="3"/>
+  <circle cx="265" cy="220" r="42" stroke="#00E5FF" stroke-width="4"/>
+  <circle cx="375" cy="220" r="42" stroke="#00E5FF" stroke-width="4"/>
+  <rect x="230" y="310" width="180" height="36" rx="6" fill="#00E5FF" fill-opacity="0.35" stroke="#00E5FF" stroke-width="2"/>
+  <rect x="230" y="380" width="180" height="50" rx="6" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+  <text x="320" y="516" text-anchor="middle" fill="#E2E8F0" font-family="system-ui,sans-serif" font-size="22" font-weight="700">VOLTRA GAMING PC</text>
+</svg>

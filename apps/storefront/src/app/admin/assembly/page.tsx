@@ -11,7 +11,7 @@ import { Metadata } from "next"
 export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
-  title: "Workshop Assembly & QC | CoreWave Operations",
+  title: "Workshop Assembly & QC | VOLTRA Operations",
   description:
     "Internal workshop dashboard for Custom PC assembly manifests, serial number tracking, and mandatory quality control sign-off.",
 }

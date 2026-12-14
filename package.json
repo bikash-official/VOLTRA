@@ -1,7 +1,7 @@
 {
-  "name": "corewave-commerce",
-  "description": "CoreWave Commerce Australia — Computer Hardware, Custom PC Builder & B2B Platform.",
-  "author": "CoreWave Commerce",
+  "name": "voltra-commerce",
+  "description": "VOLTRA Australia — Gaming Hardware, Custom PC Builder & B2B Platform.",
+  "author": "VOLTRA Commerce",
   "packageManager": "pnpm@9.15.0",
   "engines": {
     "node": ">=22.23.4"

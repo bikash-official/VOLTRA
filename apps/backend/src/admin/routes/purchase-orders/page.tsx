@@ -236,7 +236,7 @@ const PurchaseOrdersAdminPage = () => {
               className="font-mono text-[11px] uppercase tracking-[0.16em] font-semibold mb-1"
               style={{ color: "#22D3EE" }}
             >
-              CoreWave Procurement &amp; Receiving
+              VOLTRA Procurement &amp; Receiving
             </p>
             <Heading className="font-sans font-bold text-white h1-core">
               Purchase Orders &amp; Goods Receipts

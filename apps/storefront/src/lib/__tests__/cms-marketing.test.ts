@@ -46,7 +46,7 @@ test("CMS slug generation, draft/scheduled visibility, and SEO fallback meta wor
     title: "AM5 Motherboard VRM Guide",
     excerpt: "Compare B650 and X870 VRM thermals.",
   });
-  assert.equal(seo.title, "AM5 Motherboard VRM Guide | CoreWave Commerce Australia");
+  assert.equal(seo.title, "AM5 Motherboard VRM Guide | VOLTRA Australia");
   assert.equal(seo.description, "Compare B650 and X870 VRM thermals.");
 });
 
@@ -56,13 +56,13 @@ test("Coupon validation matrix rejects expired, global over-limit, per-customer 
     subtotal_aud: 250,
     shipping_aud: 15,
     customer_id: "cus_1",
-    customer_email: "buyer@corewave.com.au",
+    customer_email: "buyer@voltra.com.au",
     customer_usage_count: 0,
     items: [
       {
         product_id: "prod_gpu_1",
         collection_id: "pcol_combo",
-        brand_handle: "corewave-graphics",
+        brand_handle: "voltra-graphics",
         quantity: 1,
         unit_price: 250,
       },
@@ -179,18 +179,18 @@ test("Coupon validation matrix rejects expired, global over-limit, per-customer 
 
 test("Newsletter email normalization and CSV serialization prevent injection", () => {
   assert.equal(
-    normalizeSubscriberEmail("  Buyer@CoreWave.COM.AU "),
-    "buyer@corewave.com.au"
+    normalizeSubscriberEmail("  Buyer@VOLTRA.COM.AU "),
+    "buyer@voltra.com.au"
   );
   const csv = serializeSubscribersCsv([
     {
       id: "sub_1",
-      email: "buyer@corewave.com.au",
+      email: "buyer@voltra.com.au",
       status: "subscribed",
       source: "=footer",
       confirmed_at: "2026-12-13T10:00:00Z",
     },
   ]);
   assert.ok(csv.includes("'=footer"));
-  assert.ok(csv.includes("buyer@corewave.com.au"));
+  assert.ok(csv.includes("buyer@voltra.com.au"));
 });

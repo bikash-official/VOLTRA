@@ -41,7 +41,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
   });
 
   if (!verification.valid) {
-    logger.warn(`[corewave-stripe-webhook] Rejected webhook: ${verification.reason}`);
+    logger.warn(`[voltra-stripe-webhook] Rejected webhook: ${verification.reason}`);
     return res.status(400).json({
       message: `Webhook signature verification failed: ${verification.reason}`,
     });
@@ -88,7 +88,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Unknown webhook dispatch error";
-    logger.error(`[corewave-stripe-webhook] Failed to process verified webhook: ${message}`);
+    logger.error(`[voltra-stripe-webhook] Failed to process verified webhook: ${message}`);
     return res.status(500).json({
       message: "Failed to queue verified Stripe webhook event.",
     });

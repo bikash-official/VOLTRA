@@ -214,7 +214,7 @@ const AdminReportsPage = () => {
             className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em]"
             style={{ color: "#22D3EE" }}
           >
-            CoreWave BI · Real-Time Operations &amp; Margin Intelligence
+            VOLTRA BI · Real-Time Operations &amp; Margin Intelligence
           </div>
           <Heading level="h1" className="text-white mt-1">
             Reporting &amp; BI Dashboard

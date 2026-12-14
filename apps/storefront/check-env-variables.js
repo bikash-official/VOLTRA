@@ -4,7 +4,7 @@ const requiredEnvs = [
   {
     key: "NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY",
     description:
-      "Retrieve your publishable API key from CoreWave Operations Admin -> Settings -> Publishable API Keys.",
+      "Retrieve your publishable API key from VOLTRA Operations Admin -> Settings -> Publishable API Keys.",
   },
 ]
 

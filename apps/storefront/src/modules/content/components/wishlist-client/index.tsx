@@ -38,9 +38,9 @@ export function buildWishlistShareMailto(
   shareUrl: string,
   products: Array<{ title: string; formattedPrice?: string | null }>
 ): string {
-  const subject = "My CoreWave Commerce Australia Hardware Wishlist"
+  const subject = "My VOLTRA Australia Hardware Wishlist"
   const lines = [
-    "Here is my saved CoreWave Commerce hardware list:",
+    "Here is my saved VOLTRA hardware list:",
     "",
     ...products.map((p, idx) =>
       p.formattedPrice
@@ -154,7 +154,7 @@ export default function WishlistClient({
   const syncBanner = isViewingShared ? (
     <div
       data-testid="wishlist-shared-banner"
-      className="flex items-center justify-between flex-wrap gap-3 rounded-control border border-corewave-cyan/40 bg-corewave-cyan/10 px-4 py-3 text-xs text-corewave-graphite"
+      className="flex items-center justify-between flex-wrap gap-3 rounded-control border border-voltra-cyan/40 bg-voltra-cyan/10 px-4 py-3 text-xs text-voltra-dark"
     >
       <span className="font-medium">
         Viewing a shared hardware wishlist ({sharedIds.length}{" "}
@@ -164,13 +164,13 @@ export default function WishlistClient({
         <button
           type="button"
           onClick={handleSaveSharedAll}
-          className="rounded-control bg-corewave-blue px-3 py-1.5 font-semibold text-white hover:bg-corewave-blue-hover transition-colors"
+          className="rounded-control bg-voltra-cyan px-3 py-1.5 font-semibold text-voltra-black hover:bg-voltra-cyan-hover transition-colors"
         >
           Save all to my wishlist
         </button>
         <LocalizedClientLink
           href="/wishlist"
-          className="font-semibold text-corewave-blue hover:text-corewave-blue-hover"
+          className="font-semibold text-voltra-cyan-text hover:text-voltra-cyan-hover"
         >
           View my wishlist →
         </LocalizedClientLink>
@@ -185,8 +185,8 @@ export default function WishlistClient({
         <CheckCircleSolid className="w-4 h-4 shrink-0" />
         <span>
           {isSynced
-            ? `Synced to your CoreWave account (${customer.email})`
-            : "Syncing wishlist with your CoreWave account..."}
+            ? `Synced to your VOLTRA account (${customer.email})`
+            : "Syncing wishlist with your VOLTRA account..."}
         </span>
       </span>
     </div>
@@ -198,7 +198,7 @@ export default function WishlistClient({
       <span>Saved to this device — sign in to sync across devices.</span>
       <LocalizedClientLink
         href="/account"
-        className="font-semibold text-corewave-blue hover:text-corewave-blue-hover"
+        className="font-semibold text-voltra-cyan-text hover:text-voltra-cyan-hover"
       >
         Sign in to sync →
       </LocalizedClientLink>
@@ -213,7 +213,7 @@ export default function WishlistClient({
           className="rounded-card border border-border-subtle bg-surface-page p-10 text-center flex flex-col items-center gap-4"
           data-testid="wishlist-empty"
         >
-          <p className="text-lg font-bold text-corewave-graphite">
+          <p className="text-lg font-bold text-voltra-dark">
             Your wishlist is empty — start browsing
           </p>
           <p className="text-sm text-text-secondary max-w-md">
@@ -222,7 +222,7 @@ export default function WishlistClient({
           </p>
           <LocalizedClientLink
             href="/store"
-            className="inline-flex items-center gap-2 rounded-control bg-corewave-blue px-5 py-2.5 text-sm font-semibold text-white hover:bg-corewave-blue-hover transition-colors"
+            className="inline-flex items-center gap-2 rounded-control bg-voltra-cyan px-5 py-2.5 text-sm font-semibold text-voltra-black hover:bg-voltra-cyan-hover transition-colors"
           >
             <span>Browse Hardware Catalogue</span>
             <ArrowRight className="w-4 h-4" />
@@ -258,7 +258,7 @@ export default function WishlistClient({
       <div className="flex items-center justify-between flex-wrap gap-3">
         <p className="text-sm text-text-secondary">
           Showing{" "}
-          <span className="font-mono font-semibold text-corewave-graphite">
+          <span className="font-mono font-semibold text-voltra-dark">
             {products.length}
           </span>{" "}
           saved {products.length === 1 ? "item" : "items"}
@@ -268,7 +268,7 @@ export default function WishlistClient({
             type="button"
             onClick={handleCopyShareLink}
             data-testid="wishlist-copy-link-button"
-            className="inline-flex h-8 items-center gap-1.5 rounded-control border border-border-subtle bg-surface-page px-3 text-xs font-semibold text-corewave-graphite hover:border-corewave-blue hover:text-corewave-blue transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+            className="inline-flex h-8 items-center gap-1.5 rounded-control border border-border-subtle bg-surface-page px-3 text-xs font-semibold text-voltra-dark hover:border-voltra-cyan-text hover:text-voltra-cyan-text transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
           >
             <LinkIcon className="w-3.5 h-3.5" />
             <span>
@@ -282,14 +282,14 @@ export default function WishlistClient({
           <a
             href={mailtoHref}
             data-testid="wishlist-share-email-link"
-            className="inline-flex h-8 items-center gap-1.5 rounded-control border border-border-subtle bg-surface-page px-3 text-xs font-semibold text-corewave-graphite hover:border-corewave-blue hover:text-corewave-blue transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+            className="inline-flex h-8 items-center gap-1.5 rounded-control border border-border-subtle bg-surface-page px-3 text-xs font-semibold text-voltra-dark hover:border-voltra-cyan-text hover:text-voltra-cyan-text transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
           >
             <Envelope className="w-3.5 h-3.5" />
             <span>Share via Email</span>
           </a>
           <LocalizedClientLink
             href="/store"
-            className="ml-1 text-xs font-semibold text-corewave-blue hover:text-corewave-blue-hover"
+            className="ml-1 text-xs font-semibold text-voltra-cyan-text hover:text-voltra-cyan-hover"
           >
             Continue Shopping
           </LocalizedClientLink>

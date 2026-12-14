@@ -330,7 +330,7 @@ resource "aws_lb_listener_rule" "backend_webhook_paths" {
 # AWS WAFv2 Attached to ALB
 resource "aws_wafv2_web_acl" "alb" {
   name        = "${local.name_prefix}-alb-waf"
-  description = "WAF protecting CoreWave Commerce ALB with AWS Managed Rules"
+  description = "WAF protecting VOLTRA ALB with AWS Managed Rules"
   scope       = "REGIONAL"
 
   default_action {
@@ -447,7 +447,7 @@ resource "aws_ecs_task_definition" "backend" {
 
   container_definitions = jsonencode([
     {
-      name      = "corewave-backend"
+      name      = "voltra-backend"
       image     = "${aws_ecr_repository.backend.repository_url}:${var.backend_image_tag}"
       essential = true
       portMappings = [
@@ -470,7 +470,7 @@ resource "aws_ecs_task_definition" "backend" {
         { name = "SUPABASE_STORAGE_REGION", value = var.aws_region },
         { name = "SUPABASE_STORAGE_ENDPOINT", value = var.supabase_storage_endpoint },
         { name = "SUPABASE_STORAGE_PUBLIC_URL", value = var.supabase_storage_public_url },
-        { name = "COREWAVE_PICKUP_POSTCODES", value = "2000-2234,2555-2574,2745-2770" }
+        { name = "VOLTRA_PICKUP_POSTCODES", value = "2000-2234,2555-2574,2745-2770" }
       ]
       secrets = [
         { name = "DATABASE_URL", valueFrom = var.database_url_secret_arn },
@@ -507,7 +507,7 @@ resource "aws_ecs_task_definition" "storefront" {
 
   container_definitions = jsonencode([
     {
-      name      = "corewave-storefront"
+      name      = "voltra-storefront"
       image     = "${aws_ecr_repository.storefront.repository_url}:${var.storefront_image_tag}"
       essential = true
       portMappings = [
@@ -566,7 +566,7 @@ resource "aws_ecs_service" "backend" {
 
   load_balancer {
     target_group_arn = aws_lb_target_group.backend.arn
-    container_name   = "corewave-backend"
+    container_name   = "voltra-backend"
     container_port   = 9000
   }
 
@@ -598,7 +598,7 @@ resource "aws_ecs_service" "storefront" {
 
   load_balancer {
     target_group_arn = aws_lb_target_group.storefront.arn
-    container_name   = "corewave-storefront"
+    container_name   = "voltra-storefront"
     container_port   = 8000
   }
 

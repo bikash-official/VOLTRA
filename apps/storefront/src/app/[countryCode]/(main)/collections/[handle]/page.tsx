@@ -6,7 +6,7 @@ import {
 } from "@/lib/data/phase-10-4e"
 import { listRegions } from "@/lib/data/regions"
 import {
-  COREWAVE_COLLECTION_CAMPAIGNS,
+  VOLTRA_COLLECTION_CAMPAIGNS,
   getCollectionCampaignMeta,
 } from "@/lib/util/collections"
 import {
@@ -74,7 +74,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     getSiteOrigin(),
   ])
 
-  const knownMeta = COREWAVE_COLLECTION_CAMPAIGNS[params.handle]
+  const knownMeta = VOLTRA_COLLECTION_CAMPAIGNS[params.handle]
   if (!collection && !knownMeta) {
     notFound()
   }
@@ -110,7 +110,7 @@ export default async function CollectionPage(props: Props) {
       : Promise.resolve([]),
   ])
 
-  const knownMeta = COREWAVE_COLLECTION_CAMPAIGNS[params.handle]
+  const knownMeta = VOLTRA_COLLECTION_CAMPAIGNS[params.handle]
   if (!collection && !knownMeta) {
     notFound()
   }

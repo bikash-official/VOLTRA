@@ -68,7 +68,7 @@ export function ProductBreadcrumb({
 
       <LocalizedClientLink
         href="/"
-        className="hover:text-corewave-blue transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+        className="hover:text-voltra-cyan-text transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
       >
         Home
       </LocalizedClientLink>
@@ -78,7 +78,7 @@ export function ProductBreadcrumb({
           <ChevronRight className="text-neutral-400 shrink-0" aria-hidden="true" />
           <LocalizedClientLink
             href="/store"
-            className="hover:text-corewave-blue transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+            className="hover:text-voltra-cyan-text transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
           >
             Hardware
           </LocalizedClientLink>
@@ -90,7 +90,7 @@ export function ProductBreadcrumb({
           <ChevronRight className="text-neutral-400 shrink-0" aria-hidden="true" />
           <LocalizedClientLink
             href={`/categories/${category.handle}`}
-            className="hover:text-corewave-blue transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+            className="hover:text-voltra-cyan-text transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
           >
             {category.name}
           </LocalizedClientLink>
@@ -99,7 +99,7 @@ export function ProductBreadcrumb({
 
       <ChevronRight className="text-neutral-400 shrink-0" aria-hidden="true" />
       <span
-        className="font-medium text-corewave-graphite truncate max-w-[260px] tablet:max-w-md"
+        className="font-medium text-voltra-dark truncate max-w-[260px] tablet:max-w-md"
         aria-current="page"
       >
         {product.title}

@@ -15,14 +15,14 @@ export const createAdminUser = async (adminHeaders, appContainer) => {
   const user = await userModule.createUsers({
     first_name: "Admin",
     last_name: "User",
-    email: "admin@corewave.com.au",
+    email: "admin@voltra.com.au",
   });
 
   const authIdentity = await authModule.createAuthIdentities({
     provider_identities: [
       {
         provider: "emailpass",
-        entity_id: "admin@corewave.com.au",
+        entity_id: "admin@voltra.com.au",
       },
     ],
     app_metadata: {

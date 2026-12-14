@@ -52,7 +52,7 @@ const LoginTemplate = ({ regions }: { regions: HttpTypes.StoreRegion[] }) => {
           )}
         </div>
 
-        <div className="relative overflow-hidden bg-gradient-to-br from-corewave-navy via-corewave-graphite to-corewave-slate text-white p-8 small:p-12 flex flex-col justify-between">
+        <div className="relative overflow-hidden bg-gradient-to-br from-voltra-black via-voltra-dark to-voltra-elevated text-white p-8 small:p-12 flex flex-col justify-between">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 opacity-20"
@@ -64,25 +64,26 @@ const LoginTemplate = ({ regions }: { regions: HttpTypes.StoreRegion[] }) => {
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-corewave-cyan/20 blur-3xl"
+            className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-voltra-cyan/20 blur-3xl"
           />
 
           <div className="relative z-10 flex items-center gap-3">
-            <LogoIcon className="w-9 h-9" />
-            <div>
-              <p className="font-bold text-base tracking-tight">CoreWave</p>
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-corewave-cyan font-semibold">
-                Commerce Australia
-              </p>
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/voltra-logo.svg"
+              alt="VOLTRA"
+              width={148}
+              height={26}
+              className="h-7 w-auto"
+            />
           </div>
 
           <div className="relative z-10 my-8 flex flex-col gap-4">
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-corewave-cyan font-semibold">
-              Technology. Performance. Possibility.
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-voltra-cyan font-bold">
+              BUILD. PLAY. DOMINATE. · Technology. Performance. Possibility.
             </p>
-            <h2 className="text-2xl small:text-3xl font-bold tracking-tight text-balance">
-              Retail Speed Meets Corporate Procurement Control
+            <h2 className="font-display italic text-2xl small:text-3xl font-bold uppercase tracking-tight text-balance">
+              Gaming Power Meets Corporate Procurement Control
             </h2>
             <p className="text-sm text-slate-300 leading-relaxed max-w-md">
               Manage saved hardware builds, request formal B2B quotes, enforce
@@ -91,23 +92,23 @@ const LoginTemplate = ({ regions }: { regions: HttpTypes.StoreRegion[] }) => {
 
             <ul className="flex flex-col gap-2.5 pt-2 text-xs text-slate-200">
               <li className="flex items-center gap-2">
-                <CheckCircleSolid className="text-corewave-cyan shrink-0" />
+                <CheckCircleSolid className="text-voltra-cyan shrink-0" />
                 <span>AUD tax-inclusive GST pricing &amp; corporate invoicing</span>
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircleSolid className="text-corewave-cyan shrink-0" />
+                <CheckCircleSolid className="text-voltra-cyan shrink-0" />
                 <span>Company roles, employee limits &amp; purchase approvals</span>
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircleSolid className="text-corewave-cyan shrink-0" />
+                <CheckCircleSolid className="text-voltra-cyan shrink-0" />
                 <span>Workshop-verified Custom PC serial tracking</span>
               </li>
             </ul>
           </div>
 
           <div className="relative z-10 flex items-center gap-2 rounded-control border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs text-slate-300">
-            <ShieldCheck className="text-corewave-cyan shrink-0" />
-            <span>Protected local authentication · CoreWave AU Sandbox</span>
+            <ShieldCheck className="text-voltra-cyan shrink-0" />
+            <span>Protected local authentication · VOLTRA AU Sandbox</span>
           </div>
         </div>
       </div>

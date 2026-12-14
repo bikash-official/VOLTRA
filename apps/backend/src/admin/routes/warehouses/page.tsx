@@ -99,13 +99,13 @@ const WarehousesAdminPage = () => {
               className="font-mono text-[11px] uppercase tracking-[0.16em] font-semibold mb-1"
               style={{ color: "#22D3EE" }}
             >
-              CoreWave Logistics Network
+              VOLTRA Logistics Network
             </p>
             <Heading className="font-sans font-bold text-white h1-core">
               Warehouses &amp; Partner Hubs
             </Heading>
             <Text size="small" style={{ color: "#CBD5E1" }}>
-              Configure CoreWave hubs vs Melbourne Partner Hub processing times,
+              Configure VOLTRA hubs vs Melbourne Partner Hub processing times,
               Click &amp; Collect pickup eligibility, and low-stock thresholds.
             </Text>
           </div>

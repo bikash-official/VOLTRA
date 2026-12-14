@@ -24,9 +24,9 @@ import {
 
 test("Brand backfill aggregates metadata.brand deterministically and sorts featured strip", () => {
   const rows = buildBackfillBrandsFromProducts([
-    { id: "prod_1", metadata: { brand: "CoreWave Graphics" } },
-    { id: "prod_2", metadata: { brand: "CoreWave Graphics" } },
-    { id: "prod_3", metadata: { brand: "CoreWave Memory" } },
+    { id: "prod_1", metadata: { brand: "VOLTRA Graphics" } },
+    { id: "prod_2", metadata: { brand: "VOLTRA Graphics" } },
+    { id: "prod_3", metadata: { brand: "VOLTRA Memory" } },
   ]);
   assert.equal(rows.length, 2);
   assert.deepEqual(rows[0].product_ids, ["prod_1", "prod_2"]);
@@ -81,7 +81,7 @@ test("Prebuilt recipe expands BOM components and fails atomically when one compo
       locations: [
         {
           stock_location_id: "sloc_syd",
-          location_name: "CoreWave Sydney Hub",
+          location_name: "VOLTRA Sydney Hub",
           location_kind: "corewave_hub",
           stocked_quantity: qty,
           reserved_quantity: 0,
@@ -147,12 +147,12 @@ test("Comparison attribute manager scopes by category, respects sort order, and 
     {
       id: "p1",
       categories: [{ handle: "cpus" }],
-      metadata: { brand: "CoreWave Processors", socket: "AM5", tdp_watts: 120 },
+      metadata: { brand: "VOLTRA Processors", socket: "AM5", tdp_watts: 120 },
     },
     {
       id: "p2",
       categories: [{ handle: "cpus" }],
-      metadata: { brand: "CoreWave Processors", socket: "AM5", tdp_watts: 65 },
+      metadata: { brand: "VOLTRA Processors", socket: "AM5", tdp_watts: 65 },
     },
   ];
 
@@ -177,7 +177,7 @@ test("BI Report computes period buckets, GST-exempt margin math, and strictly re
         created_at: "2026-12-10T10:00:00Z",
         category_handle: "gpus",
         category_name: "Graphics Cards",
-        brand_name: "CoreWave Graphics",
+        brand_name: "VOLTRA Graphics",
         quantity: 1,
         line_total_aud: 1100,
         line_tax_aud: 100,
@@ -189,7 +189,7 @@ test("BI Report computes period buckets, GST-exempt margin math, and strictly re
         created_at: "2026-12-11T10:00:00Z",
         category_handle: "software",
         category_name: "GST-Exempt",
-        brand_name: "CoreWave Direct",
+        brand_name: "VOLTRA Direct",
         quantity: 1,
         line_total_aud: 500,
         line_tax_aud: 0,
@@ -200,7 +200,7 @@ test("BI Report computes period buckets, GST-exempt margin math, and strictly re
     lowStock: [
       {
         variant_id: "var_1",
-        sku: "CW-LOW-1",
+        sku: "VT-LOW-1",
         product_title: "Test GPU",
         location_name: "Sydney Hub",
         stocked_quantity: 2,

@@ -46,16 +46,16 @@ export function buildBackfillBrandsFromProducts<
 >(
   products: P[],
   featuredHandles: ReadonlySet<string> = new Set([
-    "corewave-graphics",
-    "corewave-processors",
-    "corewave-memory",
-    "corewave-storage",
-    "corewave-cooling",
-    "corewave-cases",
-    "corewave-power",
-    "corewave-networking",
-    "corewave-displays",
-    "corewave-peripherals",
+    "voltra-graphics",
+    "voltra-processors",
+    "voltra-memory",
+    "voltra-storage",
+    "voltra-cooling",
+    "voltra-cases",
+    "voltra-power",
+    "voltra-networking",
+    "voltra-displays",
+    "voltra-peripherals",
   ])
 ): Array<{
   name: string;

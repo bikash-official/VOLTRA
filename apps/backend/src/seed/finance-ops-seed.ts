@@ -30,7 +30,7 @@ export async function seedInitialFinanceOps(
 
   if (createdCount > 0) {
     logger.info(
-      `Seeded ${createdCount} standard CoreWave AU refund reason(s).`
+      `Seeded ${createdCount} standard VOLTRA AU refund reason(s).`
     );
   }
 }

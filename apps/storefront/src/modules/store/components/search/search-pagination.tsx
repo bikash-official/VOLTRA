@@ -32,8 +32,8 @@ const SearchPagination = ({
         className={clx(
           "inline-flex min-h-[32px] min-w-[32px] items-center justify-center rounded-control px-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus",
           isCurrent
-            ? "bg-corewave-graphite text-white"
-            : "text-neutral-700 hover:bg-surface-muted hover:text-corewave-graphite"
+            ? "bg-voltra-dark text-white"
+            : "text-neutral-700 hover:bg-surface-muted hover:text-voltra-dark"
         )}
         disabled={isCurrent}
         onClick={() => refine(page)}
@@ -62,7 +62,7 @@ const SearchPagination = ({
           <button
             type="button"
             aria-label="Previous page"
-            className="inline-flex min-h-[32px] min-w-[32px] items-center justify-center rounded-control text-lg text-neutral-700 hover:bg-surface-muted hover:text-corewave-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+            className="inline-flex min-h-[32px] min-w-[32px] items-center justify-center rounded-control text-lg text-neutral-700 hover:bg-surface-muted hover:text-voltra-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
             onClick={() => refine(currentRefinement - 1)}
           >
             &lsaquo;
@@ -83,7 +83,7 @@ const SearchPagination = ({
           <button
             type="button"
             aria-label="Next page"
-            className="inline-flex min-h-[32px] min-w-[32px] items-center justify-center rounded-control text-lg text-neutral-700 hover:bg-surface-muted hover:text-corewave-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+            className="inline-flex min-h-[32px] min-w-[32px] items-center justify-center rounded-control text-lg text-neutral-700 hover:bg-surface-muted hover:text-voltra-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
             onClick={() => refine(currentRefinement + 1)}
           >
             &rsaquo;

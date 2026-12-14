@@ -29,7 +29,7 @@ const CheckoutTotals: React.FC<{
         <div className="flex items-center justify-between gap-2">
           <Text>Subtotal</Text>
           <Text
-            className="font-medium text-corewave-graphite tabular-nums"
+            className="font-medium text-voltra-dark tabular-nums"
             data-testid="cart-item-subtotal"
             data-value={item_subtotal || 0}
           >
@@ -52,7 +52,7 @@ const CheckoutTotals: React.FC<{
         <div className="flex items-center justify-between gap-2">
           <Text>Shipping</Text>
           <Text
-            className="font-medium text-corewave-graphite tabular-nums"
+            className="font-medium text-voltra-dark tabular-nums"
             data-testid="cart-shipping"
             data-value={shipping_total || 0}
           >
@@ -64,7 +64,7 @@ const CheckoutTotals: React.FC<{
         <div className="flex items-center justify-between gap-2">
           <Text>{isAud ? "GST (10% Tax Component)" : "Taxes"}</Text>
           <Text
-            className="font-medium text-corewave-graphite tabular-nums"
+            className="font-medium text-voltra-dark tabular-nums"
             data-testid="cart-taxes"
             data-value={tax_total || 0}
           >
@@ -86,7 +86,7 @@ const CheckoutTotals: React.FC<{
         )}
       </div>
       <Divider className="my-3" />
-      <div className="flex items-center justify-between text-corewave-graphite">
+      <div className="flex items-center justify-between text-voltra-dark">
         <div className="flex flex-col">
           <Text className="text-base font-bold">Total</Text>
           {isAud && (
@@ -96,7 +96,7 @@ const CheckoutTotals: React.FC<{
           )}
         </div>
         <Text
-          className="text-xl font-bold tabular-nums text-corewave-graphite"
+          className="text-xl font-bold tabular-nums text-voltra-dark"
           data-testid="cart-total"
           data-value={total || 0}
         >

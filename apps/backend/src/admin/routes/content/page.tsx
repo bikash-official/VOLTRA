@@ -59,7 +59,7 @@ const AdminContentPage = () => {
   const [excerpt, setExcerpt] = useState("");
   const [body, setBody] = useState("");
   const [heroImageUrl, setHeroImageUrl] = useState("");
-  const [author, setAuthor] = useState("CoreWave Editorial Team");
+  const [author, setAuthor] = useState("VOLTRA Editorial Team");
   const [categoryLabel, setCategoryLabel] = useState("Hardware Engineering");
   const [status, setStatus] = useState<ContentPageRow["status"]>("published");
   const [publishedAt, setPublishedAt] = useState("");
@@ -94,7 +94,7 @@ const AdminContentPage = () => {
     setExcerpt("");
     setBody("");
     setHeroImageUrl("");
-    setAuthor("CoreWave Editorial Team");
+    setAuthor("VOLTRA Editorial Team");
     setCategoryLabel("Hardware Engineering");
     setStatus("published");
     setPublishedAt("");
@@ -113,7 +113,7 @@ const AdminContentPage = () => {
     setExcerpt(row.excerpt || "");
     setBody(row.body || "");
     setHeroImageUrl(row.hero_image_url || "");
-    setAuthor(row.author || "CoreWave Editorial Team");
+    setAuthor(row.author || "VOLTRA Editorial Team");
     setCategoryLabel(row.category_label || "");
     setStatus(row.status);
     setPublishedAt(row.published_at ? row.published_at.slice(0, 16) : "");
@@ -231,7 +231,7 @@ const AdminContentPage = () => {
             className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em]"
             style={{ color: "#22D3EE" }}
           >
-            CoreWave CMS · Blog &amp; Buying Guides
+            VOLTRA CMS · Blog &amp; Buying Guides
           </div>
           <Heading level="h1" className="text-white mt-1">
             Editorial Content Manager
@@ -406,7 +406,7 @@ const AdminContentPage = () => {
               <Input
                 value={author}
                 onChange={(e) => setAuthor(e.target.value)}
-                placeholder="CoreWave Editorial Team"
+                placeholder="VOLTRA Editorial Team"
               />
             </div>
 

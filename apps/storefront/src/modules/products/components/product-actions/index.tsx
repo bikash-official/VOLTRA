@@ -171,12 +171,12 @@ export default function ProductActions({
     (selectedVariant?.id
       ? liveAvailByVariant[selectedVariant.id] ??
         ((selectedVariant.metadata as Record<string, unknown> | undefined)
-          ?._corewave_availability as StorefrontVariantAvailability | undefined)
+          ?._voltra_availability as StorefrontVariantAvailability | undefined)
       : undefined) ?? null
 
   let stockState: "in_stock" | "supplier" | "out_of_stock" = "out_of_stock"
   let stockHeadline = "Out of Stock"
-  let stockSubtext = "Currently unavailable across CoreWave warehouses."
+  let stockSubtext = "Currently unavailable across VOLTRA warehouses."
 
   if (resolvedAvailability) {
     stockState = resolvedAvailability.tone
@@ -187,7 +187,7 @@ export default function ProductActions({
     stockHeadline = isUnmanaged
       ? "In Stock"
       : `In Stock (${inventoryQty} available)`
-    stockSubtext = "Dispatches from CoreWave warehouse."
+    stockSubtext = "Dispatches from VOLTRA warehouse."
   } else if (inventoryQty > 0) {
     stockState = "supplier"
     stockHeadline = `Low Stock (${inventoryQty} remaining)`
@@ -224,7 +224,7 @@ export default function ProductActions({
     typeof pricedProduct.metadata?.brand === "string" &&
     pricedProduct.metadata.brand.trim()
       ? pricedProduct.metadata.brand.trim()
-      : pricedProduct.categories?.[0]?.name || "CoreWave Hardware"
+      : pricedProduct.categories?.[0]?.name || "VOLTRA Hardware"
 
   const variantMpn =
     typeof (selectedVariant?.metadata as any)?.mpn === "string"
@@ -333,7 +333,7 @@ export default function ProductActions({
         </span>
 
         <h1
-          className="text-2xl tablet:text-display-lg font-bold text-corewave-graphite leading-tight"
+          className="text-2xl tablet:text-display-lg font-bold text-voltra-dark leading-tight"
           data-testid="product-title"
         >
           {pricedProduct.title}
@@ -364,7 +364,7 @@ export default function ProductActions({
               <span
                 className={clx(
                   "font-mono text-3xl font-bold tabular-nums",
-                  isOnSale ? "text-corewave-blue" : "text-corewave-graphite"
+                  isOnSale ? "text-voltra-cyan-text" : "text-voltra-dark"
                 )}
                 data-testid="product-price"
                 data-value={activePrice.calculated_price_number}
@@ -457,7 +457,7 @@ export default function ProductActions({
               {warrantyMonths !== null && (
                 <span
                   data-testid="pdp-warranty-note"
-                  className="font-mono text-[11px] font-semibold text-corewave-graphite"
+                  className="font-mono text-[11px] font-semibold text-voltra-dark"
                 >
                   {warrantyMonths} months warranty
                 </span>
@@ -500,12 +500,12 @@ export default function ProductActions({
             aria-label="Decrease quantity"
             disabled={!canPurchase || clampedQty <= 1}
             onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-            className="inline-flex h-9 w-9 items-center justify-center rounded text-base font-semibold text-corewave-graphite hover:bg-white disabled:opacity-35 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+            className="inline-flex h-9 w-9 items-center justify-center rounded text-base font-semibold text-voltra-dark hover:bg-white disabled:opacity-35 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
           >
             −
           </MotionScaleButton>
           <span
-            className="w-10 text-center font-mono text-sm font-semibold text-corewave-graphite tabular-nums"
+            className="w-10 text-center font-mono text-sm font-semibold text-voltra-dark tabular-nums"
             data-testid="buybox-quantity"
           >
             {clampedQty}
@@ -515,7 +515,7 @@ export default function ProductActions({
             aria-label="Increase quantity"
             disabled={!canPurchase || clampedQty >= maxQuantity}
             onClick={() => setQuantity((q) => Math.min(maxQuantity, q + 1))}
-            className="inline-flex h-9 w-9 items-center justify-center rounded text-base font-semibold text-corewave-graphite hover:bg-white disabled:opacity-35 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+            className="inline-flex h-9 w-9 items-center justify-center rounded text-base font-semibold text-voltra-dark hover:bg-white disabled:opacity-35 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
           >
             +
           </MotionScaleButton>
@@ -532,7 +532,7 @@ export default function ProductActions({
             buttonState === "added"
               ? "bg-status-stock"
               : canPurchase
-              ? "bg-corewave-blue hover:bg-corewave-blue-hover"
+              ? "bg-voltra-cyan-text hover:bg-voltra-cyan-text-hover"
               : "cursor-not-allowed bg-neutral-300 text-neutral-600"
           )}
         >
@@ -564,7 +564,7 @@ export default function ProductActions({
             "inline-flex h-12 px-4 items-center justify-center gap-2 rounded-control border text-sm font-medium transition-colors duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus",
             wishlisted
               ? "border-status-oos/35 bg-status-oos-bg text-status-oos"
-              : "border-border-subtle bg-surface-subtle text-corewave-graphite hover:border-border-strong hover:bg-white"
+              : "border-border-subtle bg-surface-subtle text-voltra-dark hover:border-border-strong hover:bg-white"
           )}
         >
           <HeartIcon filled={wishlisted} />
@@ -576,9 +576,9 @@ export default function ProductActions({
 
       {/* Delivery Estimator Box */}
       <div className="flex items-start gap-3 rounded-control border border-border-subtle bg-surface-subtle p-3.5 text-xs text-neutral-600">
-        <TruckFast className="text-corewave-blue shrink-0 mt-0.5" />
+        <TruckFast className="text-voltra-cyan-text shrink-0 mt-0.5" />
         <div>
-          <p className="font-semibold text-corewave-graphite">
+          <p className="font-semibold text-voltra-dark">
             Delivery &amp; Dispatch Estimate
           </p>
           <p className="mt-0.5 leading-relaxed">{dispatchCopy}</p>
@@ -592,7 +592,7 @@ export default function ProductActions({
             type="button"
             onClick={() => setShowBulkTable((v) => !v)}
             aria-expanded={showBulkTable}
-            className="flex w-full items-center justify-between text-xs font-semibold text-corewave-graphite hover:text-corewave-blue rounded py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+            className="flex w-full items-center justify-between text-xs font-semibold text-voltra-dark hover:text-voltra-cyan-text rounded py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
           >
             <span>Bulk / Multi-SKU Order Matrix ({variants.length} variants)</span>
             <ChevronDown

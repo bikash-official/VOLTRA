@@ -34,10 +34,10 @@ import {
 } from "@medusajs/medusa/core-flows";
 import { getStripePaymentConfig } from "../lib/stripe-config";
 import {
-  COREWAVE_CATEGORIES,
-  COREWAVE_COLLECTIONS,
-  COREWAVE_TEST_PRODUCTS,
-} from "../seed/corewave-au-catalog";
+  VOLTRA_CATEGORIES,
+  VOLTRA_COLLECTIONS,
+  VOLTRA_TEST_PRODUCTS,
+} from "../seed/voltra-au-catalog";
 import { SYDNEY_WAREHOUSE_NAME } from "../utils/au-shipping-rules";
 import { DEFAULT_REGION_STORE_POLICIES } from "../utils/region-store-policies";
 import { ModuleCompanySpendingLimitResetFrequency } from "../types/company/module";
@@ -68,7 +68,7 @@ export default async function initial_data_seed({
     process.env.MEDUSA_BACKEND_URL || "http://localhost:9000"
   ).replace(/\/$/, "");
 
-  logger.info("Seeding CoreWave Australia-first store configuration...");
+  logger.info("Seeding VOLTRA Australia-first store configuration...");
 
   // 1. Sales Channel
   const { data: existingSalesChannels } = await query.graph({
@@ -85,7 +85,7 @@ export default async function initial_data_seed({
             salesChannelsData: [
               {
                 name: "Default Sales Channel",
-                description: "CoreWave Australia Online Storefront",
+                description: "VOLTRA Australia Online Storefront",
               },
             ],
           },
@@ -108,7 +108,7 @@ export default async function initial_data_seed({
       input: {
         api_keys: [
           {
-            title: "CoreWave Publishable API Key",
+            title: "VOLTRA Publishable API Key",
             type: "publishable",
             created_by: "",
           },
@@ -136,7 +136,7 @@ export default async function initial_data_seed({
       input: {
         stores: [
           {
-            name: "CoreWave Commerce",
+            name: "VOLTRA",
             supported_currencies: [
               {
                 currency_code: "aud",
@@ -157,7 +157,7 @@ export default async function initial_data_seed({
       input: {
         selector: { id: existingStores[0].id },
         update: {
-          name: "CoreWave Commerce",
+          name: "VOLTRA",
           supported_currencies: [
             {
               currency_code: "aud",
@@ -229,7 +229,7 @@ export default async function initial_data_seed({
         },
       });
       logger.info(
-        `[corewave-seed] Linked pp_stripe_stripe to Australia region (${australiaRegion.id}).`
+        `[voltra-seed] Linked pp_stripe_stripe to Australia region (${australiaRegion.id}).`
       );
     }
   }
@@ -759,7 +759,7 @@ export default async function initial_data_seed({
     fields: ["id", "handle"],
   });
 
-  const collectionsToCreate = COREWAVE_COLLECTIONS.filter(
+  const collectionsToCreate = VOLTRA_COLLECTIONS.filter(
     (c) => !existingCollections.some((ec: any) => ec.handle === c.handle)
   );
 
@@ -777,13 +777,13 @@ export default async function initial_data_seed({
     allCollections.map((c: any) => [c.handle, c.id])
   );
 
-  // 10. 14 CoreWave Hardware Categories
+  // 10. 14 VOLTRA Hardware Categories
   const { data: existingCategories } = await query.graph({
     entity: "product_category",
     fields: ["id", "handle", "name"],
   });
 
-  const categoriesToCreate = COREWAVE_CATEGORIES.filter(
+  const categoriesToCreate = VOLTRA_CATEGORIES.filter(
     (cat) => !existingCategories.some((ec: any) => ec.handle === cat.handle)
   ).map((cat, index) => ({
     name: cat.name,
@@ -807,7 +807,7 @@ export default async function initial_data_seed({
     allCategories.map((c: any) => [c.handle, c.id])
   );
 
-  // 11. Original CoreWave Test Products + Real Inventory Levels at Sydney Warehouse
+  // 11. Original VOLTRA Test Products + Real Inventory Levels at Sydney Warehouse
   const { data: existingProducts } = await query.graph({
     entity: "product",
     fields: ["id", "handle", "collection_id", "description", "metadata"],
@@ -821,12 +821,12 @@ export default async function initial_data_seed({
 
   // Idempotently sync collection_id, updated en-AU descriptions, and price-history/spec metadata
   // for existing seeded test SKUs (never mutates non-test merchant products).
-  const existingTestProductUpdates = COREWAVE_TEST_PRODUCTS.flatMap((p) => {
+  const existingTestProductUpdates = VOLTRA_TEST_PRODUCTS.flatMap((p) => {
     const existing = existingProductByHandle.get(p.handle);
     if (!existing) return [];
     const existingMeta = (existing.metadata ?? {}) as Record<string, unknown>;
     const isSeededTestSku =
-      existingMeta.is_test_product === true || p.handle.startsWith("cw-test-");
+      existingMeta.is_test_product === true || p.handle.startsWith("vt-test-");
     if (!isSeededTestSku) return [];
 
     const targetCollectionId = p.collectionHandle
@@ -872,7 +872,7 @@ export default async function initial_data_seed({
     });
   }
 
-  const productsToSeed = COREWAVE_TEST_PRODUCTS.filter(
+  const productsToSeed = VOLTRA_TEST_PRODUCTS.filter(
     (p) => !existingProductHandles.has(p.handle)
   );
 
@@ -1005,7 +1005,7 @@ export default async function initial_data_seed({
 
   // 12. Optional Local Dev Admin & Default B2B Buyer Seed (only when enabled in local dev)
   if (
-    process.env.COREWAVE_SEED_ADMIN === "true" ||
+    process.env.VOLTRA_SEED_ADMIN === "true" ||
     process.env.NODE_ENV !== "production"
   ) {
     const authService = container.resolve(Modules.AUTH);
@@ -1077,111 +1077,111 @@ export default async function initial_data_seed({
         },
       });
       logger.info(
-        `Seeded local CoreWave staff user (${spec.email}) as '${spec.role}'.`
+        `Seeded local VOLTRA staff user (${spec.email}) as '${spec.role}'.`
       );
     };
 
     const staffSeeds = [
       {
         email: (
-          process.env.COREWAVE_SEED_ADMIN_EMAIL || "admin@corewave.com.au"
+          process.env.VOLTRA_SEED_ADMIN_EMAIL || "admin@voltra.com.au"
         ).trim(),
         password:
-          process.env.COREWAVE_SEED_ADMIN_PASSWORD || "CoreWaveAdmin123!",
-        firstName: "CoreWave",
+          process.env.VOLTRA_SEED_ADMIN_PASSWORD || "VoltraAdmin123!",
+        firstName: "VOLTRA",
         lastName: "Admin",
         role: "super_admin" as const,
       },
       {
         email: (
-          process.env.COREWAVE_SEED_MERCH_EMAIL || "merch@corewave.com.au"
+          process.env.VOLTRA_SEED_MERCH_EMAIL || "merch@voltra.com.au"
         ).trim(),
         password:
-          process.env.COREWAVE_SEED_MERCH_PASSWORD || "CoreWaveMerch123!",
+          process.env.VOLTRA_SEED_MERCH_PASSWORD || "VOLTRAMerch123!",
         firstName: "Maya",
         lastName: "Merch",
         role: "merchandiser" as const,
       },
       {
         email: (
-          process.env.COREWAVE_SEED_TECH_EMAIL || "tech@corewave.com.au"
+          process.env.VOLTRA_SEED_TECH_EMAIL || "tech@voltra.com.au"
         ).trim(),
         password:
-          process.env.COREWAVE_SEED_TECH_PASSWORD || "CoreWaveTech123!",
+          process.env.VOLTRA_SEED_TECH_PASSWORD || "VOLTRATech123!",
         firstName: "Sam",
         lastName: "Tech",
         role: "fulfillment_technician" as const,
       },
       {
-        email: "supplier@corewave.com.au",
+        email: "supplier@voltra.com.au",
         password:
-          process.env.COREWAVE_SEED_SUPPLIER_PASSWORD || "CoreWaveSup123!",
+          process.env.VOLTRA_SEED_SUPPLIER_PASSWORD || "VOLTRASup123!",
         firstName: "Liam",
         lastName: "Supplier",
         role: "supplier_manager" as const,
       },
       {
-        email: "purchasing@corewave.com.au",
+        email: "purchasing@voltra.com.au",
         password:
-          process.env.COREWAVE_SEED_PURCHASING_PASSWORD || "CoreWavePurch123!",
+          process.env.VOLTRA_SEED_PURCHASING_PASSWORD || "VOLTRAPurch123!",
         firstName: "Priya",
         lastName: "Purchasing",
         role: "purchasing_manager" as const,
       },
       {
-        email: "inventory@corewave.com.au",
+        email: "inventory@voltra.com.au",
         password:
-          process.env.COREWAVE_SEED_INVENTORY_PASSWORD || "CoreWaveInv123!",
+          process.env.VOLTRA_SEED_INVENTORY_PASSWORD || "VOLTRAInv123!",
         firstName: "Noah",
         lastName: "Inventory",
         role: "inventory_manager" as const,
       },
       {
-        email: "finance@corewave.com.au",
+        email: "finance@voltra.com.au",
         password:
-          process.env.COREWAVE_SEED_FINANCE_PASSWORD || "CoreWaveFinance123!",
+          process.env.VOLTRA_SEED_FINANCE_PASSWORD || "VOLTRAFinance123!",
         firstName: "Elena",
         lastName: "Finance",
         role: "finance_manager" as const,
       },
       {
-        email: "support@corewave.com.au",
+        email: "support@voltra.com.au",
         password:
-          process.env.COREWAVE_SEED_SUPPORT_PASSWORD || "CoreWaveSupport123!",
+          process.env.VOLTRA_SEED_SUPPORT_PASSWORD || "VOLTRASupport123!",
         firstName: "Samira",
         lastName: "Support",
         role: "support_agent" as const,
       },
       {
-        email: "marketing@corewave.com.au",
+        email: "marketing@voltra.com.au",
         password:
-          process.env.COREWAVE_SEED_MARKETING_PASSWORD ||
-          "CoreWaveMarketing123!",
+          process.env.VOLTRA_SEED_MARKETING_PASSWORD ||
+          "VOLTRAMarketing123!",
         firstName: "Maya",
         lastName: "Marketing",
         role: "marketing_manager" as const,
       },
       {
-        email: "qc@corewave.com.au",
+        email: "qc@voltra.com.au",
         password:
-          process.env.COREWAVE_SEED_QC_PASSWORD || "CoreWaveQc123!",
+          process.env.VOLTRA_SEED_QC_PASSWORD || "VOLTRAQc123!",
         firstName: "Quinn",
         lastName: "QC",
         role: "qc_manager" as const,
       },
       {
-        email: "sales@corewave.com.au",
+        email: "sales@voltra.com.au",
         password:
-          process.env.COREWAVE_SEED_SALES_PASSWORD || "CoreWaveSales123!",
+          process.env.VOLTRA_SEED_SALES_PASSWORD || "VOLTRASales123!",
         firstName: "Jordan",
         lastName: "Sales",
         role: "sales_manager" as const,
       },
       {
-        email: "catalogue@corewave.com.au",
+        email: "catalogue@voltra.com.au",
         password:
-          process.env.COREWAVE_SEED_CATALOGUE_PASSWORD ||
-          "CoreWaveCatalogue123!",
+          process.env.VOLTRA_SEED_CATALOGUE_PASSWORD ||
+          "VOLTRACatalogue123!",
         firstName: "claire",
         lastName: "Catalogue",
         role: "catalogue_manager" as const,
@@ -1194,10 +1194,10 @@ export default async function initial_data_seed({
 
     // Default B2B Storefront Buyer + Company Account
     const buyerEmail = (
-      process.env.COREWAVE_SEED_BUYER_EMAIL || "buyer@corewave.com.au"
+      process.env.VOLTRA_SEED_BUYER_EMAIL || "buyer@voltra.com.au"
     ).trim();
     const buyerPassword =
-      process.env.COREWAVE_SEED_BUYER_PASSWORD || "CoreWaveBuyer123!";
+      process.env.VOLTRA_SEED_BUYER_PASSWORD || "VoltraBuyer123!";
 
     const { data: existingBuyers } = await query.graph({
       entity: "customer",
@@ -1228,7 +1228,7 @@ export default async function initial_data_seed({
                 first_name: "Alex",
                 last_name: "Chen",
                 phone: "+61 400 123 456",
-                company_name: "CoreWave Partner IT Pty Ltd",
+                company_name: "VOLTRA Partner IT Pty Ltd",
               },
             },
           });
@@ -1236,7 +1236,7 @@ export default async function initial_data_seed({
         const { data: existingCompanies } = await query.graph({
           entity: "company",
           fields: ["id", "email"],
-          filters: { email: "procurement@corewave.com.au" },
+          filters: { email: "procurement@voltra.com.au" },
         });
 
         let partnerCompanyId = existingCompanies[0]?.id as string | undefined;
@@ -1246,8 +1246,8 @@ export default async function initial_data_seed({
           ).run({
             input: [
               {
-                name: "CoreWave Partner IT Pty Ltd",
-                email: "procurement@corewave.com.au",
+                name: "VOLTRA Partner IT Pty Ltd",
+                email: "procurement@voltra.com.au",
                 phone: "+61 2 8000 1234",
                 address: "Level 8, 100 George St",
                 city: "Sydney",
@@ -1279,7 +1279,7 @@ export default async function initial_data_seed({
         }
 
         logger.info(
-          `Seeded local B2B buyer (${buyerEmail}) under CoreWave Partner IT Pty Ltd.`
+          `Seeded local B2B buyer (${buyerEmail}) under VOLTRA Partner IT Pty Ltd.`
         );
       }
     }
@@ -1295,6 +1295,6 @@ export default async function initial_data_seed({
   await seedInitialPhase104e(container, collectionIdByHandle);
 
   logger.info(
-    `Finished seeding CoreWave Australia-first data (publishable key id: ${publishableApiKey.id}, token: ${publishableApiKey.token ?? "check_medusa_admin"}).`
+    `Finished seeding VOLTRA Australia-first data (publishable key id: ${publishableApiKey.id}, token: ${publishableApiKey.token ?? "check_medusa_admin"}).`
   );
 }

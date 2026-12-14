@@ -64,7 +64,7 @@ export default function RecommendedForYou({
         <div>
           <h2
             id="recommended-for-you-heading"
-            className="text-xl small:text-2xl font-bold text-corewave-graphite"
+            className="text-xl small:text-2xl font-bold text-voltra-dark"
           >
             {title}
           </h2>
@@ -75,7 +75,7 @@ export default function RecommendedForYou({
 
         <LocalizedClientLink
           href={ctaHref || "/store"}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-corewave-blue hover:text-corewave-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-voltra-cyan-text hover:text-voltra-cyan-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
         >
           <span>View all</span>
           <ArrowRight className="w-3.5 h-3.5" />

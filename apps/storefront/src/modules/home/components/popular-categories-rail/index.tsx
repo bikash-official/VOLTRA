@@ -121,7 +121,7 @@ export default function PopularCategoriesRail({
           <div>
             <h2
               id="popular-categories-heading"
-              className="text-xl small:text-2xl font-bold text-corewave-graphite"
+              className="text-xl small:text-2xl font-bold text-voltra-dark"
             >
               {title}
             </h2>
@@ -135,7 +135,7 @@ export default function PopularCategoriesRail({
               type="button"
               onClick={() => scrollByStep(-1)}
               aria-label="Scroll categories left"
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-border-subtle bg-surface-subtle text-corewave-graphite hover:border-corewave-cyan hover:text-corewave-blue transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-border-subtle bg-surface-subtle text-voltra-dark hover:border-voltra-cyan hover:text-voltra-cyan-text transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -143,13 +143,13 @@ export default function PopularCategoriesRail({
               type="button"
               onClick={() => scrollByStep(1)}
               aria-label="Scroll categories right"
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-border-subtle bg-surface-subtle text-corewave-graphite hover:border-corewave-cyan hover:text-corewave-blue transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-border-subtle bg-surface-subtle text-voltra-dark hover:border-voltra-cyan hover:text-voltra-cyan-text transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
             <LocalizedClientLink
               href="/store"
-              className="hidden mobile:inline-flex items-center gap-1 ml-1 text-xs font-semibold text-corewave-blue hover:text-corewave-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
+              className="hidden mobile:inline-flex items-center gap-1 ml-1 text-xs font-semibold text-voltra-cyan-text hover:text-voltra-cyan-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
             >
               <span>View all</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -202,9 +202,9 @@ export default function PopularCategoriesRail({
                   key={key}
                   href={`/categories/${cat.handle}`}
                   draggable={false}
-                  className="group snap-start shrink-0 w-[164px] mobile:w-[180px] rounded-card border border-border-subtle bg-surface-subtle overflow-hidden shadow-card-rest hover:border-corewave-cyan hover:shadow-card-hover transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                  className="group snap-start shrink-0 w-[164px] mobile:w-[180px] rounded-card border border-border-subtle bg-surface-subtle overflow-hidden shadow-card-rest hover:border-voltra-cyan hover:shadow-card-hover transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-corewave-navy">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-voltra-black">
                     <SafeImage
                       src={photo.url}
                       alt={cat.name || photo.alt}
@@ -215,11 +215,11 @@ export default function PopularCategoriesRail({
                     />
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-corewave-navy/70 via-transparent to-transparent"
+                      className="absolute inset-0 bg-gradient-to-t from-voltra-black/70 via-transparent to-transparent"
                     />
                   </div>
                   <div className="px-3 py-2.5 bg-surface-page">
-                    <span className="inline-flex w-full items-center justify-center rounded-full bg-indigo-50 px-2.5 py-1 text-center text-xs font-bold text-indigo-700 group-hover:bg-corewave-navy group-hover:text-corewave-cyan transition-colors truncate">
+                    <span className="inline-flex w-full items-center justify-center rounded-full bg-indigo-50 px-2.5 py-1 text-center text-xs font-bold text-indigo-700 group-hover:bg-voltra-black group-hover:text-voltra-cyan transition-colors truncate">
                       {cat.name}
                     </span>
                   </div>

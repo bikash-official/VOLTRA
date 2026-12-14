@@ -1,6 +1,6 @@
 "use client"
 
-import { CW_EASE_OUT } from "@/lib/motion"
+import { VT_EASE_EXPO } from "@/lib/motion"
 import { PRODUCT_INDEX_NAME, searchClient } from "@/lib/search-client"
 import { HttpTypes } from "@medusajs/types"
 import type { SearchClient } from "instantsearch.js"
@@ -39,7 +39,7 @@ export default function SearchModal({
             initial={shouldReduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={shouldReduceMotion ? undefined : { opacity: 0 }}
-            transition={{ duration: 0.16, ease: CW_EASE_OUT }}
+            transition={{ duration: 0.16, ease: VT_EASE_EXPO }}
             onClick={onClose}
             className="fixed inset-0 bg-surface-glass-dark backdrop-blur-sm"
           />
@@ -53,7 +53,7 @@ export default function SearchModal({
             exit={
               shouldReduceMotion ? undefined : { opacity: 0, y: -8, scale: 0.98 }
             }
-            transition={{ duration: 0.2, ease: CW_EASE_OUT }}
+            transition={{ duration: 0.2, ease: VT_EASE_EXPO }}
             className="relative z-10 w-full max-w-2xl rounded-card border border-border-subtle bg-surface-page shadow-2xl overflow-hidden"
           >
             <InstantSearch

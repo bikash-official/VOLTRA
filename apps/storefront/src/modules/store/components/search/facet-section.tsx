@@ -12,7 +12,7 @@ const FacetSection = ({
   <AccordionPrimitive.Item value={value} className="px-4 py-3.5">
     <AccordionPrimitive.Header>
       <AccordionPrimitive.Trigger className="group flex w-full items-center justify-between text-left rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
-        <span className="text-sm font-semibold text-corewave-graphite">
+        <span className="text-sm font-semibold text-voltra-dark">
           {title}
         </span>
         <ChevronDown className="text-neutral-500 transition-transform duration-ui group-data-[state=open]:rotate-180" />

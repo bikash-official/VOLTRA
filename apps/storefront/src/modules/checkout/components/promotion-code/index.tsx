@@ -4,7 +4,7 @@ import {
   applyPromotionCodeWithResult,
   applyPromotions,
 } from "@/lib/data/cart"
-import { CW_EASE_OUT, MotionScaleButton } from "@/lib/motion"
+import { VT_EASE_EXPO, MotionScaleButton } from "@/lib/motion"
 import { getCartApprovalStatus } from "@/lib/util/get-cart-approval-status"
 import { convertToLocale } from "@/lib/util/money"
 import Spinner from "@/modules/common/icons/spinner"
@@ -91,7 +91,7 @@ const PromotionCode: React.FC<PromotionCodeProps> = ({ cart }) => {
             htmlFor="promotion-input"
             className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-text-secondary mb-2"
           >
-            <Tag className="w-3.5 h-3.5 text-corewave-blue" aria-hidden="true" />
+            <Tag className="w-3.5 h-3.5 text-voltra-cyan-text" aria-hidden="true" />
             <span>Promo Code</span>
           </label>
           <div className="grid grid-cols-[1fr_auto] w-full gap-2">
@@ -106,13 +106,13 @@ const PromotionCode: React.FC<PromotionCodeProps> = ({ cart }) => {
               }}
               placeholder="Enter promo code"
               disabled={isApplying}
-              className="h-10 w-full rounded-control border border-border-subtle bg-surface-page px-3 text-sm text-corewave-graphite placeholder:text-text-muted focus:outline-none focus:border-corewave-blue focus-visible:ring-2 focus-visible:ring-border-focus"
+              className="h-10 w-full rounded-control border border-border-subtle bg-surface-page px-3 text-sm text-voltra-dark placeholder:text-text-muted focus:outline-none focus:border-voltra-cyan-text focus-visible:ring-2 focus-visible:ring-border-focus"
               data-testid="discount-input"
             />
             <MotionScaleButton
               type="submit"
               disabled={isApplying}
-              className="h-10 px-4 rounded-control bg-corewave-graphite hover:bg-corewave-navy text-white text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+              className="h-10 px-4 rounded-control bg-voltra-dark hover:bg-voltra-black text-white text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
               data-testid="discount-apply-button"
             >
               {isApplying ? (
@@ -133,7 +133,7 @@ const PromotionCode: React.FC<PromotionCodeProps> = ({ cart }) => {
                 initial={{ opacity: 0, y: -4 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
-                transition={{ duration: 0.18, ease: CW_EASE_OUT }}
+                transition={{ duration: 0.18, ease: VT_EASE_EXPO }}
                 role="status"
                 aria-live="polite"
                 className={

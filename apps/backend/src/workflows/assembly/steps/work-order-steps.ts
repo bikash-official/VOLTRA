@@ -197,7 +197,7 @@ export const createWorkOrderStep = createStep(
       `${firstName} ${lastName}`.trim() ||
       order.customer?.email ||
       order.email ||
-      "CoreWave Customer";
+      "VOLTRA Customer";
 
     const prebuiltService: PrebuiltModuleService =
       container.resolve(PREBUILT_MODULE);

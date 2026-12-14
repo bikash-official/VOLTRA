@@ -63,7 +63,7 @@ const MerchandisingAdminPage = () => {
               className="font-mono text-[11px] uppercase tracking-[0.16em] font-semibold mb-1"
               style={{ color: "#22D3EE" }}
             >
-              CoreWave Merchandising Engine
+              VOLTRA Merchandising Engine
             </p>
             <Heading className="font-sans font-bold text-white h1-core">
               Homepage, Campaigns, Bundles &amp; Announcements

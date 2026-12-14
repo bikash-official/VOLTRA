@@ -7,7 +7,7 @@ import { Metadata } from "next"
 export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
-  title: "CoreWave Business & Corporate Procurement | Australia",
+  title: "VOLTRA Business & Corporate Procurement | Australia",
   description:
     "B2B hardware supply, bulk corporate quotes, spending approvals, GST invoicing, and dedicated Sydney workshop dispatch across Australia.",
 }
@@ -30,10 +30,10 @@ export default async function BusinessPage(props: {
   return (
     <PageTransition className="bg-surface-subtle min-h-[75vh] py-10 small:py-14">
       <div className="content-container flex flex-col gap-10">
-        <section className="rounded-card bg-gradient-to-br from-corewave-navy to-corewave-graphite p-8 small:p-12 text-white shadow-card">
+        <section className="rounded-card bg-gradient-to-br from-voltra-black to-voltra-dark p-8 small:p-12 text-white shadow-card">
           <div className="flex flex-wrap items-center gap-2 mb-4">
-            <span className="inline-flex rounded-pill bg-corewave-cyan/20 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-corewave-cyan">
-              CoreWave Business · B2B Procurement
+            <span className="inline-flex rounded-pill bg-voltra-cyan/20 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-voltra-cyan">
+              VOLTRA Business · B2B Procurement
             </span>
             <span
               data-testid="business-sku-count"
@@ -54,7 +54,7 @@ export default async function BusinessPage(props: {
           <div className="mt-7 flex flex-wrap gap-3">
             <LocalizedClientLink
               href="/account?view=register"
-              className="inline-flex items-center gap-2 rounded-control bg-corewave-cyan px-5 py-3 text-sm font-bold text-corewave-graphite hover:bg-cyan-300 transition-colors"
+              className="inline-flex items-center gap-2 rounded-control bg-voltra-cyan px-5 py-3 text-sm font-bold text-voltra-dark hover:bg-cyan-300 transition-colors"
             >
               <span>Request a Corporate Account</span>
               <ArrowRight className="w-4 h-4" />
@@ -70,8 +70,8 @@ export default async function BusinessPage(props: {
 
         <section className="grid grid-cols-1 small:grid-cols-3 gap-5">
           <div className="rounded-card border border-border-subtle bg-surface-page p-6">
-            <Buildings className="w-6 h-6 text-corewave-blue mb-3" />
-            <h2 className="text-base font-bold text-corewave-graphite">
+            <Buildings className="w-6 h-6 text-voltra-cyan-text mb-3" />
+            <h2 className="text-base font-bold text-voltra-dark">
               Approval Workflows &amp; Spending Limits
             </h2>
             <p className="mt-2 text-xs text-text-secondary leading-relaxed">
@@ -80,18 +80,18 @@ export default async function BusinessPage(props: {
             </p>
           </div>
           <div className="rounded-card border border-border-subtle bg-surface-page p-6">
-            <ReceiptPercent className="w-6 h-6 text-corewave-blue mb-3" />
-            <h2 className="text-base font-bold text-corewave-graphite">
+            <ReceiptPercent className="w-6 h-6 text-voltra-cyan-text mb-3" />
+            <h2 className="text-base font-bold text-voltra-dark">
               Formal B2B Quotes &amp; AUD GST Invoices
             </h2>
             <p className="mt-2 text-xs text-text-secondary leading-relaxed">
               Convert carts directly into formal quote requests, negotiate unit
-              pricing with CoreWave operations, and settle via company invoice.
+              pricing with VOLTRA operations, and settle via company invoice.
             </p>
           </div>
           <div className="rounded-card border border-border-subtle bg-surface-page p-6">
-            <TruckFast className="w-6 h-6 text-corewave-blue mb-3" />
-            <h2 className="text-base font-bold text-corewave-graphite">
+            <TruckFast className="w-6 h-6 text-voltra-cyan-text mb-3" />
+            <h2 className="text-base font-bold text-voltra-dark">
               Sydney Workshop Assembly &amp; QC
             </h2>
             <p className="mt-2 text-xs text-text-secondary leading-relaxed">
@@ -106,11 +106,11 @@ export default async function BusinessPage(props: {
           className="rounded-card border border-border-subtle bg-surface-page p-7 flex flex-col small:flex-row items-start small:items-center justify-between gap-6"
         >
           <div className="max-w-2xl">
-            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-corewave-blue">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-voltra-cyan-text">
               Affiliate &amp; System Integrator Partners
             </span>
-            <h2 className="mt-1 text-xl font-bold text-corewave-graphite">
-              Partner with CoreWave Commerce
+            <h2 className="mt-1 text-xl font-bold text-voltra-dark">
+              Partner with VOLTRA
             </h2>
             <ul className="mt-3 flex flex-col gap-1.5 text-xs text-text-secondary">
               <li className="flex items-center gap-2">
@@ -129,7 +129,7 @@ export default async function BusinessPage(props: {
           </div>
           <LocalizedClientLink
             href="/contact"
-            className="inline-flex shrink-0 items-center gap-2 rounded-control bg-corewave-graphite px-5 py-2.5 text-xs font-semibold text-white hover:bg-slate-800 transition-colors"
+            className="inline-flex shrink-0 items-center gap-2 rounded-control bg-voltra-dark px-5 py-2.5 text-xs font-semibold text-white hover:bg-slate-800 transition-colors"
           >
             <span>Contact B2B Partnerships</span>
             <ArrowRight className="w-3.5 h-3.5" />

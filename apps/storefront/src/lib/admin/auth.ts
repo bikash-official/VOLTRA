@@ -1,6 +1,6 @@
 import { cookies } from "next/headers"
 
-export const ADMIN_TOKEN_COOKIE = "corewave_admin_jwt"
+export const ADMIN_TOKEN_COOKIE = "voltra_admin_jwt"
 const ALLOWED_ROLES = new Set([
   "super_admin",
   "fulfillment_technician",

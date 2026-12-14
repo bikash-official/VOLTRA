@@ -5,19 +5,28 @@ import { Analytics } from "@vercel/analytics/next"
 import { GeistMono } from "geist/font/mono"
 import { GeistSans } from "geist/font/sans"
 import { Metadata } from "next"
+import { Space_Grotesk } from "next/font/google"
 import "@/styles/globals.css"
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-voltra-display",
+  display: "swap",
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseURL()),
   title: {
-    default: "CoreWave Commerce | Computer Hardware & Electronics Australia",
-    template: "%s | CoreWave Commerce",
+    default: "VOLTRA | Gaming Hardware, Custom PCs & Electronics Australia",
+    template: "%s | VOLTRA",
   },
   description:
-    "Technology. Performance. Possibility. Australian computer hardware, gaming PCs, custom PC builder, and B2B technology procurement.",
+    "BUILD. PLAY. DOMINATE. Technology. Performance. Possibility. Australian computer hardware, gaming systems, custom PC builder, and B2B procurement.",
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
+      { url: "/voltra-icon.svg", type: "image/svg+xml" },
       { url: "/favicon.svg", type: "image/svg+xml" },
       { url: "/favicon.ico", sizes: "any" },
       { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
@@ -36,12 +45,12 @@ export default function RootLayout(props: { children: React.ReactNode }) {
     <html
       lang="en-AU"
       data-mode="light"
-      className={`${GeistSans.variable} ${GeistMono.variable}`}
+      className={`${GeistSans.variable} ${GeistMono.variable} ${spaceGrotesk.variable}`}
     >
       <head>
         <link rel="ucp" href="/.well-known/ucp" />
       </head>
-      <body className="font-sans bg-surface-page text-corewave-graphite antialiased">
+      <body className="font-sans bg-surface-page text-voltra-dark antialiased">
         <MotionProvider>
           <main className="relative min-h-screen">{props.children}</main>
           <Toaster className="z-[99999]" position="bottom-left" />

@@ -53,10 +53,10 @@ export const GET = async (
     financeOps.listCorewaveRefundRecords({ status: RefundRecordStatus.CAPTURED }),
   ]);
 
-  const corewaveRefundsByOrder = new Map<string, number>();
+  const voltraRefundsByOrder = new Map<string, number>();
   for (const rf of capturedRefundRecords) {
-    const prev = corewaveRefundsByOrder.get(rf.order_id) ?? 0;
-    corewaveRefundsByOrder.set(rf.order_id, prev + Number(rf.amount_aud ?? 0));
+    const prev = voltraRefundsByOrder.get(rf.order_id) ?? 0;
+    voltraRefundsByOrder.set(rf.order_id, prev + Number(rf.amount_aud ?? 0));
   }
 
   const orderList = (orders ?? []) as any[];
@@ -153,7 +153,7 @@ export const GET = async (
       }
     }
 
-    const orderCwRefunded = corewaveRefundsByOrder.get(order.id) ?? 0;
+    const orderCwRefunded = voltraRefundsByOrder.get(order.id) ?? 0;
     refundedTotalAud += Math.max(orderNativeRefunded, orderCwRefunded);
 
     if (orderCaptured > 0) {

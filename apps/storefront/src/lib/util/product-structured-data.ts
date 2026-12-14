@@ -6,7 +6,7 @@ import {
   getRegionPolicies,
 } from "./store-policies"
 
-const STORE_NAME = "CoreWave Commerce"
+const STORE_NAME = "VOLTRA"
 
 const SCHEMA_IN_STOCK = "https://schema.org/InStock"
 const SCHEMA_OUT_OF_STOCK = "https://schema.org/OutOfStock"
@@ -171,7 +171,7 @@ export const buildProductStructuredData = ({
             : {}),
           author: {
             "@type": "Person",
-            name: r.author_name || "CoreWave Customer",
+            name: r.author_name || "VOLTRA Customer",
           },
           reviewRating: {
             "@type": "Rating",

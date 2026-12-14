@@ -67,7 +67,7 @@ export default function NewArrivalsCarousel({
         <div>
           <h2
             id="new-arrivals-heading"
-            className="text-xl small:text-2xl font-bold text-corewave-graphite"
+            className="text-xl small:text-2xl font-bold text-voltra-dark"
           >
             {title}
           </h2>
@@ -81,7 +81,7 @@ export default function NewArrivalsCarousel({
             type="button"
             onClick={() => scrollByAmount(-1)}
             aria-label="Previous new arrivals"
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-border-subtle bg-surface-page text-corewave-graphite hover:border-corewave-cyan hover:text-corewave-blue transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-border-subtle bg-surface-page text-voltra-dark hover:border-voltra-cyan hover:text-voltra-cyan-text transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -89,13 +89,13 @@ export default function NewArrivalsCarousel({
             type="button"
             onClick={() => scrollByAmount(1)}
             aria-label="Next new arrivals"
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-border-subtle bg-surface-page text-corewave-graphite hover:border-corewave-cyan hover:text-corewave-blue transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-border-subtle bg-surface-page text-voltra-dark hover:border-voltra-cyan hover:text-voltra-cyan-text transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
           <LocalizedClientLink
             href={ctaHref || "/collections/new-arrivals"}
-            className="inline-flex items-center gap-1 ml-1 text-xs font-semibold text-corewave-blue hover:text-corewave-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
+            className="inline-flex items-center gap-1 ml-1 text-xs font-semibold text-voltra-cyan-text hover:text-voltra-cyan-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
           >
             <span>View All</span>
             <ArrowRight className="w-3.5 h-3.5" />

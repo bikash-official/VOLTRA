@@ -15,7 +15,7 @@ export const POST = async (
       ticket_id: req.params.id,
       sender_type: SupportMessageSenderType.STAFF,
       sender_id: actor?.id || actor?.email || "support-staff",
-      sender_name: actor?.email || "CoreWave Support",
+      sender_name: actor?.email || "VOLTRA Support",
       body: body.body,
     },
   });

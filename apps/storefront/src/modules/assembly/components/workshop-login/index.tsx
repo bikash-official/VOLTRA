@@ -43,12 +43,12 @@ export function WorkshopLogin() {
     <PageTransition className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4">
       <div className="w-full max-w-md rounded-card border border-slate-800 bg-slate-900 p-7 shadow-2xl">
         <div className="flex items-center gap-3 mb-5 border-b border-slate-800 pb-4">
-          <div className="flex h-10 w-10 items-center justify-center rounded-control bg-corewave-cyan/15 text-corewave-cyan">
+          <div className="flex h-10 w-10 items-center justify-center rounded-control bg-voltra-cyan/15 text-voltra-cyan">
             <LockClosedSolid />
           </div>
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-corewave-cyan font-semibold">
-              CoreWave Internal Operations
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-voltra-cyan font-semibold">
+              VOLTRA Internal Operations
             </p>
             <h1 className="text-xl font-bold text-white">
               Workshop Assembly &amp; QC
@@ -57,10 +57,10 @@ export function WorkshopLogin() {
         </div>
 
         <p className="text-xs text-slate-300 leading-relaxed mb-5">
-          Restricted internal portal. Sign in with a CoreWave staff user
-          carrying the <span className="font-mono text-corewave-cyan">admin</span>{" "}
+          Restricted internal portal. Sign in with a VOLTRA staff user
+          carrying the <span className="font-mono text-voltra-cyan">admin</span>{" "}
           or{" "}
-          <span className="font-mono text-corewave-cyan">
+          <span className="font-mono text-voltra-cyan">
             fulfillment_technician
           </span>{" "}
           role.
@@ -82,8 +82,8 @@ export function WorkshopLogin() {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@corewave.com.au"
-              className="h-11 w-full rounded-control border border-slate-700 bg-slate-950 px-3.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-corewave-cyan focus-visible:ring-2 focus-visible:ring-corewave-cyan"
+              placeholder="admin@voltra.com.au"
+              className="h-11 w-full rounded-control border border-slate-700 bg-slate-950 px-3.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-voltra-cyan focus-visible:ring-2 focus-visible:ring-voltra-cyan"
             />
           </div>
 
@@ -102,7 +102,7 @@ export function WorkshopLogin() {
               autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="h-11 w-full rounded-control border border-slate-700 bg-slate-950 px-3.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-corewave-cyan focus-visible:ring-2 focus-visible:ring-corewave-cyan"
+              className="h-11 w-full rounded-control border border-slate-700 bg-slate-950 px-3.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-voltra-cyan focus-visible:ring-2 focus-visible:ring-voltra-cyan"
             />
           </div>
 
@@ -118,7 +118,7 @@ export function WorkshopLogin() {
           <MotionScaleButton
             type="submit"
             disabled={isSubmitting}
-            className="mt-1 h-11 w-full rounded-control bg-corewave-cyan hover:bg-corewave-cyan-hover text-slate-950 font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="mt-1 h-11 w-full rounded-control bg-voltra-cyan hover:bg-voltra-cyan-hover text-slate-950 font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             {isSubmitting ? (
               <>
@@ -132,7 +132,7 @@ export function WorkshopLogin() {
         </form>
 
         <div className="mt-5 pt-4 border-t border-slate-800 flex items-start gap-2 text-[11px] text-slate-400">
-          <ShieldCheck className="w-4 h-4 text-corewave-cyan shrink-0 mt-0.5" />
+          <ShieldCheck className="w-4 h-4 text-voltra-cyan shrink-0 mt-0.5" />
           <span>
             Need a local staff account? Create one via{" "}
             <code className="font-mono text-slate-200">

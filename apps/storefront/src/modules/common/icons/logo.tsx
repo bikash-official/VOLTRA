@@ -2,33 +2,29 @@ import { IconProps } from "@/types/icon"
 
 const LogoIcon: React.FC<IconProps> = (props) => (
   <svg
-    width="28"
-    height="28"
-    viewBox="0 0 28 28"
+    width="32"
+    height="32"
+    viewBox="0 0 64 64"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
     {...props}
   >
-    <rect width="28" height="28" rx="7" fill="#111827" />
+    <rect width="64" height="64" rx="12" fill="#000000" />
     <rect
-      x="0.75"
-      y="0.75"
-      width="26.5"
-      height="26.5"
-      rx="6.25"
-      stroke="#3B82F6"
-      strokeOpacity="0.35"
-      strokeWidth="1.5"
+      x="1.5"
+      y="1.5"
+      width="61"
+      height="61"
+      rx="10.5"
+      stroke="#00E5FF"
+      strokeOpacity="0.55"
+      strokeWidth="2"
     />
     <path
-      d="M7 14.5H10.2L12.1 9.5L15.1 18.5L17.4 12.2L19.1 14.5H21"
-      stroke="#06B6D4"
-      strokeWidth="2.1"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      d="M10 15H27L34 39L49 15H56L37 51H23L15 22L8 15H10Z"
+      fill="#00E5FF"
     />
-    <circle cx="21.5" cy="14.5" r="1.4" fill="#3B82F6" />
   </svg>
 )
 

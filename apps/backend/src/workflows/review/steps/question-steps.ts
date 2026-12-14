@@ -72,7 +72,7 @@ export const createProductQuestionStep = createStep(
         .trim() ||
       (typeof customer.email === "string"
         ? customer.email.split("@")[0]
-        : "CoreWave Customer");
+        : "VOLTRA Customer");
 
     const created = await reviewService.createProductQuestions({
       product_id: input.productId,
@@ -122,7 +122,7 @@ export const moderateProductQuestionStep = createStep(
       status: input.status,
       answer: cleanedAnswer || null,
       answered_by: cleanedAnswer
-        ? input.answeredBy || existing.answered_by || "CoreWave Hardware Support"
+        ? input.answeredBy || existing.answered_by || "VOLTRA Hardware Support"
         : existing.answered_by,
       answered_at: cleanedAnswer ? new Date() : existing.answered_at,
     });

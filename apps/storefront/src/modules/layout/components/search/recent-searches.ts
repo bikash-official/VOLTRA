@@ -1,9 +1,10 @@
 "use client"
 
+import { migrateLegacyStorageKey } from "../../../../lib/util/storage-migration"
 import { HttpTypes } from "@medusajs/types"
 import { useCallback, useSyncExternalStore } from "react"
 
-const STORAGE_KEY = "corewave:recent-searches:v1"
+const STORAGE_KEY = "voltra:recent-searches:v1"
 const MAX_RECENT = 6
 const EMPTY_LIST: string[] = []
 
@@ -44,7 +45,9 @@ function getSnapshot(): string[] {
   }
 
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY)
+    const raw =
+      migrateLegacyStorageKey(STORAGE_KEY, ":recent-searches:v1") ??
+      window.localStorage.getItem(STORAGE_KEY)
     if (raw === cachedRaw) {
       return cachedTerms
     }

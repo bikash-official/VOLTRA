@@ -1,6 +1,6 @@
 "use client"
 
-import { CW_EASE_OUT } from "@/lib/motion"
+import { VT_EASE_EXPO } from "@/lib/motion"
 import PlaceholderImage from "@/modules/common/icons/placeholder-image"
 import { ArrowLeftMini, ArrowRightMini } from "@medusajs/icons"
 import { HttpTypes } from "@medusajs/types"
@@ -116,7 +116,7 @@ const ImageGallery = ({ product }: ImageGalleryProps) => {
                   className={clx(
                     "relative aspect-square w-20 overflow-hidden rounded-control border bg-surface-page p-1.5 transition-[border-color,box-shadow] duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus",
                     isSelected
-                      ? "border-corewave-blue ring-2 ring-corewave-blue/25"
+                      ? "border-voltra-cyan-text ring-2 ring-voltra-cyan-text/25"
                       : "border-border-subtle hover:border-border-strong"
                   )}
                 >
@@ -150,7 +150,7 @@ const ImageGallery = ({ product }: ImageGalleryProps) => {
                   exit={
                     shouldReduceMotion ? undefined : { opacity: 0, scale: 0.985 }
                   }
-                  transition={{ duration: 0.22, ease: CW_EASE_OUT }}
+                  transition={{ duration: 0.22, ease: VT_EASE_EXPO }}
                   className="relative h-full w-full"
                 >
                   <Image
@@ -178,7 +178,7 @@ const ImageGallery = ({ product }: ImageGalleryProps) => {
                   onClick={() => selectIndex(selectedIndex - 1)}
                   disabled={selectedIndex === 0}
                   aria-label="Previous image"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full border border-border-subtle bg-white/90 text-corewave-graphite shadow-sm hover:border-corewave-blue disabled:opacity-35 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full border border-border-subtle bg-white/90 text-voltra-dark shadow-sm hover:border-voltra-cyan-text disabled:opacity-35 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
                 >
                   <ArrowLeftMini />
                 </button>
@@ -187,7 +187,7 @@ const ImageGallery = ({ product }: ImageGalleryProps) => {
                   onClick={() => selectIndex(selectedIndex + 1)}
                   disabled={selectedIndex === galleryImages.length - 1}
                   aria-label="Next image"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full border border-border-subtle bg-white/90 text-corewave-graphite shadow-sm hover:border-corewave-blue disabled:opacity-35 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full border border-border-subtle bg-white/90 text-voltra-dark shadow-sm hover:border-voltra-cyan-text disabled:opacity-35 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
                 >
                   <ArrowRightMini />
                 </button>
@@ -247,7 +247,7 @@ const ImageGallery = ({ product }: ImageGalleryProps) => {
                       className={clx(
                         "h-2 rounded-full transition-all duration-micro",
                         isSelected
-                          ? "w-6 bg-corewave-blue"
+                          ? "w-6 bg-voltra-cyan-text"
                           : "w-2 bg-border-strong hover:bg-neutral-400"
                       )}
                     />

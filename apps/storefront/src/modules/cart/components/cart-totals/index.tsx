@@ -33,7 +33,7 @@ const CartTotals: React.FC = () => {
           <Text
             data-testid="cart-item-subtotal"
             data-value={item_subtotal || 0}
-            className="font-mono font-medium text-corewave-graphite tabular-nums"
+            className="font-mono font-medium text-voltra-dark tabular-nums"
           >
             {convertToLocale({ amount: item_subtotal ?? 0, currency_code })}
           </Text>
@@ -58,7 +58,7 @@ const CartTotals: React.FC = () => {
           <Text
             data-testid="cart-shipping"
             data-value={shipping_total || 0}
-            className="font-mono text-corewave-graphite tabular-nums"
+            className="font-mono text-voltra-dark tabular-nums"
           >
             {shipping_total
               ? convertToLocale({ amount: shipping_total, currency_code })
@@ -73,7 +73,7 @@ const CartTotals: React.FC = () => {
           <Text
             data-testid="cart-taxes"
             data-value={tax_total || 0}
-            className="font-mono text-corewave-graphite tabular-nums"
+            className="font-mono text-voltra-dark tabular-nums"
           >
             {convertToLocale({ amount: tax_total ?? 0, currency_code })}
           </Text>
@@ -96,7 +96,7 @@ const CartTotals: React.FC = () => {
 
       <Divider className="my-3" />
 
-      <div className="flex items-center justify-between text-corewave-graphite">
+      <div className="flex items-center justify-between text-voltra-dark">
         <Text className="text-sm font-semibold">Total</Text>
         <Text
           className="font-mono text-xl font-bold tabular-nums"

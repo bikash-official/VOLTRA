@@ -31,10 +31,10 @@ export default async function Checkout(props: {
     <Wrapper cart={cart} stripePublishableKey={stripePublishableKey}>
       <div className="content-container py-6 small:py-10">
         <div className="mb-5">
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-corewave-cyan-hover font-semibold">
-            CoreWave Checkout
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-voltra-cyan-hover font-semibold">
+            VOLTRA Checkout
           </p>
-          <h1 className="text-2xl small:text-3xl font-bold text-corewave-graphite mt-0.5">
+          <h1 className="text-2xl small:text-3xl font-bold text-voltra-dark mt-0.5">
             Complete your hardware order
           </h1>
         </div>

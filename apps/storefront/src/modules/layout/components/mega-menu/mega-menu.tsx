@@ -1,7 +1,7 @@
 "use client"
 
 import {
-  CW_EASE_OUT,
+  VT_EASE_EXPO,
   megaMenuVariants,
   mobileDrawerVariants,
 } from "@/lib/motion"
@@ -99,7 +99,7 @@ const MegaMenu = ({
           aria-label="Open navigation menu"
           aria-expanded={isMobileOpen}
           whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-control border border-border-subtle bg-surface-subtle text-corewave-graphite hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-corewave-blue transition-colors duration-micro"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-control border border-white/15 bg-voltra-elevated text-white hover:border-voltra-cyan hover:text-voltra-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan transition-colors duration-micro"
         >
           <BarsThree />
         </m.button>
@@ -118,10 +118,10 @@ const MegaMenu = ({
             aria-expanded={isDesktopOpen}
             aria-haspopup="true"
             className={clx(
-              "inline-flex h-9 items-center gap-1.5 rounded-control px-3 text-sm font-medium transition-colors duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-corewave-blue",
+              "inline-flex h-9 items-center gap-1.5 rounded-control px-3 text-sm font-medium transition-colors duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan",
               isDesktopOpen
-                ? "bg-corewave-graphite text-white"
-                : "text-corewave-graphite hover:bg-surface-muted"
+                ? "bg-voltra-cyan text-voltra-black font-semibold shadow-cyan-glow"
+                : "text-slate-100 hover:bg-white/10 hover:text-voltra-cyan"
             )}
           >
             <span>Categories</span>
@@ -140,26 +140,26 @@ const MegaMenu = ({
                   initial={shouldReduceMotion ? false : { opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={shouldReduceMotion ? undefined : { opacity: 0 }}
-                  transition={{ duration: 0.16, ease: CW_EASE_OUT }}
+                  transition={{ duration: 0.16, ease: VT_EASE_EXPO }}
                   onClick={() => setIsDesktopOpen(false)}
-                  className="fixed inset-x-0 top-[72px] bottom-0 bg-corewave-graphite/30 backdrop-blur-[2px] z-40"
+                  className="fixed inset-x-0 top-[72px] bottom-0 bg-voltra-black/75 backdrop-blur-sm z-40"
                 />
                 <m.div
                   variants={shouldReduceMotion ? undefined : megaMenuVariants}
                   initial={shouldReduceMotion ? false : "hidden"}
                   animate="visible"
                   exit={shouldReduceMotion ? undefined : "exit"}
-                  className="fixed inset-x-0 top-[72px] z-50 bg-white border-b border-border-subtle shadow-header-sticky"
+                  className="fixed inset-x-0 top-[72px] z-50 bg-voltra-dark text-white border-b border-voltra-cyan/30 shadow-header-sticky"
                 >
                   <div className="content-container py-7 grid grid-cols-12 gap-8">
                     <div className="col-span-8">
                       <div className="flex items-center justify-between mb-4">
-                        <p className="text-spec-label uppercase text-neutral-500">
+                        <p className="text-spec-label uppercase text-voltra-muted-dark">
                           Hardware Categories ({mainCategories.length})
                         </p>
                         <LocalizedClientLink
                           href="/store"
-                          className="inline-flex items-center gap-1 text-xs font-medium text-corewave-blue hover:text-corewave-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-corewave-blue rounded"
+                          className="inline-flex items-center gap-1 text-xs font-medium text-voltra-cyan hover:text-voltra-cyan-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan rounded"
                         >
                           <span>View full catalogue</span>
                           <ArrowRight />
@@ -177,27 +177,27 @@ const MegaMenu = ({
                                 setSelectedCategory(category.id)
                               }
                               className={clx(
-                                "group flex items-center justify-between rounded-control border px-3.5 py-2.5 text-sm font-medium transition-colors duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-corewave-blue",
+                                "group flex items-center justify-between rounded-control border px-3.5 py-2.5 text-sm font-medium transition-all duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan",
                                 isSelected
-                                  ? "border-corewave-blue/40 bg-corewave-blue-soft text-corewave-graphite"
-                                  : "border-border-subtle bg-surface-subtle/60 text-corewave-graphite hover:border-border-strong hover:bg-surface-muted"
+                                  ? "border-voltra-cyan bg-voltra-cyan-soft-dark text-voltra-cyan shadow-[0_0_0_1px_rgba(0,229,255,0.45)]"
+                                  : "border-white/10 bg-voltra-elevated text-slate-100 hover:border-voltra-cyan/50 hover:text-voltra-cyan"
                               )}
                             >
                               <span className="truncate">{category.name}</span>
-                              <ArrowRight className="text-neutral-400 group-hover:text-corewave-blue transition-colors shrink-0" />
+                              <ArrowRight className="text-slate-400 group-hover:text-voltra-cyan transition-colors shrink-0" />
                             </LocalizedClientLink>
                           )
                         })}
                       </div>
                     </div>
 
-                    <div className="col-span-4 border-l border-border-subtle pl-7 flex flex-col justify-between">
+                    <div className="col-span-4 border-l border-white/10 pl-7 flex flex-col justify-between">
                       <div>
-                        <p className="text-spec-label uppercase text-neutral-500 mb-3">
-                          {activeCategory?.name || "Explore CoreWave"}
+                        <p className="text-spec-label uppercase text-voltra-muted-dark mb-3">
+                          {activeCategory?.name || "Explore VOLTRA"}
                         </p>
                         {activeCategory?.description && (
-                          <p className="text-xs text-neutral-600 leading-relaxed mb-4">
+                          <p className="text-xs text-slate-300 leading-relaxed mb-4">
                             {activeCategory.description}
                           </p>
                         )}
@@ -208,7 +208,7 @@ const MegaMenu = ({
                               <LocalizedClientLink
                                 key={sub.id}
                                 href={`/categories/${sub.handle}`}
-                                className="text-sm text-corewave-graphite hover:text-corewave-blue py-1 transition-colors"
+                                className="text-sm text-slate-200 hover:text-voltra-cyan py-1 transition-colors"
                               >
                                 {sub.name}
                               </LocalizedClientLink>
@@ -220,18 +220,18 @@ const MegaMenu = ({
                               <LocalizedClientLink
                                 key={item.href}
                                 href={item.href}
-                                className="flex items-center justify-between gap-1.5 rounded-control px-2.5 py-2 text-xs font-medium text-corewave-graphite hover:bg-surface-muted transition-colors"
+                                className="flex items-center justify-between gap-1.5 rounded-control px-2.5 py-2 text-xs font-medium text-slate-200 hover:bg-white/10 hover:text-voltra-cyan transition-colors"
                               >
                                 <span className="truncate">{item.label}</span>
-                                <ArrowRight className="text-neutral-400 shrink-0 w-3.5 h-3.5" />
+                                <ArrowRight className="text-slate-400 shrink-0 w-3.5 h-3.5" />
                               </LocalizedClientLink>
                             ))}
                           </div>
                         )}
                       </div>
 
-                      <div className="rounded-card bg-corewave-navy p-4 text-white">
-                        <p className="text-xs font-semibold text-corewave-cyan mb-1">
+                      <div className="rounded-card border border-voltra-cyan/35 bg-voltra-black p-4 text-white">
+                        <p className="text-xs font-semibold text-voltra-cyan mb-1">
                           Australian B2B & Retail
                         </p>
                         <p className="text-xs text-slate-300 leading-relaxed">
@@ -249,23 +249,35 @@ const MegaMenu = ({
 
         <LocalizedClientLink
           href="/deals"
-          className="inline-flex h-9 items-center rounded-control px-2.5 text-sm font-medium text-corewave-graphite hover:bg-surface-muted transition-colors duration-micro whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-corewave-blue"
+          className="group relative inline-flex h-9 items-center rounded-control px-2.5 text-sm font-medium text-slate-200 hover:text-voltra-cyan transition-colors duration-micro whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan"
         >
-          Deals
+          <span>Deals</span>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-1 left-2.5 right-2.5 h-0.5 origin-left scale-x-0 bg-voltra-cyan transition-transform duration-ui group-hover:scale-x-100 motion-reduce:transition-none"
+          />
         </LocalizedClientLink>
 
         <LocalizedClientLink
           href="/brands"
-          className="inline-flex h-9 items-center rounded-control px-2.5 text-sm font-medium text-corewave-graphite hover:bg-surface-muted transition-colors duration-micro whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-corewave-blue"
+          className="group relative inline-flex h-9 items-center rounded-control px-2.5 text-sm font-medium text-slate-200 hover:text-voltra-cyan transition-colors duration-micro whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan"
         >
-          All Brands &amp; Stores
+          <span>All Brands &amp; Stores</span>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-1 left-2.5 right-2.5 h-0.5 origin-left scale-x-0 bg-voltra-cyan transition-transform duration-ui group-hover:scale-x-100 motion-reduce:transition-none"
+          />
         </LocalizedClientLink>
 
         <LocalizedClientLink
           href="/store"
-          className="inline-flex h-9 items-center rounded-control px-2.5 text-sm font-medium text-corewave-graphite hover:bg-surface-muted transition-colors duration-micro whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-corewave-blue"
+          className="group relative inline-flex h-9 items-center rounded-control px-2.5 text-sm font-medium text-slate-200 hover:text-voltra-cyan transition-colors duration-micro whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan"
         >
-          All Products
+          <span>All Products</span>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-1 left-2.5 right-2.5 h-0.5 origin-left scale-x-0 bg-voltra-cyan transition-transform duration-ui group-hover:scale-x-100 motion-reduce:transition-none"
+          />
         </LocalizedClientLink>
       </nav>
 
@@ -279,7 +291,7 @@ const MegaMenu = ({
               exit={shouldReduceMotion ? undefined : { opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={() => setIsMobileOpen(false)}
-              className="fixed inset-0 bg-corewave-graphite/50 backdrop-blur-sm"
+              className="fixed inset-0 bg-voltra-dark/50 backdrop-blur-sm"
             />
             <m.aside
               aria-label="Mobile navigation"
@@ -287,17 +299,17 @@ const MegaMenu = ({
               initial={shouldReduceMotion ? false : "hidden"}
               animate="visible"
               exit={shouldReduceMotion ? undefined : "exit"}
-              className="fixed inset-y-0 left-0 w-[85vw] max-w-sm bg-white shadow-drawer border-r border-border-subtle flex flex-col z-50"
+              className="fixed inset-y-0 left-0 w-[85vw] max-w-sm bg-voltra-dark text-white shadow-drawer border-r border-voltra-cyan/25 flex flex-col z-50"
             >
-              <div className="flex items-center justify-between px-4 h-[72px] border-b border-border-subtle">
-                <span className="font-semibold text-sm text-corewave-graphite">
+              <div className="flex items-center justify-between px-4 h-[72px] border-b border-white/10">
+                <span className="font-semibold text-sm text-white">
                   Browse Hardware
                 </span>
                 <button
                   type="button"
                   onClick={() => setIsMobileOpen(false)}
                   aria-label="Close navigation menu"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-control hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-corewave-blue"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-control text-slate-200 hover:bg-white/10 hover:text-voltra-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan"
                 >
                   <XMark />
                 </button>
@@ -305,7 +317,7 @@ const MegaMenu = ({
 
               <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-6">
                 <div>
-                  <p className="text-spec-label uppercase text-neutral-500 mb-2.5">
+                  <p className="text-spec-label uppercase text-voltra-muted-dark mb-2.5">
                     Trending &amp; Promos
                   </p>
                   <div className="flex flex-wrap gap-1.5 mb-5">
@@ -314,14 +326,14 @@ const MegaMenu = ({
                         key={item.label}
                         href={item.href}
                         onClick={() => setIsMobileOpen(false)}
-                        className="rounded-full border border-border-subtle bg-surface-subtle px-3 py-1 text-xs font-medium text-corewave-graphite hover:border-corewave-cyan"
+                        className="rounded-full border border-white/15 bg-voltra-elevated px-3 py-1 text-xs font-medium text-slate-200 hover:border-voltra-cyan hover:text-voltra-cyan"
                       >
                         {item.label}
                       </LocalizedClientLink>
                     ))}
                   </div>
 
-                  <p className="text-spec-label uppercase text-neutral-500 mb-2.5">
+                  <p className="text-spec-label uppercase text-voltra-muted-dark mb-2.5">
                     Quick Links
                   </p>
                   <div className="flex flex-col gap-1">
@@ -330,17 +342,17 @@ const MegaMenu = ({
                         key={item.href}
                         href={item.href}
                         onClick={() => setIsMobileOpen(false)}
-                        className="flex items-center justify-between rounded-control px-3 py-2.5 text-sm font-medium text-corewave-graphite hover:bg-surface-muted"
+                        className="flex items-center justify-between rounded-control px-3 py-2.5 text-sm font-medium text-slate-100 hover:bg-white/10 hover:text-voltra-cyan"
                       >
                         <span>{item.label}</span>
-                        <ArrowRight className="text-neutral-400" />
+                        <ArrowRight className="text-slate-400" />
                       </LocalizedClientLink>
                     ))}
                   </div>
                 </div>
 
                 <div>
-                  <p className="text-spec-label uppercase text-neutral-500 mb-2.5">
+                  <p className="text-spec-label uppercase text-voltra-muted-dark mb-2.5">
                     Categories ({mainCategories.length})
                   </p>
                   <div className="grid grid-cols-1 gap-1.5">
@@ -349,10 +361,10 @@ const MegaMenu = ({
                         key={category.id}
                         href={`/categories/${category.handle}`}
                         onClick={() => setIsMobileOpen(false)}
-                        className="flex items-center justify-between rounded-control border border-border-subtle bg-surface-subtle px-3 py-2 text-sm text-corewave-graphite hover:border-corewave-blue/40 hover:bg-corewave-blue-soft"
+                        className="flex items-center justify-between rounded-control border border-white/10 bg-voltra-elevated px-3 py-2 text-sm text-slate-100 hover:border-voltra-cyan hover:bg-voltra-cyan-soft-dark hover:text-voltra-cyan"
                       >
                         <span>{category.name}</span>
-                        <ArrowRight className="text-neutral-400" />
+                        <ArrowRight className="text-slate-400" />
                       </LocalizedClientLink>
                     ))}
                   </div>

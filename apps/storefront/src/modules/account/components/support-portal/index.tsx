@@ -83,7 +83,7 @@ export default function SupportPortalClient({
       <div>
         <h1 className="text-2xl font-bold text-slate-900">Support Tickets</h1>
         <p className="text-sm text-slate-600 mt-1">
-          Contact CoreWave Australia support for technical assistance, order enquiries, or B2B procurement help.
+          Contact VOLTRA Australia support for technical assistance, order enquiries, or B2B procurement help.
         </p>
       </div>
 
@@ -238,7 +238,7 @@ export default function SupportPortalClient({
                       <div className="flex items-center justify-between font-mono text-[11px] text-slate-500 mb-1">
                         <span>
                           {msg.sender_type === "staff"
-                            ? "CoreWave Support"
+                            ? "VOLTRA Support"
                             : msg.sender_name || "You"}
                         </span>
                         <span>

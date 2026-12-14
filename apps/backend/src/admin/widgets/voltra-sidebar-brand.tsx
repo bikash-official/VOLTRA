@@ -2,7 +2,7 @@ import { defineWidgetConfig } from "@medusajs/admin-sdk";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { sdk } from "../lib/client";
-import { installCoreWaveAdminBranding } from "../lib/brand-shell";
+import { installVOLTRAAdminBranding } from "../lib/brand-shell";
 import "../styles/admin-brand.css";
 
 interface MePermissionsResponse {
@@ -72,15 +72,15 @@ function applySidebarRoleVisibility(
 
     if (!isAllowed) {
       link.style.display = "none";
-      link.setAttribute("data-corewave-rbac-hidden", "true");
-    } else if (link.getAttribute("data-corewave-rbac-hidden") === "true") {
+      link.setAttribute("data-voltra-rbac-hidden", "true");
+    } else if (link.getAttribute("data-voltra-rbac-hidden") === "true") {
       link.style.display = "";
-      link.removeAttribute("data-corewave-rbac-hidden");
+      link.removeAttribute("data-voltra-rbac-hidden");
     }
   }
 }
 
-const CoreWaveSidebarBrandWidget = () => {
+const VOLTRASidebarBrandWidget = () => {
   const { data } = useQuery({
     queryKey: ["admin-me-permissions"],
     retry: false,
@@ -91,7 +91,7 @@ const CoreWaveSidebarBrandWidget = () => {
   });
 
   useEffect(() => {
-    installCoreWaveAdminBranding();
+    installVOLTRAAdminBranding();
   }, []);
 
   useEffect(() => {
@@ -115,8 +115,8 @@ const CoreWaveSidebarBrandWidget = () => {
       <div
         className="rounded-lg border px-3 py-2.5 text-white"
         style={{
-          background: "linear-gradient(135deg, #0F172A 0%, #111827 100%)",
-          borderColor: "rgba(6, 182, 212, 0.35)",
+          background: "linear-gradient(135deg, #000000 0%, #0A0A0A 100%)",
+          borderColor: "rgba(0, 229, 255, 0.45)",
         }}
       >
         <div className="flex items-center justify-between gap-2">
@@ -127,7 +127,7 @@ const CoreWaveSidebarBrandWidget = () => {
               aria-hidden="true"
             />
             <span className="truncate text-xs font-semibold tracking-tight text-white">
-              CoreWave AU
+              VOLTRA AU
             </span>
           </div>
           <span
@@ -166,7 +166,7 @@ const CoreWaveSidebarBrandWidget = () => {
 
 export const config = defineWidgetConfig({
   zone: "sidebar.settings.before",
-  id: "corewave-sidebar-brand",
+  id: "voltra-sidebar-brand",
 });
 
-export default CoreWaveSidebarBrandWidget;
+export default VOLTRASidebarBrandWidget;

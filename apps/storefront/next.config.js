@@ -15,17 +15,17 @@ const nextConfig = {
         new Set(
           [
             "localhost:8000",
-            "staging.corewave.com.au",
-            "origin-staging.corewave.com.au",
+            "staging.voltra.com.au",
+            "origin-staging.voltra.com.au",
             "voltra-new-bikash-yadav-s-projects.vercel.app",
             "voltra-new.vercel.app",
             "*.vercel.app",
             process.env.VERCEL_URL || "",
             process.env.VERCEL_BRANCH_URL || "",
             process.env.VERCEL_PROJECT_PRODUCTION_URL || "",
-            "corewave.com.au",
-            "www.corewave.com.au",
-            "origin.corewave.com.au",
+            "voltra.com.au",
+            "www.voltra.com.au",
+            "origin.voltra.com.au",
             (() => {
               try {
                 return process.env.NEXT_PUBLIC_BASE_URL
@@ -57,7 +57,7 @@ const nextConfig = {
       new Set([
         "'self'",
         backendOrigin,
-        "https://api.corewave.com.au",
+        "https://api.voltra.com.au",
         "https://*.cloudfront.net",
         "https://*.supabase.co",
       ])
@@ -70,7 +70,7 @@ const nextConfig = {
         "blob:",
         "http://localhost:9000",
         backendOrigin,
-        "https://api.corewave.com.au",
+        "https://api.voltra.com.au",
         "https://images.unsplash.com",
         "https://images.pexels.com",
         "https://logo.clearbit.com",
@@ -207,7 +207,7 @@ const nextConfig = {
       },
       {
         protocol: "https",
-        hostname: "*.corewave.com.au",
+        hostname: "*.voltra.com.au",
       },
     ],
   },

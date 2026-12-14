@@ -13,9 +13,9 @@ const Company = ({ cart }: { cart: B2BCart }) => {
         <div className="flex flex-row items-center justify-between w-full">
           <Heading
             level="h2"
-            className="text-lg small:text-xl font-bold text-corewave-graphite flex items-center gap-2.5"
+            className="text-lg small:text-xl font-bold text-voltra-dark flex items-center gap-2.5"
           >
-            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-corewave-blue/10 text-corewave-blue">
+            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-voltra-cyan-text/10 text-voltra-cyan-text">
               <Buildings className="w-3.5 h-3.5" aria-hidden="true" />
             </span>
             <span>Company Account</span>

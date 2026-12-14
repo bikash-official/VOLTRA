@@ -45,8 +45,8 @@ data "aws_iam_policy_document" "kms_key_policy" {
   }
 }
 
-resource "aws_kms_key" "corewave" {
-  description             = "KMS encryption key for CoreWave RDS, ElastiCache, S3, and Secrets Manager"
+resource "aws_kms_key" "voltra" {
+  description             = "KMS encryption key for VOLTRA RDS, ElastiCache, S3, and Secrets Manager"
   deletion_window_in_days = 30
   enable_key_rotation     = true
   policy                  = data.aws_iam_policy_document.kms_key_policy.json
@@ -56,9 +56,9 @@ resource "aws_kms_key" "corewave" {
   }
 }
 
-resource "aws_kms_alias" "corewave" {
+resource "aws_kms_alias" "voltra" {
   name          = "alias/${local.name_prefix}-key"
-  target_key_id = aws_kms_key.corewave.key_id
+  target_key_id = aws_kms_key.voltra.key_id
 }
 
 # Random initial secrets for app signing (external Supabase/Upstash/Stripe values are rotated in Secrets Manager)
@@ -80,7 +80,7 @@ resource "random_password" "revalidate_secret" {
 resource "aws_secretsmanager_secret" "database_url" {
   name                    = "${local.name_prefix}/backend/database-url"
   description             = "Supabase PostgreSQL DATABASE_URL connection string (populated by owner after apply)"
-  kms_key_id              = aws_kms_key.corewave.arn
+  kms_key_id              = aws_kms_key.voltra.arn
   recovery_window_in_days = var.secret_recovery_window_days
 }
 
@@ -96,7 +96,7 @@ resource "aws_secretsmanager_secret_version" "database_url" {
 resource "aws_secretsmanager_secret" "redis_url" {
   name                    = "${local.name_prefix}/backend/redis-url"
   description             = "Upstash TLS Redis REDIS_URL connection string (populated by owner after apply)"
-  kms_key_id              = aws_kms_key.corewave.arn
+  kms_key_id              = aws_kms_key.voltra.arn
   recovery_window_in_days = var.secret_recovery_window_days
 }
 
@@ -112,7 +112,7 @@ resource "aws_secretsmanager_secret_version" "redis_url" {
 resource "aws_secretsmanager_secret" "app_secrets" {
   name                    = "${local.name_prefix}/backend/app-secrets"
   description             = "JWT_SECRET, COOKIE_SECRET, Stripe keys, and Supabase Storage S3 credentials"
-  kms_key_id              = aws_kms_key.corewave.arn
+  kms_key_id              = aws_kms_key.voltra.arn
   recovery_window_in_days = var.secret_recovery_window_days
 }
 
@@ -136,7 +136,7 @@ resource "aws_secretsmanager_secret_version" "app_secrets" {
 resource "aws_secretsmanager_secret" "storefront_secrets" {
   name                    = "${local.name_prefix}/storefront/app-secrets"
   description             = "Storefront REVALIDATE_SECRET and Medusa publishable API key"
-  kms_key_id              = aws_kms_key.corewave.arn
+  kms_key_id              = aws_kms_key.voltra.arn
   recovery_window_in_days = var.secret_recovery_window_days
 }
 
@@ -188,7 +188,7 @@ data "aws_iam_policy_document" "ecs_execution_secrets" {
   statement {
     sid       = "AllowKmsDecryptSecrets"
     actions   = ["kms:Decrypt"]
-    resources = [aws_kms_key.corewave.arn]
+    resources = [aws_kms_key.voltra.arn]
   }
 }
 
@@ -232,7 +232,7 @@ data "aws_iam_policy_document" "backend_task_policy" {
   statement {
     sid       = "AllowKmsDataKeyForMediaAndSecrets"
     actions   = ["kms:Decrypt", "kms:GenerateDataKey"]
-    resources = [aws_kms_key.corewave.arn]
+    resources = [aws_kms_key.voltra.arn]
   }
 }
 

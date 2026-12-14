@@ -70,7 +70,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "media" {
 
 resource "aws_cloudfront_origin_access_control" "s3_media" {
   name                              = "${local.name_prefix}-s3-oac"
-  description                       = "Origin Access Control for CoreWave S3 media bucket"
+  description                       = "Origin Access Control for VOLTRA S3 media bucket"
   origin_access_control_origin_type = "s3"
   signing_behavior                  = "always"
   signing_protocol                  = "sigv4"
@@ -79,7 +79,7 @@ resource "aws_cloudfront_origin_access_control" "s3_media" {
 resource "aws_cloudfront_distribution" "cdn" {
   enabled             = true
   is_ipv6_enabled     = true
-  comment             = "CoreWave Commerce AU CloudFront CDN (S3 media + ALB origin)"
+  comment             = "VOLTRA AU CloudFront CDN (S3 media + ALB origin)"
   price_class         = "PriceClass_All"
   http_version        = "http2and3"
   aliases             = local.cloudfront_aliases
@@ -88,14 +88,14 @@ resource "aws_cloudfront_distribution" "cdn" {
   # Origin 1: S3 Media Bucket (Product images, SVGs, manuals)
   origin {
     domain_name              = aws_s3_bucket.media.bucket_regional_domain_name
-    origin_id                = "s3-corewave-media"
+    origin_id                = "s3-voltra-media"
     origin_access_control_id = aws_cloudfront_origin_access_control.s3_media.id
   }
 
   # Origin 2: Application Load Balancer (Next.js Storefront & Medusa API)
   origin {
     domain_name = local.alb_origin_host
-    origin_id   = "alb-corewave-origin"
+    origin_id   = "alb-voltra-origin"
 
     custom_origin_config {
       http_port              = 80
@@ -107,7 +107,7 @@ resource "aws_cloudfront_distribution" "cdn" {
 
   # Default SSR & Storefront Behavior
   default_cache_behavior {
-    target_origin_id         = "alb-corewave-origin"
+    target_origin_id         = "alb-voltra-origin"
     viewer_protocol_policy   = "redirect-to-https"
     allowed_methods          = ["DELETE", "GET", "HEAD", "OPTIONS", "PATCH", "POST", "PUT"]
     cached_methods           = ["GET", "HEAD"]
@@ -119,7 +119,7 @@ resource "aws_cloudfront_distribution" "cdn" {
   # Next.js immutable build assets
   ordered_cache_behavior {
     path_pattern           = "/_next/static/*"
-    target_origin_id       = "alb-corewave-origin"
+    target_origin_id       = "alb-voltra-origin"
     viewer_protocol_policy = "redirect-to-https"
     allowed_methods        = ["GET", "HEAD", "OPTIONS"]
     cached_methods         = ["GET", "HEAD"]
@@ -130,7 +130,7 @@ resource "aws_cloudfront_distribution" "cdn" {
   # Product images & media hosted on S3
   ordered_cache_behavior {
     path_pattern           = "/media/*"
-    target_origin_id       = "s3-corewave-media"
+    target_origin_id       = "s3-voltra-media"
     viewer_protocol_policy = "redirect-to-https"
     allowed_methods        = ["GET", "HEAD", "OPTIONS"]
     cached_methods         = ["GET", "HEAD"]
@@ -143,7 +143,7 @@ resource "aws_cloudfront_distribution" "cdn" {
     for_each = ["/api/*", "/store/*", "/admin/*", "/app", "/app/*", "/auth/*", "/webhooks/*", "/hooks/*"]
     content {
       path_pattern             = ordered_cache_behavior.value
-      target_origin_id         = "alb-corewave-origin"
+      target_origin_id         = "alb-voltra-origin"
       viewer_protocol_policy   = "redirect-to-https"
       allowed_methods          = ["DELETE", "GET", "HEAD", "OPTIONS", "PATCH", "POST", "PUT"]
       cached_methods           = ["GET", "HEAD"]

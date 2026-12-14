@@ -35,7 +35,7 @@ const SortSelect = ({ currencyCode }: { currencyCode: string }) => {
       <div className="relative">
         <select
           aria-label="Sort store products"
-          className="h-9 appearance-none rounded-control border border-border-subtle bg-surface-subtle pl-3 pr-8 text-xs font-medium text-corewave-graphite hover:border-border-strong focus:border-corewave-blue focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+          className="h-9 appearance-none rounded-control border border-border-subtle bg-surface-subtle pl-3 pr-8 text-xs font-medium text-voltra-dark hover:border-border-strong focus:border-voltra-cyan-text focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
           value={currentRefinement}
           onChange={(event) => refine(event.target.value)}
           data-testid="sort-by-container"

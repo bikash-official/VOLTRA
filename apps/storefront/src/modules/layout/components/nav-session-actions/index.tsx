@@ -13,7 +13,7 @@ const QuoteButton = () => (
   <button
     type="button"
     aria-label="Request a business quote"
-    className="inline-flex h-9 items-center gap-1.5 rounded-control px-2.5 text-sm font-medium text-corewave-graphite hover:bg-surface-muted active:scale-[0.98] transition-[background-color,transform] duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-corewave-blue"
+    className="inline-flex h-9 items-center gap-1.5 rounded-control px-2.5 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-voltra-cyan active:scale-[0.98] transition-[background-color,color,transform] duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan"
   >
     <FilePlus />
     <span className="hidden small:inline-block">Quote</span>
@@ -40,7 +40,7 @@ export default function NavSessionActions() {
         href="/wishlist"
         aria-label={`Wishlist (${wishlistIds.length} saved)`}
         data-testid="nav-wishlist-link"
-        className="relative inline-flex h-9 items-center gap-1.5 rounded-control px-2.5 text-sm font-medium text-corewave-graphite hover:bg-surface-muted transition-colors duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-corewave-blue"
+        className="relative inline-flex h-9 items-center gap-1.5 rounded-control px-2.5 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-voltra-cyan transition-colors duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan"
       >
         <svg
           width="16"
@@ -60,7 +60,7 @@ export default function NavSessionActions() {
         {wishlistIds.length > 0 && (
           <span
             data-testid="nav-wishlist-count"
-            className="inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-corewave-cyan px-1 font-mono text-[10px] font-bold text-corewave-graphite tabular-nums"
+            className="inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-voltra-cyan px-1 font-mono text-[10px] font-bold text-voltra-black tabular-nums"
           >
             {wishlistIds.length}
           </span>

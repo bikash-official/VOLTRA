@@ -98,15 +98,15 @@ const SearchHit = ({
         href={`/products/${hit.handle}`}
         onClick={onNavigate}
         className={clx(
-          "flex items-center justify-between gap-3 p-3 rounded-control border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus",
+          "flex items-center justify-between gap-3 p-3 rounded-control border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan",
           isActive
-            ? "border-corewave-blue bg-corewave-blue/5 ring-2 ring-corewave-blue"
-            : "border-transparent hover:border-border-subtle hover:bg-surface-subtle"
+            ? "border-voltra-cyan bg-voltra-cyan-soft-dark ring-1 ring-voltra-cyan"
+            : "border-white/10 bg-voltra-card hover:border-voltra-cyan/50 hover:bg-voltra-elevated"
         )}
         data-testid="search-hit-link"
       >
         <div className="flex items-center gap-3.5 min-w-0">
-          <div className="w-14 h-14 shrink-0 rounded-control bg-surface-subtle border border-border-subtle overflow-hidden">
+          <div className="w-14 h-14 shrink-0 rounded-control bg-voltra-black border border-white/10 overflow-hidden">
             <Thumbnail
               thumbnail={hit.thumbnail as string | null}
               size="square"
@@ -118,28 +118,28 @@ const SearchHit = ({
           <div className="flex flex-col gap-0.5 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               {hit.brand && (
-                <span className="text-[11px] font-medium text-text-muted">
+                <span className="text-[11px] font-medium text-voltra-muted-dark">
                   {hit.brand}
                 </span>
               )}
               {primarySku && (
-                <span className="font-mono text-[10px] text-text-muted">
+                <span className="font-mono text-[10px] text-voltra-muted-dark">
                   {primarySku}
                 </span>
               )}
             </div>
             <Text
-              className="text-sm font-semibold text-corewave-graphite line-clamp-1"
+              className="text-sm font-semibold text-white line-clamp-1"
               data-testid="search-hit-title"
             >
               {hit.title}
             </Text>
             <div className="flex items-center gap-2 pt-0.5">
-              <span className="inline-flex items-center rounded-full bg-status-stock-bg px-2 py-0.5 text-[10px] font-semibold text-status-stock">
+              <span className="inline-flex items-center rounded-full bg-voltra-cyan-soft-dark px-2 py-0.5 text-[10px] font-semibold text-status-stock-bright">
                 View Live Stock
               </span>
               {primaryCategory && (
-                <span className="text-[11px] text-text-muted truncate">
+                <span className="text-[11px] text-voltra-muted-dark truncate">
                   {primaryCategory}
                 </span>
               )}
@@ -152,13 +152,13 @@ const SearchHit = ({
             <Text
               className={clx(
                 "font-mono font-bold text-sm tabular-nums",
-                onSale ? "text-corewave-blue" : "text-corewave-graphite"
+                onSale ? "text-voltra-cyan" : "text-white"
               )}
             >
               {format(pricing.min_price)}
             </Text>
             {onSale && (
-              <Text className="font-mono line-through text-text-muted text-[11px] tabular-nums">
+              <Text className="font-mono line-through text-voltra-muted-dark text-[11px] tabular-nums">
                 {format(pricing.original_price!)}
               </Text>
             )}

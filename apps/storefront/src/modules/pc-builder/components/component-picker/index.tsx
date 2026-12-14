@@ -1,6 +1,6 @@
 "use client"
 
-import { CW_EASE_OUT, MotionScaleButton } from "@/lib/motion"
+import { VT_EASE_EXPO, MotionScaleButton } from "@/lib/motion"
 import {
   buildComponentSpecChips,
   evaluateCandidateCompatibility,
@@ -144,10 +144,10 @@ export function ComponentPicker({
       <div className="rounded-card border border-border-subtle bg-surface-page p-4 small:p-5 shadow-card-rest flex flex-col gap-3">
         <div className="flex flex-col tablet:flex-row tablet:items-center justify-between gap-3">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-corewave-cyan-hover font-semibold">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-voltra-cyan-hover font-semibold">
               Step {activeStep.stepNumber} of {PC_BUILDER_STEPS.length}
             </p>
-            <h2 className="text-xl font-bold text-corewave-graphite mt-0.5">
+            <h2 className="text-xl font-bold text-voltra-dark mt-0.5">
               {activeStep.label}
             </h2>
             <p className="text-xs text-text-secondary mt-1">
@@ -156,12 +156,12 @@ export function ComponentPicker({
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <label className="inline-flex items-center gap-2 rounded-control border border-border-subtle bg-surface-subtle px-3 py-1.5 text-xs font-medium text-corewave-graphite cursor-pointer focus-within:ring-2 focus-within:ring-border-focus">
+            <label className="inline-flex items-center gap-2 rounded-control border border-border-subtle bg-surface-subtle px-3 py-1.5 text-xs font-medium text-voltra-dark cursor-pointer focus-within:ring-2 focus-within:ring-border-focus">
               <input
                 type="checkbox"
                 checked={hideIncompatible}
                 onChange={(e) => setHideIncompatible(e.target.checked)}
-                className="rounded border-border-strong text-corewave-blue focus:ring-corewave-blue"
+                className="rounded border-border-strong text-voltra-cyan-text focus:ring-voltra-cyan-text"
               />
               <span>
                 Hide incompatible{" "}
@@ -176,7 +176,7 @@ export function ComponentPicker({
                 type="button"
                 onClick={goToPreviousStep}
                 disabled={activeStepIndex <= 0}
-                className="inline-flex h-9 items-center gap-1 rounded-control border border-border-subtle bg-surface-page px-3 text-xs font-semibold text-corewave-graphite hover:bg-surface-subtle disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                className="inline-flex h-9 items-center gap-1 rounded-control border border-border-subtle bg-surface-page px-3 text-xs font-semibold text-voltra-dark hover:bg-surface-subtle disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
               >
                 <ChevronLeft className="w-4 h-4" />
                 <span>
@@ -187,7 +187,7 @@ export function ComponentPicker({
                 type="button"
                 onClick={goToNextStep}
                 disabled={activeStepIndex >= PC_BUILDER_STEPS.length - 1}
-                className="inline-flex h-9 items-center gap-1 rounded-control bg-corewave-graphite hover:bg-corewave-navy px-3 text-xs font-semibold text-white disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                className="inline-flex h-9 items-center gap-1 rounded-control bg-voltra-dark hover:bg-voltra-black px-3 text-xs font-semibold text-white disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
               >
                 <span>
                   Next<span className="sr-only"> builder step</span>
@@ -215,11 +215,11 @@ export function ComponentPicker({
               ? undefined
               : { opacity: 0, x: stepDirection * -24 }
           }
-          transition={{ duration: 0.22, ease: CW_EASE_OUT }}
+          transition={{ duration: 0.22, ease: VT_EASE_EXPO }}
         >
           {displayedProducts.length === 0 ? (
             <div className="rounded-card border border-dashed border-border-subtle bg-surface-page p-10 text-center">
-              <p className="text-sm font-semibold text-corewave-graphite">
+              <p className="text-sm font-semibold text-voltra-dark">
                 No compatible {activeStep.shortLabel} options match your current
                 selection.
               </p>
@@ -255,7 +255,7 @@ export function ComponentPicker({
                     typeof product.metadata?.brand === "string" &&
                     product.metadata.brand.trim()
                       ? product.metadata.brand.trim()
-                      : product.categories?.[0]?.name || "CoreWave"
+                      : product.categories?.[0]?.name || "VOLTRA"
 
                   const specChips = buildComponentSpecChips(
                     activeSlot,

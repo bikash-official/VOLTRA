@@ -88,7 +88,7 @@ const RolesAdminPage = () => {
         </Heading>
         <Text size="small" className="text-ui-fg-subtle">
           Staff role management is restricted to <code>super_admin</code>{" "}
-          accounts under the CoreWave 12-Role Governance Matrix.
+          accounts under the VOLTRA 12-Role Governance Matrix.
         </Text>
       </Container>
     );
@@ -114,7 +114,7 @@ const RolesAdminPage = () => {
               className="font-mono text-[11px] uppercase tracking-[0.16em] font-semibold mb-1"
               style={{ color: "#22D3EE" }}
             >
-              CoreWave Governance Backbone
+              VOLTRA Governance Backbone
             </p>
             <Heading className="font-sans font-bold text-white h1-core">
               12-Role RBAC Matrix &amp; Staff Assignment

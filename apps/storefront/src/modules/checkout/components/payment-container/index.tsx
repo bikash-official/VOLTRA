@@ -38,7 +38,7 @@ const PaymentContainer: React.FC<PaymentContainerProps> = ({
           ? "opacity-55 cursor-not-allowed bg-surface-subtle border-dashed border-border-subtle select-none pointer-events-none"
           : "cursor-pointer",
         !effectiveDisabled && isSelected
-          ? "border-corewave-blue bg-corewave-blue/5 ring-1 ring-corewave-blue/20"
+          ? "border-voltra-cyan-text bg-voltra-cyan-text/5 ring-1 ring-voltra-cyan-text/20"
           : !effectiveDisabled &&
               "border-border-subtle bg-surface-page hover:border-border-strong"
       )}
@@ -48,7 +48,7 @@ const PaymentContainer: React.FC<PaymentContainerProps> = ({
           <Radio checked={isSelected} />
           <div className="flex flex-col">
             <div className="flex items-center gap-2 flex-wrap">
-              <Text className="text-sm font-semibold text-corewave-graphite">
+              <Text className="text-sm font-semibold text-voltra-dark">
                 {paymentInfo?.title || paymentProviderId}
               </Text>
               {manual && !effectiveDisabled && (
@@ -73,7 +73,7 @@ const PaymentContainer: React.FC<PaymentContainerProps> = ({
             <PaymentTest className="hidden small:block" />
           )}
         </div>
-        <span className="justify-self-end text-corewave-graphite shrink-0">
+        <span className="justify-self-end text-voltra-dark shrink-0">
           {paymentInfo?.icon}
         </span>
       </div>

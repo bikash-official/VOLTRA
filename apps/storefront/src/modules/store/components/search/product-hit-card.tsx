@@ -47,7 +47,7 @@ const ProductHitCard = ({
       ? hit.brand.trim()
       : Array.isArray(hit.category) && hit.category.length > 0
       ? String(hit.category[0])
-      : "CoreWave"
+      : "VOLTRA"
 
   const firstSku =
     Array.isArray(hit.skus) && hit.skus.length > 0 ? String(hit.skus[0]) : null
@@ -55,7 +55,7 @@ const ProductHitCard = ({
   return (
     <ProductCard
       id={String(hit.id ?? hit.objectID)}
-      title={hit.title ?? "CoreWave Hardware"}
+      title={hit.title ?? "VOLTRA Hardware"}
       handle={hit.handle}
       thumbnail={(hit.thumbnail as string | null) ?? null}
       brand={brandName}

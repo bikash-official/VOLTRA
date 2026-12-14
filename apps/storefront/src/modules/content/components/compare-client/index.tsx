@@ -143,16 +143,16 @@ export default function CompareClient({
     return (
       <div className="flex flex-col gap-8" data-testid="compare-empty">
         <div className="rounded-card border border-border-subtle bg-surface-page p-10 text-center flex flex-col items-center gap-4">
-          <h2 className="text-lg font-bold text-corewave-graphite">
+          <h2 className="text-lg font-bold text-voltra-dark">
             No products selected for comparison
           </h2>
           <p className="text-sm text-text-secondary max-w-md">
-            Compare up to 4 CoreWave hardware products side by side — socket,
+            Compare up to 4 VOLTRA hardware products side by side — socket,
             capacity, pricing, stock availability, and specifications.
           </p>
           <LocalizedClientLink
             href="/store"
-            className="inline-flex items-center gap-2 rounded-control bg-corewave-blue px-5 py-2.5 text-sm font-semibold text-white hover:bg-corewave-blue-hover transition-colors"
+            className="inline-flex items-center gap-2 rounded-control bg-voltra-cyan px-5 py-2.5 text-sm font-semibold text-voltra-black hover:bg-voltra-cyan-hover transition-colors"
           >
             <span>Browse Hardware Catalogue</span>
             <ArrowRight className="w-4 h-4" />
@@ -161,7 +161,7 @@ export default function CompareClient({
 
         {suggestedProducts.length > 0 && (
           <div className="flex flex-col gap-3">
-            <h3 className="text-sm font-bold text-corewave-graphite">
+            <h3 className="text-sm font-bold text-voltra-dark">
               Quick-start comparison with stocked hardware
             </h3>
             <div className="grid grid-cols-1 tablet:grid-cols-2 small:grid-cols-4 gap-3">
@@ -170,12 +170,12 @@ export default function CompareClient({
                   key={product.id}
                   type="button"
                   onClick={() => addHandle(product.handle)}
-                  className="flex items-center justify-between gap-2 rounded-card border border-border-subtle bg-surface-page p-3 text-left hover:border-corewave-cyan transition-colors"
+                  className="flex items-center justify-between gap-2 rounded-card border border-border-subtle bg-surface-page p-3 text-left hover:border-voltra-cyan transition-colors"
                 >
-                  <span className="text-xs font-semibold text-corewave-graphite line-clamp-2">
+                  <span className="text-xs font-semibold text-voltra-dark line-clamp-2">
                     {product.title}
                   </span>
-                  <Plus className="w-4 h-4 text-corewave-blue shrink-0" />
+                  <Plus className="w-4 h-4 text-voltra-cyan-text shrink-0" />
                 </button>
               ))}
             </div>
@@ -211,7 +211,7 @@ export default function CompareClient({
                       <div className="flex items-start justify-between gap-2">
                         <LocalizedClientLink
                           href={`/products/${product.handle}`}
-                          className="text-sm font-bold text-corewave-graphite hover:text-corewave-blue transition-colors line-clamp-2"
+                          className="text-sm font-bold text-voltra-dark hover:text-voltra-cyan-text transition-colors line-clamp-2"
                         >
                           {product.title}
                         </LocalizedClientLink>
@@ -241,7 +241,7 @@ export default function CompareClient({
                       </div>
 
                       <div className="flex items-baseline gap-1.5">
-                        <span className="font-mono text-base font-bold tabular-nums text-corewave-graphite">
+                        <span className="font-mono text-base font-bold tabular-nums text-voltra-dark">
                           {cheapestPrice?.calculated_price ?? "POA"}
                         </span>
                         {taxLabel && (
@@ -259,7 +259,7 @@ export default function CompareClient({
 
           <tbody>
             <tr className="border-b border-border-subtle bg-surface-page">
-              <td className="p-3.5 font-semibold text-corewave-graphite">
+              <td className="p-3.5 font-semibold text-voltra-dark">
                 Brand
               </td>
               {selectedProducts.map((product) => (
@@ -269,13 +269,13 @@ export default function CompareClient({
                 >
                   {typeof product.metadata?.brand === "string"
                     ? product.metadata.brand
-                    : "CoreWave"}
+                    : "VOLTRA"}
                 </td>
               ))}
             </tr>
 
             <tr className="border-b border-border-subtle bg-surface-subtle">
-              <td className="p-3.5 font-semibold text-corewave-graphite">
+              <td className="p-3.5 font-semibold text-voltra-dark">
                 SKU / Variants
               </td>
               {selectedProducts.map((product) => (
@@ -290,7 +290,7 @@ export default function CompareClient({
             </tr>
 
             <tr className="border-b border-border-subtle bg-surface-page">
-              <td className="p-3.5 font-semibold text-corewave-graphite">
+              <td className="p-3.5 font-semibold text-voltra-dark">
                 Stock Availability
               </td>
               {selectedProducts.map((product) => {
@@ -328,7 +328,7 @@ export default function CompareClient({
                       idx % 2 === 0 ? "bg-surface-subtle" : "bg-surface-page"
                     }`}
                   >
-                    <td className="p-3.5 font-semibold text-corewave-graphite">
+                    <td className="p-3.5 font-semibold text-voltra-dark">
                       {row.attr.label}
                     </td>
                     {row.values.map((val, vIdx) => (
@@ -348,7 +348,7 @@ export default function CompareClient({
                       idx % 2 === 0 ? "bg-surface-subtle" : "bg-surface-page"
                     }`}
                   >
-                    <td className="p-3.5 font-semibold capitalize text-corewave-graphite">
+                    <td className="p-3.5 font-semibold capitalize text-voltra-dark">
                       {key.replace(/_/g, " ")}
                     </td>
                     {selectedProducts.map((product) => (
@@ -369,7 +369,7 @@ export default function CompareClient({
 
       {handles.length < 4 && suggestedProducts.length > 0 && (
         <div className="rounded-card border border-border-subtle bg-surface-page p-4 flex flex-col gap-3">
-          <span className="text-xs font-bold text-corewave-graphite">
+          <span className="text-xs font-bold text-voltra-dark">
             Add another component to compare ({handles.length}/4 selected)
           </span>
           <div className="flex flex-wrap gap-2">
@@ -381,9 +381,9 @@ export default function CompareClient({
                   key={product.id}
                   type="button"
                   onClick={() => addHandle(product.handle)}
-                  className="inline-flex items-center gap-1.5 rounded-pill border border-border-subtle bg-surface-subtle px-3 py-1.5 text-xs font-medium text-corewave-graphite hover:border-corewave-cyan transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-pill border border-border-subtle bg-surface-subtle px-3 py-1.5 text-xs font-medium text-voltra-dark hover:border-voltra-cyan transition-colors"
                 >
-                  <Plus className="w-3.5 h-3.5 text-corewave-blue" />
+                  <Plus className="w-3.5 h-3.5 text-voltra-cyan-text" />
                   <span className="truncate max-w-[200px]">{product.title}</span>
                 </button>
               ))}

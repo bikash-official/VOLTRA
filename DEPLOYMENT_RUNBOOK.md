@@ -1,7 +1,7 @@
-# CoreWave Commerce — AWS Production Deployment Runbook (`ap-southeast-2`)
+# VOLTRA — AWS Production Deployment Runbook (`ap-southeast-2`)
 
 Target AWS Region: **`ap-southeast-2` (Sydney, Australia)**  
-Architecture: **Hybrid AWS + Supabase + Upstash** — Multi-AZ VPC, AWS WAFv2, CloudFront CDN, Application Load Balancer, ECS Fargate (`corewave-backend` + `corewave-storefront`), AWS S3 fallback bucket (`corewave-media-staging` / `corewave-media-prod`), AWS Secrets Manager, **Supabase PostgreSQL + Supabase Storage (`media` bucket via S3-compatible protocol)**, and **Upstash TLS Redis** (while Medusa native auth stays untouched). RDS and ElastiCache modules have been removed from Terraform to cut staging/idle infrastructure cost.
+Architecture: **Hybrid AWS + Supabase + Upstash** — Multi-AZ VPC, AWS WAFv2, CloudFront CDN, Application Load Balancer, ECS Fargate (`voltra-backend` + `voltra-storefront`), AWS S3 fallback bucket (`voltra-media-staging` / `voltra-media-prod`), AWS Secrets Manager, **Supabase PostgreSQL + Supabase Storage (`media` bucket via S3-compatible protocol)**, and **Upstash TLS Redis** (while Medusa native auth stays untouched). RDS and ElastiCache modules have been removed from Terraform to cut staging/idle infrastructure cost.
 
 > **Important Safety Notice:** Do not run `terraform apply` or deploy until DNS ownership, ACM certificates, Stripe/payment credentials, and reviewed Australian Consumer Law policies are ready.
 
@@ -15,26 +15,26 @@ Architecture: **Hybrid AWS + Supabase + Upstash** — Multi-AZ VPC, AWS WAFv2, C
 
    ```bash
    aws s3api create-bucket \
-     --bucket corewave-terraform-state-ap-southeast-2 \
+     --bucket voltra-terraform-state-ap-southeast-2 \
      --region ap-southeast-2 \
      --create-bucket-configuration LocationConstraint=ap-southeast-2
 
    aws s3api put-bucket-versioning \
-     --bucket corewave-terraform-state-ap-southeast-2 \
+     --bucket voltra-terraform-state-ap-southeast-2 \
      --versioning-configuration Status=Enabled
 
    aws s3api put-bucket-encryption \
-     --bucket corewave-terraform-state-ap-southeast-2 \
+     --bucket voltra-terraform-state-ap-southeast-2 \
      --server-side-encryption-configuration '{
        "Rules": [{"ApplyServerSideEncryptionByDefault": {"SSEAlgorithm": "aws:kms"}, "BucketKeyEnabled": true}]
      }'
 
    aws s3api put-public-access-block \
-     --bucket corewave-terraform-state-ap-southeast-2 \
+     --bucket voltra-terraform-state-ap-southeast-2 \
      --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
 
    aws dynamodb create-table \
-     --table-name corewave-terraform-locks \
+     --table-name voltra-terraform-locks \
      --attribute-definitions AttributeName=LockID,AttributeType=S \
      --key-schema AttributeName=LockID,KeyType=HASH \
      --billing-mode PAY_PER_REQUEST \
@@ -64,26 +64,26 @@ Terraform enforces a **plan-time guard** (`terraform_data.acm_certificate_guard`
 
 ### 2.2 AWS Secrets Manager Ordering (Supabase, Upstash, Stripe, Publishable Key)
 
-**Never store real secrets in `*.tfvars`, `.env`, or Git.** CoreWave follows a strict 4-step secrets ordering lifecycle:
+**Never store real secrets in `*.tfvars`, `.env`, or Git.** VOLTRA follows a strict 4-step secrets ordering lifecycle:
 
 1. **Terraform creates secret containers with safe placeholders**: `infrastructure/modules/security/main.tf` provisions:
-   - `corewave-<env>/backend/database-url` (`"REPLACE_WITH_SUPABASE_DATABASE_URL"`)
-   - `corewave-<env>/backend/redis-url` (`"REPLACE_WITH_UPSTASH_REDIS_URL"`)
-   - `corewave-<env>/backend/app-secrets` (`JWT_SECRET`, `COOKIE_SECRET` auto-generated; `STRIPE_PUBLIC_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `SUPABASE_STORAGE_ACCESS_KEY_ID`, `SUPABASE_STORAGE_SECRET_ACCESS_KEY` set to `"REPLACE_IN_SECRETS_MANAGER"`)
-   - `corewave-<env>/storefront/app-secrets` (`REVALIDATE_SECRET` auto-generated; `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` set to `"REPLACE_AFTER_INITIAL_SEED"`)
+   - `voltra-<env>/backend/database-url` (`"REPLACE_WITH_SUPABASE_DATABASE_URL"`)
+   - `voltra-<env>/backend/redis-url` (`"REPLACE_WITH_UPSTASH_REDIS_URL"`)
+   - `voltra-<env>/backend/app-secrets` (`JWT_SECRET`, `COOKIE_SECRET` auto-generated; `STRIPE_PUBLIC_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `SUPABASE_STORAGE_ACCESS_KEY_ID`, `SUPABASE_STORAGE_SECRET_ACCESS_KEY` set to `"REPLACE_IN_SECRETS_MANAGER"`)
+   - `voltra-<env>/storefront/app-secrets` (`REVALIDATE_SECRET` auto-generated; `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` set to `"REPLACE_AFTER_INITIAL_SEED"`)
    All secret versions declare `lifecycle { ignore_changes = [secret_string] }` so subsequent Terraform plans never overwrite rotated values.
 2. **Apply infrastructure**: Run `terraform apply` to provision VPC, ECS Fargate, ALB, WAFv2, CloudFront, S3 fallback bucket, Dual-ACM certs, ECR, and Secrets Manager placeholders. While Stripe placeholders remain intact, `@medusajs/medusa/payment-stripe` stays inactive, `pp_system_default` remains active, `POST /webhooks/stripe` returns `503`, and the storefront renders Stripe as a non-interactive placeholder.
 3. **Owner provisions Supabase + Upstash and pastes real values directly into AWS Secrets Manager console**:
-   - **Supabase Postgres (`ap-southeast-1` / `ap-southeast-2`)**: Create a Supabase project, copy the **Session Pooler** connection string (`postgresql://postgres.<ref>:<password>@aws-1-ap-southeast-1.pooler.supabase.com:5432/postgres?uselibpqcompat=true&sslmode=require` — IPv4-compatible, avoids `SELF_SIGNED_CERT_IN_CHAIN` with `pg-connection-string`, and supports `db:migrate` DDL advisory locks), and paste it into `corewave-<env>/backend/database-url`. (`medusa-config.ts` also automatically injects `uselibpqcompat=true` for bare `sslmode=require`.)
-   - **Supabase Storage (`media` bucket)**: Create a public bucket named `media` in Supabase Storage, generate an S3 Access Key ID + Secret Access Key under *Project Settings → Storage → S3 Access Keys*, paste the keys into `corewave-<env>/backend/app-secrets` (`SUPABASE_STORAGE_ACCESS_KEY_ID`, `SUPABASE_STORAGE_SECRET_ACCESS_KEY`), and set `supabase_storage_endpoint` (`https://<ref>.storage.supabase.co/storage/v1/s3`) + `supabase_storage_public_url` (`https://<ref>.supabase.co/storage/v1/object/public/media`) in `staging.tfvars` (or leave empty to use the AWS S3 fallback bucket automatically).
-   - **Upstash Redis (`ap-southeast-2` Sydney)**: Create an Upstash Redis database, copy the TLS URL (`rediss://default:<token>@<endpoint>.upstash.io:6379`), and paste it into `corewave-<env>/backend/redis-url`. Local Docker development continues using `redis://redis:6379`.
-   - **Stripe (optional until ready)**: Paste real `STRIPE_PUBLIC_KEY`, `STRIPE_SECRET_KEY`, and `STRIPE_WEBHOOK_SECRET` into `corewave-<env>/backend/app-secrets`.
-4. **Run migrations & force ECS task redeploy**: Run `db:migrate` via ECS `run-task` against Supabase Postgres, update `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` in `corewave-<env>/storefront/app-secrets`, and force a new deployment on both ECS services (`aws ecs update-service --cluster corewave-<env>-cluster --service corewave-<env>-backend --force-new-deployment` and `corewave-<env>-storefront`).
+   - **Supabase Postgres (`ap-southeast-1` / `ap-southeast-2`)**: Create a Supabase project, copy the **Session Pooler** connection string (`postgresql://postgres.<ref>:<password>@aws-1-ap-southeast-1.pooler.supabase.com:5432/postgres?uselibpqcompat=true&sslmode=require` — IPv4-compatible, avoids `SELF_SIGNED_CERT_IN_CHAIN` with `pg-connection-string`, and supports `db:migrate` DDL advisory locks), and paste it into `voltra-<env>/backend/database-url`. (`medusa-config.ts` also automatically injects `uselibpqcompat=true` for bare `sslmode=require`.)
+   - **Supabase Storage (`media` bucket)**: Create a public bucket named `media` in Supabase Storage, generate an S3 Access Key ID + Secret Access Key under *Project Settings → Storage → S3 Access Keys*, paste the keys into `voltra-<env>/backend/app-secrets` (`SUPABASE_STORAGE_ACCESS_KEY_ID`, `SUPABASE_STORAGE_SECRET_ACCESS_KEY`), and set `supabase_storage_endpoint` (`https://<ref>.storage.supabase.co/storage/v1/s3`) + `supabase_storage_public_url` (`https://<ref>.supabase.co/storage/v1/object/public/media`) in `staging.tfvars` (or leave empty to use the AWS S3 fallback bucket automatically).
+   - **Upstash Redis (`ap-southeast-2` Sydney)**: Create an Upstash Redis database, copy the TLS URL (`rediss://default:<token>@<endpoint>.upstash.io:6379`), and paste it into `voltra-<env>/backend/redis-url`. Local Docker development continues using `redis://redis:6379`.
+   - **Stripe (optional until ready)**: Paste real `STRIPE_PUBLIC_KEY`, `STRIPE_SECRET_KEY`, and `STRIPE_WEBHOOK_SECRET` into `voltra-<env>/backend/app-secrets`.
+4. **Run migrations & force ECS task redeploy**: Run `db:migrate` via ECS `run-task` against Supabase Postgres, update `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` in `voltra-<env>/storefront/app-secrets`, and force a new deployment on both ECS services (`aws ecs update-service --cluster voltra-<env>-cluster --service voltra-<env>-backend --force-new-deployment` and `voltra-<env>-storefront`).
 
 ### 2.3 Hybrid Staging Validation vs Production Plan
 
-- **Staging validation (`infrastructure/staging.tfvars`, workspace `staging`)**: Cost-reduced AWS compute + Supabase Postgres/Storage + Upstash Redis (`single_nat_gateway = true`, ECS `desired_count = 1` / `min = 1`, `waf_mode = "basic"`, CloudFront enabled, S3 fallback `corewave-media-staging`, independent CoreWave staging subdomain `staging.corewave.com.au`, zero RDS/ElastiCache cost).
-  - *Brand Separation & Teardown Verified*: Any prior validation stack on external domains has been torn down (`87` resources destroyed, `NXDOMAIN` confirmed), and `route53_zone_id` in `infrastructure/staging.tfvars` stays blank until a dedicated CoreWave domain (`corewave.com.au` or neutral CoreWave staging domain) + Route 53 Hosted Zone is provisioned.
+- **Staging validation (`infrastructure/staging.tfvars`, workspace `staging`)**: Cost-reduced AWS compute + Supabase Postgres/Storage + Upstash Redis (`single_nat_gateway = true`, ECS `desired_count = 1` / `min = 1`, `waf_mode = "basic"`, CloudFront enabled, S3 fallback `voltra-media-staging`, independent VOLTRA staging subdomain `staging.voltra.com.au`, zero RDS/ElastiCache cost).
+  - *Brand Separation & Teardown Verified*: Any prior validation stack on external domains has been torn down (`87` resources destroyed, `NXDOMAIN` confirmed), and `route53_zone_id` in `infrastructure/staging.tfvars` stays blank until a dedicated VOLTRA domain (`voltra.com.au` or neutral VOLTRA staging domain) + Route 53 Hosted Zone is provisioned.
   ```bash
   cd infrastructure
   terraform workspace select -or-create staging
@@ -97,7 +97,7 @@ Terraform enforces a **plan-time guard** (`terraform_data.acm_certificate_guard`
   terraform workspace select staging
   terraform destroy -var-file=staging.tfvars
   ```
-- **Production (`infrastructure/terraform.tfvars`, gitignored, workspace `prod`)**: Dual NAT Gateways, ECS `min = 2..10`, `waf_mode = "full"`, S3 fallback `corewave-media-prod`, Supabase Pro + PITR + Upstash Pay-as-you-go Redis, manual DNS cutover (`manage_dns_records = false`).
+- **Production (`infrastructure/terraform.tfvars`, gitignored, workspace `prod`)**: Dual NAT Gateways, ECS `min = 2..10`, `waf_mode = "full"`, S3 fallback `voltra-media-prod`, Supabase Pro + PITR + Upstash Pay-as-you-go Redis, manual DNS cutover (`manage_dns_records = false`).
   ```bash
   cd infrastructure
   terraform workspace select -or-create prod
@@ -119,11 +119,11 @@ ECR_REGISTRY="${AWS_ACCOUNT_ID}.dkr.ecr.ap-southeast-2.amazonaws.com"
 aws ecr get-login-password --region ap-southeast-2 \
   | docker login --username AWS --password-stdin "${ECR_REGISTRY}"
 
-docker build -f apps/backend/Dockerfile -t "${ECR_REGISTRY}/corewave-backend:latest" .
-docker push "${ECR_REGISTRY}/corewave-backend:latest"
+docker build -f apps/backend/Dockerfile -t "${ECR_REGISTRY}/voltra-backend:latest" .
+docker push "${ECR_REGISTRY}/voltra-backend:latest"
 
-docker build -f apps/storefront/Dockerfile -t "${ECR_REGISTRY}/corewave-storefront:latest" .
-docker push "${ECR_REGISTRY}/corewave-storefront:latest"
+docker build -f apps/storefront/Dockerfile -t "${ECR_REGISTRY}/voltra-storefront:latest" .
+docker push "${ECR_REGISTRY}/voltra-storefront:latest"
 ```
 
 > **SSG & Container Build Source of Truth:** The Next.js production image build (`apps/storefront/Dockerfile`) — not ad-hoc host `pnpm build` commands that lack live backend/publishable-key env wiring — is the canonical source of truth for Storefront static generation (SSG). CI/CD pipelines must inject `MEDUSA_BACKEND_URL` and `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` as build context when baking static product/category paths inside the container image.
@@ -132,21 +132,21 @@ docker push "${ECR_REGISTRY}/corewave-storefront:latest"
 
 ## 4. Production Database Migration & Australia-First Seeding
 
-Supabase PostgreSQL (`ap-southeast-2` Sydney) is reached over TLS (`sslmode=require`) via its Session Pooler connection string stored in AWS Secrets Manager (`corewave-<env>/backend/database-url`). Execute migrations and one-time initial seeding through a secure one-off ECS Fargate task inside the private application subnets (`run-task`):
+Supabase PostgreSQL (`ap-southeast-2` Sydney) is reached over TLS (`sslmode=require`) via its Session Pooler connection string stored in AWS Secrets Manager (`voltra-<env>/backend/database-url`). Execute migrations and one-time initial seeding through a secure one-off ECS Fargate task inside the private application subnets (`run-task`):
 
 1. **Run Schema Migrations** (`company`, `quote`, `approval`, `assembly`, and commerce core):
 
    ```bash
    aws ecs run-task \
      --region ap-southeast-2 \
-     --cluster corewave-prod-cluster \
+     --cluster voltra-prod-cluster \
      --launch-type FARGATE \
-     --task-definition corewave-backend \
+     --task-definition voltra-backend \
      --network-configuration "awsvpcConfiguration={subnets=[<PRIVATE_APP_SUBNET_1>,<PRIVATE_APP_SUBNET_2>],securityGroups=[<BACKEND_SG_ID>],assignPublicIp=DISABLED}" \
-     --overrides '{"containerOverrides":[{"name":"corewave-backend","command":["pnpm","medusa","db:migrate"]}]}'
+     --overrides '{"containerOverrides":[{"name":"voltra-backend","command":["pnpm","medusa","db:migrate"]}]}'
    ```
 
-   Wait for exit code `0` in CloudWatch Logs (`/ecs/corewave/backend`).
+   Wait for exit code `0` in CloudWatch Logs (`/ecs/voltra/backend`).
 
 2. **Seed Australia Region, 10% GST Tax Rules, Sydney Warehouse & Initial Data**:
    `pnpm medusa db:migrate` executes `apps/backend/src/migration-scripts/initial-data-seed.ts` automatically on migration. To synchronize PC Builder hardware specs or re-verify idempotently via a one-off task:
@@ -154,11 +154,11 @@ Supabase PostgreSQL (`ap-southeast-2` Sydney) is reached over TLS (`sslmode=requ
    ```bash
    aws ecs run-task \
      --region ap-southeast-2 \
-     --cluster corewave-prod-cluster \
+     --cluster voltra-prod-cluster \
      --launch-type FARGATE \
-     --task-definition corewave-backend \
+     --task-definition voltra-backend \
      --network-configuration "awsvpcConfiguration={subnets=[<PRIVATE_APP_SUBNET_1>,<PRIVATE_APP_SUBNET_2>],securityGroups=[<BACKEND_SG_ID>],assignPublicIp=DISABLED}" \
-     --overrides '{"containerOverrides":[{"name":"corewave-backend","command":["pnpm","medusa","exec","./src/scripts/sync-pc-builder-catalog.ts"]}]}'
+     --overrides '{"containerOverrides":[{"name":"voltra-backend","command":["pnpm","medusa","exec","./src/scripts/sync-pc-builder-catalog.ts"]}]}'
    ```
 
 3. **Create Production Staff & Super Admin User**:
@@ -166,15 +166,15 @@ Supabase PostgreSQL (`ap-southeast-2` Sydney) is reached over TLS (`sslmode=requ
    ```bash
    aws ecs run-task \
      --region ap-southeast-2 \
-     --cluster corewave-prod-cluster \
+     --cluster voltra-prod-cluster \
      --launch-type FARGATE \
-     --task-definition corewave-backend \
+     --task-definition voltra-backend \
      --network-configuration "awsvpcConfiguration={subnets=[<PRIVATE_APP_SUBNET_1>,<PRIVATE_APP_SUBNET_2>],securityGroups=[<BACKEND_SG_ID>],assignPublicIp=DISABLED}" \
-     --overrides '{"containerOverrides":[{"name":"corewave-backend","command":["pnpm","medusa","user","-e","admin@corewave.com.au","-p","<STRONG_PASSWORD>"]}] }'
+     --overrides '{"containerOverrides":[{"name":"voltra-backend","command":["pnpm","medusa","user","-e","admin@voltra.com.au","-p","<STRONG_PASSWORD>"]}] }'
    ```
 
 4. **Update Publishable API Key Secret**:
-   Retrieve the generated `apk_*` publishable key from CoreWave Operations Admin (`https://api.corewave.com.au/app`) and update `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` inside AWS Secrets Manager (`corewave-prod/storefront/app-secrets`), then force a new deployment of `corewave-storefront`.
+   Retrieve the generated `apk_*` publishable key from VOLTRA Operations Admin (`https://api.voltra.com.au/app`) and update `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` inside AWS Secrets Manager (`voltra-prod/storefront/app-secrets`), then force a new deployment of `voltra-storefront`.
 
 ---
 
@@ -183,10 +183,10 @@ Supabase PostgreSQL (`ap-southeast-2` Sydney) is reached over TLS (`sslmode=requ
 Before switching live DNS TTLs:
 - Lower existing record TTLs to `60s` 24 hours prior to cutover.
 - Verify `https://<ALB_DNS>/health` returns HTTP `200 OK` and storefront `/au` renders cleanly.
-- Create/update Route 53 Alias records in the `corewave.com.au` Hosted Zone:
-  - [ ] **`corewave.com.au` (A & AAAA Alias)**: Point to `cloudfront_domain_name` (`cloudfront_hosted_zone_id`) — or directly to `alb_dns_name` (`alb_zone_id`) if CloudFront custom domain alias is deferred.
-  - [ ] **`www.corewave.com.au` (A & AAAA Alias)**: Point to `cloudfront_domain_name` (`cloudfront_hosted_zone_id`).
-  - [ ] **`api.corewave.com.au` (A & AAAA Alias)**: Point directly to `alb_dns_name` (`alb_zone_id`) so Operations Admin, webhooks, and SSR API traffic bypass unnecessary edge caching.
+- Create/update Route 53 Alias records in the `voltra.com.au` Hosted Zone:
+  - [ ] **`voltra.com.au` (A & AAAA Alias)**: Point to `cloudfront_domain_name` (`cloudfront_hosted_zone_id`) — or directly to `alb_dns_name` (`alb_zone_id`) if CloudFront custom domain alias is deferred.
+  - [ ] **`www.voltra.com.au` (A & AAAA Alias)**: Point to `cloudfront_domain_name` (`cloudfront_hosted_zone_id`).
+  - [ ] **`api.voltra.com.au` (A & AAAA Alias)**: Point directly to `alb_dns_name` (`alb_zone_id`) so Operations Admin, webhooks, and SSR API traffic bypass unnecessary edge caching.
 - Verify TLS certificates, `STORE_CORS` / `ADMIN_CORS`, `/sitemap.xml`, `/robots.txt`, and CloudFront cache headers after cutover.
 
 ---
@@ -194,9 +194,9 @@ Before switching live DNS TTLs:
 ## 6. Disaster Recovery & Rollback Strategy
 
 - **Supabase PostgreSQL (`ap-southeast-2`)**: Managed PostgreSQL over TLS (`sslmode=require`) with automated daily backups (and Point-In-Time Recovery on Supabase Pro). Use the **Session Pooler** connection string (`:5432`) for `db:migrate` DDL advisory locks.
-- **Pre-Migration Database Snapshot**: Before running `db:migrate` on any production schema change, take a logical dump (`pg_dump -Fc --no-owner --no-acl "$DATABASE_URL" -f corewave_pre_migrate.dump`) and/or manual Supabase database backup.
+- **Pre-Migration Database Snapshot**: Before running `db:migrate` on any production schema change, take a logical dump (`pg_dump -Fc --no-owner --no-acl "$DATABASE_URL" -f voltra_pre_migrate.dump`) and/or manual Supabase database backup.
 - **Upstash TLS Redis (`ap-southeast-2`)**: `@medusajs/medusa/cache-redis` and `@medusajs/medusa/event-bus-redis` activate automatically over TLS (`rediss://`) when `REDIS_URL` is populated in Secrets Manager; local Docker development continues using `redis://redis:6379`.
-- **Supabase Storage (`media` bucket) + AWS S3 Fallback (`corewave-media-staging` / `corewave-media-prod`)**: `@medusajs/medusa/file-s3` uploads to Supabase Storage via its native S3-compatible endpoint (`forcePathStyle: true`) when `SUPABASE_STORAGE_ENDPOINT` + S3 access keys are configured, and falls back automatically to the KMS-encrypted, versioned AWS S3 bucket (`s3-iam-role`, `acl: false`) served via CloudFront OAC.
+- **Supabase Storage (`media` bucket) + AWS S3 Fallback (`voltra-media-staging` / `voltra-media-prod`)**: `@medusajs/medusa/file-s3` uploads to Supabase Storage via its native S3-compatible endpoint (`forcePathStyle: true`) when `SUPABASE_STORAGE_ENDPOINT` + S3 access keys are configured, and falls back automatically to the KMS-encrypted, versioned AWS S3 bucket (`s3-iam-role`, `acl: false`) served via CloudFront OAC.
 - **ECS Fargate Auto-Scaling & Traffic Engineering**: `autocannon` load testing demonstrated single-process Next.js SSR handles 1 concurrent request safely while bursting concurrency saturates one SSR worker; keep **ECS Fargate auto-scaling min 2 -> max 10 tasks** plus CloudFront edge caching for public catalogue routes before peak campaigns.
 - **ECS Fargate Rollback**: Both services run with `deployment_minimum_healthy_percent = 100`, `deployment_maximum_percent = 200`, and **Deployment Circuit Breaker + Automatic Rollback** enabled. Failed container health checks automatically revert to the prior healthy task definition revision.
 

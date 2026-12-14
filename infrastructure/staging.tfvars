@@ -1,4 +1,4 @@
-# CoreWave Commerce — Hybrid Staging Infrastructure Validation Variables (ap-southeast-2)
+# VOLTRA — Hybrid Staging Infrastructure Validation Variables (ap-southeast-2)
 # HYBRID STACK: AWS ECS/ALB/WAF/CloudFront/S3-fallback + Supabase Postgres/Storage + Upstash Redis.
 # RDS and ElastiCache modules are REMOVED (replaced by Supabase + Upstash).
 # Contains ZERO secrets. Paste Supabase DATABASE_URL, Upstash REDIS_URL, and Supabase Storage S3 keys
@@ -18,21 +18,21 @@ ecs_backend_memory          = "2048"
 ecs_storefront_cpu          = "512"
 ecs_storefront_memory       = "1024"
 waf_mode                    = "basic"
-media_bucket_name           = "corewave-media-staging"
+media_bucket_name           = "voltra-media-staging"
 media_bucket_force_destroy  = true
 secret_recovery_window_days = 0
 
 # Supabase Storage (S3-compatible endpoint). Leave endpoint/public_url empty until the
-# Supabase project is created so AWS S3 (corewave-media-staging) works as an immediate fallback.
+# Supabase project is created so AWS S3 (voltra-media-staging) works as an immediate fallback.
 supabase_storage_bucket     = "media"
 supabase_storage_endpoint   = ""
 supabase_storage_public_url = ""
 
-# Clean CoreWave staging configuration.
+# Clean VOLTRA staging configuration.
 # Uses CloudFront default HTTPS (*.cloudfront.net) + Supabase Postgres/Storage
-# until a custom CoreWave domain + Route 53 Hosted Zone ID is provided.
-storefront_domain          = "staging.corewave.com.au"
-api_domain                 = "api-staging.corewave.com.au"
+# until a custom VOLTRA domain + Route 53 Hosted Zone ID is provided.
+storefront_domain          = "staging.voltra.com.au"
+api_domain                 = "api-staging.voltra.com.au"
 alb_origin_domain          = ""
 include_www_alias          = false
 manage_acm_certificates    = false

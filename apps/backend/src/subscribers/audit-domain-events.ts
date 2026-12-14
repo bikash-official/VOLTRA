@@ -127,9 +127,15 @@ export default async function auditDomainEventsHandler({
         ? getHttpAuditCorrelation("product_variant", data.id)
         : null);
 
+    // Layer B (adminAuditMiddleware) owns HTTP-triggered /admin/* mutations; if this domain
+    // event correlates to an active HTTP request_id, skip emitting a second duplicate row.
+    if (correlatedHttpRequestId) {
+      return;
+    }
+
     // Deterministic event key when triggered outside an HTTP /admin/* call (e.g. storefront order.placed)
     const fallbackEventRequestId = `evt:${event.name}:${resourceId || "global"}:${Math.floor(Date.now() / 2000)}`;
-    const requestId = correlatedHttpRequestId || fallbackEventRequestId;
+    const requestId = fallbackEventRequestId;
 
     const afterSnapshot =
       data.after ??

@@ -2,7 +2,7 @@
 
 import type { BrandSummary } from "@/lib/util/brands"
 import { groupBrandsByLetter } from "@/lib/util/brands"
-import { CW_EASE_OUT } from "@/lib/motion"
+import { VT_EASE_EXPO } from "@/lib/motion"
 import BrandEmblem from "@/modules/brands/components/brand-emblem"
 import LocalizedClientLink from "@/modules/common/components/localized-client-link"
 import { ArrowRight } from "@medusajs/icons"
@@ -28,7 +28,7 @@ export default function BrandIndexGrid({ brands }: { brands: BrandSummary[] }) {
   if (brands.length === 0) {
     return (
       <div className="rounded-card border border-border-subtle bg-surface-page p-10 text-center shadow-card-rest">
-        <p className="text-sm font-semibold text-corewave-graphite">
+        <p className="text-sm font-semibold text-voltra-dark">
           No brands available yet
         </p>
         <p className="mt-1 text-xs text-text-secondary">
@@ -36,7 +36,7 @@ export default function BrandIndexGrid({ brands }: { brands: BrandSummary[] }) {
         </p>
         <LocalizedClientLink
           href="/store"
-          className="mt-4 inline-flex h-9 items-center rounded-control bg-corewave-blue px-4 text-xs font-semibold text-white hover:bg-corewave-blue-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+          className="mt-4 inline-flex h-9 items-center rounded-control bg-voltra-cyan px-4 text-xs font-semibold text-voltra-black hover:bg-voltra-cyan-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
         >
           Browse All Hardware
         </LocalizedClientLink>
@@ -58,8 +58,8 @@ export default function BrandIndexGrid({ brands }: { brands: BrandSummary[] }) {
           className={clx(
             "h-8 rounded-control px-3 font-mono text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus",
             selectedLetter === "ALL"
-              ? "bg-corewave-navy text-white"
-              : "bg-surface-subtle text-text-secondary hover:bg-surface-muted hover:text-corewave-graphite"
+              ? "bg-voltra-black text-white"
+              : "bg-surface-subtle text-text-secondary hover:bg-surface-muted hover:text-voltra-dark"
           )}
         >
           All ({brands.length})
@@ -73,8 +73,8 @@ export default function BrandIndexGrid({ brands }: { brands: BrandSummary[] }) {
             className={clx(
               "h-8 min-w-[2.25rem] rounded-control px-2.5 font-mono text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus",
               selectedLetter === letter
-                ? "bg-corewave-cyan text-corewave-navy"
-                : "bg-surface-subtle text-text-secondary hover:bg-surface-muted hover:text-corewave-graphite"
+                ? "bg-voltra-cyan text-voltra-black"
+                : "bg-surface-subtle text-text-secondary hover:bg-surface-muted hover:text-voltra-dark"
             )}
           >
             {letter}
@@ -89,7 +89,7 @@ export default function BrandIndexGrid({ brands }: { brands: BrandSummary[] }) {
           initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           exit={shouldReduceMotion ? undefined : { opacity: 0, y: -6 }}
-          transition={{ duration: 0.2, ease: CW_EASE_OUT }}
+          transition={{ duration: 0.2, ease: VT_EASE_EXPO }}
           className="flex flex-col gap-8"
         >
           {visibleGroups.map((group) => (
@@ -101,7 +101,7 @@ export default function BrandIndexGrid({ brands }: { brands: BrandSummary[] }) {
               <div className="flex items-center gap-3 border-b border-border-subtle pb-2">
                 <span
                   id={`brand-group-${group.letter}`}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-control bg-corewave-navy font-mono text-sm font-bold text-corewave-cyan"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-control bg-voltra-black font-mono text-sm font-bold text-voltra-cyan"
                 >
                   {group.letter}
                 </span>
@@ -123,20 +123,20 @@ export default function BrandIndexGrid({ brands }: { brands: BrandSummary[] }) {
                     transition={{
                       duration: 0.22,
                       delay: shouldReduceMotion ? 0 : Math.min(index * 0.03, 0.25),
-                      ease: CW_EASE_OUT,
+                      ease: VT_EASE_EXPO,
                     }}
                   >
                     <LocalizedClientLink
                       href={`/brands/${brand.handle}`}
                       data-testid="brand-tile"
-                      className="group flex h-full flex-col justify-between rounded-card border border-border-subtle bg-surface-page p-4 shadow-card-rest hover:shadow-card-hover hover:border-corewave-cyan/60 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                      className="group flex h-full flex-col justify-between rounded-card border border-border-subtle bg-surface-page p-4 shadow-card-rest hover:shadow-card-hover hover:border-voltra-cyan/60 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
                     >
                       <div className="flex flex-col gap-3">
                         <div className="flex items-start justify-between gap-2">
                           <BrandEmblem accentIndex={brand.accentIndex} />
-                          <ArrowRight className="w-4 h-4 text-text-muted group-hover:text-corewave-blue group-hover:translate-x-0.5 transition-all shrink-0" />
+                          <ArrowRight className="w-4 h-4 text-text-muted group-hover:text-voltra-cyan-text group-hover:translate-x-0.5 transition-all shrink-0" />
                         </div>
-                        <h3 className="text-base font-bold leading-snug text-corewave-graphite group-hover:text-corewave-blue transition-colors">
+                        <h3 className="text-base font-bold leading-snug text-voltra-dark group-hover:text-voltra-cyan-text transition-colors">
                           {brand.name}
                         </h3>
                       </div>

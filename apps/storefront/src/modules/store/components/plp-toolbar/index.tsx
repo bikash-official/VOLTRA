@@ -3,7 +3,7 @@
 import { convertToLocale } from "@/lib/util/money"
 import type { PlpFilterState } from "@/lib/util/plp-filters"
 import type { SortOptions } from "@/lib/util/sort-products"
-import { CW_EASE_OUT } from "@/lib/motion"
+import { VT_EASE_EXPO } from "@/lib/motion"
 import { ChevronUpDown, Funnel, XMark } from "@medusajs/icons"
 import { AnimatePresence, m, useReducedMotion } from "motion/react"
 import { useState } from "react"
@@ -117,11 +117,11 @@ export function PlpToolbar({
           ) : (
             <>
               Showing{" "}
-              <span className="font-semibold text-corewave-graphite">
+              <span className="font-semibold text-voltra-dark">
                 {startIndex}–{endIndex}
               </span>{" "}
               of{" "}
-              <span className="font-semibold text-corewave-graphite">
+              <span className="font-semibold text-voltra-dark">
                 {totalCount}
               </span>{" "}
               {totalCount === 1 ? "product" : "products"}
@@ -133,12 +133,12 @@ export function PlpToolbar({
           <button
             type="button"
             onClick={() => setMobileFiltersOpen(true)}
-            className="inline-flex small:hidden h-9 items-center gap-1.5 rounded-control border border-border-subtle bg-surface-subtle px-3 text-xs font-semibold text-corewave-graphite hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+            className="inline-flex small:hidden h-9 items-center gap-1.5 rounded-control border border-border-subtle bg-surface-subtle px-3 text-xs font-semibold text-voltra-dark hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
           >
             <Funnel />
             <span>Filter &amp; Sort</span>
             {activePills.length > 0 && (
-              <span className="inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-corewave-blue px-1 font-mono text-[10px] text-white tabular-nums">
+              <span className="inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-voltra-cyan px-1 font-mono text-[10px] text-voltra-black tabular-nums">
                 {activePills.length}
               </span>
             )}
@@ -157,7 +157,7 @@ export function PlpToolbar({
                   })
                 }
                 data-testid="sort-by-container"
-                className="h-9 appearance-none rounded-control border border-border-subtle bg-surface-subtle pl-3 pr-8 text-xs font-medium text-corewave-graphite hover:border-border-strong focus:border-corewave-blue focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                className="h-9 appearance-none rounded-control border border-border-subtle bg-surface-subtle pl-3 pr-8 text-xs font-medium text-voltra-dark hover:border-border-strong focus:border-voltra-cyan-text focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
               >
                 {SORT_LABELS.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -178,7 +178,7 @@ export function PlpToolbar({
             initial={shouldReduceMotion ? false : { opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={shouldReduceMotion ? undefined : { opacity: 0, y: -4 }}
-            transition={{ duration: 0.16, ease: CW_EASE_OUT }}
+            transition={{ duration: 0.16, ease: VT_EASE_EXPO }}
             className="flex flex-wrap items-center gap-2"
             data-testid="applied-refinements"
           >
@@ -201,12 +201,12 @@ export function PlpToolbar({
                       ? undefined
                       : { opacity: 0, scale: 0.85 }
                   }
-                  transition={{ duration: 0.15, ease: CW_EASE_OUT }}
+                  transition={{ duration: 0.15, ease: VT_EASE_EXPO }}
                   aria-label={`Remove filter ${pill.label}`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-corewave-blue/30 bg-corewave-blue-soft px-3 py-1 text-xs font-medium text-corewave-graphite hover:border-corewave-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-voltra-cyan-text/30 bg-voltra-cyan-soft px-3 py-1 text-xs font-medium text-voltra-dark hover:border-voltra-cyan-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
                 >
                   <span>{pill.label}</span>
-                  <XMark className="h-3 w-3 text-corewave-blue" />
+                  <XMark className="h-3 w-3 text-voltra-cyan-text" />
                 </m.button>
               ))}
             </AnimatePresence>
@@ -214,7 +214,7 @@ export function PlpToolbar({
             <button
               type="button"
               onClick={clearAll}
-              className="text-xs font-medium text-neutral-600 underline hover:text-corewave-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
+              className="text-xs font-medium text-neutral-600 underline hover:text-voltra-cyan-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
               data-testid="clear-refinements"
             >
               Clear all

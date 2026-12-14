@@ -20,14 +20,14 @@ const Login = ({ setCurrentView }: Props) => {
       data-testid="login-page"
     >
       <div className="mb-1">
-        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-corewave-cyan-hover font-semibold mb-1.5">
-          CoreWave Commerce Australia
+        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-voltra-cyan-hover font-semibold mb-1.5">
+          VOLTRA Australia
         </p>
-        <Text className="text-3xl font-bold tracking-tight text-corewave-graphite text-left">
-          Welcome to CoreWave
+        <Text className="text-3xl font-bold tracking-tight text-voltra-dark text-left">
+          Welcome to VOLTRA
         </Text>
         <Text className="text-xs text-text-secondary mt-1">
-          Sign in to access your CoreWave retail and B2B account area.
+          Sign in to access your VOLTRA retail and B2B account area.
         </Text>
       </div>
       <form className="w-full" action={formAction}>

@@ -33,7 +33,7 @@ function AccordionGroup({
     <AccordionPrimitive.Item value={value} className="px-4 py-3.5">
       <AccordionPrimitive.Header>
         <AccordionPrimitive.Trigger className="group flex w-full items-center justify-between text-left rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
-          <span className="text-sm font-semibold text-corewave-graphite">
+          <span className="text-sm font-semibold text-voltra-dark">
             {title}
           </span>
           <ChevronDown className="text-neutral-500 transition-transform duration-ui group-data-[state=open]:rotate-180" />
@@ -116,7 +116,7 @@ function PriceRangeFields({
             placeholder={minPlaceholder}
             value={minInput}
             onChange={(e) => setMinInput(e.target.value)}
-            className="h-9 w-full rounded-control border border-border-subtle bg-surface-subtle px-2.5 font-mono text-xs text-corewave-graphite tabular-nums focus:border-corewave-blue focus:bg-white focus:outline-none focus:ring-2 focus:ring-border-focus/30"
+            className="h-9 w-full rounded-control border border-border-subtle bg-surface-subtle px-2.5 font-mono text-xs text-voltra-dark tabular-nums focus:border-voltra-cyan-text focus:bg-white focus:outline-none focus:ring-2 focus:ring-border-focus/30"
           />
         </label>
         <label className="flex flex-col gap-1">
@@ -128,7 +128,7 @@ function PriceRangeFields({
             placeholder={maxPlaceholder}
             value={maxInput}
             onChange={(e) => setMaxInput(e.target.value)}
-            className="h-9 w-full rounded-control border border-border-subtle bg-surface-subtle px-2.5 font-mono text-xs text-corewave-graphite tabular-nums focus:border-corewave-blue focus:bg-white focus:outline-none focus:ring-2 focus:ring-border-focus/30"
+            className="h-9 w-full rounded-control border border-border-subtle bg-surface-subtle px-2.5 font-mono text-xs text-voltra-dark tabular-nums focus:border-voltra-cyan-text focus:bg-white focus:outline-none focus:ring-2 focus:ring-border-focus/30"
           />
         </label>
       </div>
@@ -149,7 +149,7 @@ function PriceRangeFields({
               className={clx(
                 "rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus",
                 isSelected
-                  ? "border-corewave-blue bg-corewave-blue-soft text-corewave-blue"
+                  ? "border-voltra-cyan-text bg-voltra-cyan-soft text-voltra-cyan-text"
                   : "border-border-subtle bg-surface-subtle text-neutral-600 hover:border-border-strong"
               )}
             >
@@ -161,7 +161,7 @@ function PriceRangeFields({
 
       <button
         type="submit"
-        className="h-8 w-full rounded-control bg-corewave-graphite text-xs font-semibold text-white hover:bg-corewave-blue transition-colors duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+        className="h-8 w-full rounded-control bg-voltra-dark text-xs font-semibold text-white hover:bg-voltra-cyan transition-colors duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
       >
         Apply Price Range
       </button>
@@ -228,7 +228,7 @@ export function PlpFilterPanel({
                 params.delete("spec")
               })
             }
-            className="text-xs font-medium text-corewave-blue hover:text-corewave-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
+            className="text-xs font-medium text-voltra-cyan-text hover:text-voltra-cyan-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
           >
             Reset
           </button>
@@ -297,9 +297,9 @@ export function PlpFilterPanel({
                         onChange={() =>
                           toggleMultiParam("brand", brandItem.value)
                         }
-                        className="h-4 w-4 rounded border-border-strong text-corewave-blue focus:ring-2 focus:ring-border-focus"
+                        className="h-4 w-4 rounded border-border-strong text-voltra-cyan-text focus:ring-2 focus:ring-border-focus"
                       />
-                      <span className="truncate text-corewave-graphite">
+                      <span className="truncate text-voltra-dark">
                         {brandItem.label}
                       </span>
                     </span>
@@ -339,9 +339,9 @@ export function PlpFilterPanel({
                       type="checkbox"
                       checked={checked}
                       onChange={() => toggleMultiParam("stock", opt.key)}
-                      className="h-4 w-4 rounded border-border-strong text-corewave-blue focus:ring-2 focus:ring-border-focus"
+                      className="h-4 w-4 rounded border-border-strong text-voltra-cyan-text focus:ring-2 focus:ring-border-focus"
                     />
-                    <span className="text-corewave-graphite">{opt.label}</span>
+                    <span className="text-voltra-dark">{opt.label}</span>
                   </span>
                   <span className="font-mono text-[11px] text-neutral-400 tabular-nums">
                     {opt.count}
@@ -374,9 +374,9 @@ export function PlpFilterPanel({
                         onChange={() =>
                           toggleMultiParam("spec", specItem.value)
                         }
-                        className="h-4 w-4 rounded border-border-strong text-corewave-blue focus:ring-2 focus:ring-border-focus"
+                        className="h-4 w-4 rounded border-border-strong text-voltra-cyan-text focus:ring-2 focus:ring-border-focus"
                       />
-                      <span className="truncate text-corewave-graphite">
+                      <span className="truncate text-voltra-dark">
                         {specItem.label}
                       </span>
                     </span>
@@ -403,8 +403,8 @@ export function PlpFilterPanel({
                       className={clx(
                         "flex items-center justify-between rounded-control px-2.5 py-1.5 text-xs font-medium transition-colors duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus",
                         isActive
-                          ? "bg-corewave-blue-soft text-corewave-blue"
-                          : "text-neutral-700 hover:bg-surface-muted hover:text-corewave-graphite"
+                          ? "bg-voltra-cyan-soft text-voltra-cyan-text"
+                          : "text-neutral-700 hover:bg-surface-muted hover:text-voltra-dark"
                       )}
                     >
                       <span className="truncate">{cat.name}</span>
@@ -461,7 +461,7 @@ export function PlpMobileFilterDrawer({
             exit={shouldReduceMotion ? undefined : { opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="fixed inset-0 bg-corewave-graphite/50 backdrop-blur-sm"
+            className="fixed inset-0 bg-voltra-dark/50 backdrop-blur-sm"
           />
           <m.aside
             aria-label="Mobile product filters"
@@ -472,7 +472,7 @@ export function PlpMobileFilterDrawer({
             className="fixed inset-y-0 left-0 z-50 flex w-[88vw] max-w-sm flex-col bg-surface-page shadow-drawer"
           >
             <div className="flex items-center justify-between border-b border-border-subtle px-4 py-3.5">
-              <span className="text-sm font-semibold text-corewave-graphite">
+              <span className="text-sm font-semibold text-voltra-dark">
                 Filters &amp; Categories
               </span>
               <button
@@ -489,7 +489,7 @@ export function PlpMobileFilterDrawer({
               <button
                 type="button"
                 onClick={onClose}
-                className="h-10 w-full rounded-control bg-corewave-blue text-sm font-semibold text-white hover:bg-corewave-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                className="h-10 w-full rounded-control bg-voltra-cyan text-sm font-semibold text-voltra-black hover:bg-voltra-cyan-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
               >
                 View Results
               </button>

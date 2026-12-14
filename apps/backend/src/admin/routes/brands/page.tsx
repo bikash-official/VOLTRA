@@ -164,7 +164,7 @@ const AdminBrandsPage = () => {
             className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em]"
             style={{ color: "#22D3EE" }}
           >
-            CoreWave Catalogue &amp; Brand Stores
+            VOLTRA Catalogue &amp; Brand Stores
           </div>
           <Heading level="h1" className="text-white mt-1">
             Brand Manager
@@ -269,7 +269,7 @@ const AdminBrandsPage = () => {
             <Input
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="CoreWave Graphics"
+              placeholder="VOLTRA Graphics"
               data-testid="brand-name-input"
             />
           </div>
@@ -279,7 +279,7 @@ const AdminBrandsPage = () => {
               <Input
                 value={handle}
                 onChange={(e) => setHandle(e.target.value)}
-                placeholder="corewave-graphics"
+                placeholder="voltra-graphics"
               />
             </div>
             <div>

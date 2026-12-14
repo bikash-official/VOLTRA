@@ -1,7 +1,7 @@
 "use client"
 
 import { setBillingAddress, updateCart } from "@/lib/data/cart"
-import { CW_EASE_OUT, MotionScaleButton } from "@/lib/motion"
+import { VT_EASE_EXPO, MotionScaleButton } from "@/lib/motion"
 import {
   extractAddressValuesFromFormData,
   validateAddressFields,
@@ -132,14 +132,14 @@ const BillingAddress = ({ cart }: { cart: B2BCart | null }) => {
             <Heading
               level="h2"
               className={clx(
-                "flex flex-row text-lg small:text-xl font-bold text-corewave-graphite gap-x-2.5 items-center",
+                "flex flex-row text-lg small:text-xl font-bold text-voltra-dark gap-x-2.5 items-center",
                 {
                   "opacity-50 pointer-events-none select-none":
                     !isOpen && !hasBillingAddress,
                 }
               )}
             >
-              <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-corewave-graphite text-white text-xs font-mono">
+              <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-voltra-dark text-white text-xs font-mono">
                 2
               </span>
               <span>Billing Address</span>
@@ -170,7 +170,7 @@ const BillingAddress = ({ cart }: { cart: B2BCart | null }) => {
                 <button
                   type="button"
                   onClick={handleEdit}
-                  className="text-sm font-semibold text-corewave-blue hover:text-corewave-blue-hover rounded-control px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                  className="text-sm font-semibold text-voltra-cyan-text hover:text-voltra-cyan-hover rounded-control px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
                   data-testid="edit-billing-address-button"
                 >
                   Edit
@@ -188,7 +188,7 @@ const BillingAddress = ({ cart }: { cart: B2BCart | null }) => {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.24, ease: CW_EASE_OUT }}
+              transition={{ duration: 0.24, ease: VT_EASE_EXPO }}
               className="overflow-hidden"
             >
               <form onSubmit={handleSubmit} noValidate>
@@ -202,7 +202,7 @@ const BillingAddress = ({ cart }: { cart: B2BCart | null }) => {
                     <MotionScaleButton
                       type="submit"
                       disabled={isSubmitting}
-                      className="h-10 px-6 rounded-control bg-corewave-blue hover:bg-corewave-blue-hover text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                      className="h-10 px-6 rounded-control bg-voltra-cyan hover:bg-voltra-cyan-hover text-voltra-black font-semibold font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
                       data-testid="submit-address-button"
                     >
                       {isSubmitting ? (
@@ -231,7 +231,7 @@ const BillingAddress = ({ cart }: { cart: B2BCart | null }) => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.18, ease: CW_EASE_OUT }}
+                transition={{ duration: 0.18, ease: VT_EASE_EXPO }}
                 className="text-sm pt-1"
                 data-testid="billing-address-summary"
               >
@@ -241,7 +241,7 @@ const BillingAddress = ({ cart }: { cart: B2BCart | null }) => {
                       Matches shipping address
                     </span>
                   ) : null}
-                  <span className="font-semibold text-corewave-graphite">
+                  <span className="font-semibold text-voltra-dark">
                     {cart.billing_address?.first_name}{" "}
                     {cart.billing_address?.last_name}
                   </span>

@@ -50,7 +50,7 @@ const Summary = ({ customer, spendLimitExceeded }: SummaryProps) => {
   return (
     <Container className="flex flex-col gap-y-4 rounded-card border border-border-subtle bg-surface-page p-5 shadow-card-rest">
       <div className="flex items-center justify-between border-b border-border-subtle pb-3">
-        <h2 className="text-base font-bold text-corewave-graphite">
+        <h2 className="text-base font-bold text-voltra-dark">
           Order Summary
         </h2>
         <span className="inline-flex items-center gap-1 text-[11px] font-medium text-status-stock">
@@ -65,7 +65,7 @@ const Summary = ({ customer, spendLimitExceeded }: SummaryProps) => {
       {spendLimitExceeded && (
         <div className="flex items-start gap-x-2 bg-status-supplier-bg border border-status-supplier/30 p-3 rounded-control">
           <ExclamationCircle className="text-status-supplier w-4 h-4 mt-0.5 shrink-0" />
-          <p className="text-corewave-graphite text-xs leading-relaxed">
+          <p className="text-voltra-dark text-xs leading-relaxed">
             This order exceeds your spending limit
             {formattedLimit ? (
               <span className="font-mono font-semibold tabular-nums">
@@ -85,7 +85,7 @@ const Summary = ({ customer, spendLimitExceeded }: SummaryProps) => {
       >
         <MotionScaleButton
           type="button"
-          className="w-full h-11 rounded-control bg-corewave-blue hover:bg-corewave-blue-hover text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+          className="w-full h-11 rounded-control bg-voltra-cyan hover:bg-voltra-cyan-hover text-voltra-black font-semibold font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
           disabled={spendLimitExceeded}
         >
           <span>

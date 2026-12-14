@@ -1,5 +1,5 @@
 variable "aws_region" {
-  description = "Primary AWS region for CoreWave Commerce (Sydney, Australia)."
+  description = "Primary AWS region for VOLTRA (Sydney, Australia)."
   type        = string
   default     = "ap-southeast-2"
 }
@@ -7,7 +7,7 @@ variable "aws_region" {
 variable "project_name" {
   description = "Resource naming prefix."
   type        = string
-  default     = "corewave"
+  default     = "voltra"
 }
 
 variable "environment" {
@@ -17,7 +17,7 @@ variable "environment" {
 }
 
 variable "vpc_cidr" {
-  description = "CIDR block for the CoreWave VPC."
+  description = "CIDR block for the VOLTRA VPC."
   type        = string
   default     = "10.0.0.0/16"
 }
@@ -37,13 +37,13 @@ variable "single_nat_gateway" {
 variable "storefront_domain" {
   description = "Primary storefront domain name."
   type        = string
-  default     = "corewave.com.au"
+  default     = "voltra.com.au"
 }
 
 variable "api_domain" {
   description = "Medusa backend API subdomain."
   type        = string
-  default     = "api.corewave.com.au"
+  default     = "api.voltra.com.au"
 }
 
 variable "alb_origin_domain" {
@@ -59,9 +59,9 @@ variable "include_www_alias" {
 }
 
 variable "media_bucket_name" {
-  description = "Globally unique AWS S3 fallback bucket name for CoreWave product media and documents."
+  description = "Globally unique AWS S3 fallback bucket name for VOLTRA product media and documents."
   type        = string
-  default     = "corewave-media-prod"
+  default     = "voltra-media-prod"
 }
 
 variable "media_bucket_force_destroy" {
@@ -135,13 +135,13 @@ variable "cloudfront_acm_certificate_arn" {
 }
 
 variable "backend_image_tag" {
-  description = "Docker image tag in ECR for corewave-backend."
+  description = "Docker image tag in ECR for voltra-backend."
   type        = string
   default     = "latest"
 }
 
 variable "storefront_image_tag" {
-  description = "Docker image tag in ECR for corewave-storefront."
+  description = "Docker image tag in ECR for voltra-storefront."
   type        = string
   default     = "latest"
 }

@@ -19,7 +19,7 @@ const OrderDetails = ({ order }: OrderDetailsProps) => {
 
   return (
     <div className="flex flex-col gap-y-3 rounded-control border border-border-subtle bg-surface-subtle p-4">
-      <Heading level="h3" className="text-sm font-bold text-corewave-graphite">
+      <Heading level="h3" className="text-sm font-bold text-voltra-dark">
         Order Details
       </Heading>
 
@@ -29,7 +29,7 @@ const OrderDetails = ({ order }: OrderDetailsProps) => {
             Order Number
           </Text>
           <Text
-            className="font-mono font-bold text-corewave-graphite tabular-nums"
+            className="font-mono font-bold text-voltra-dark tabular-nums"
             data-testid="order-id"
           >
             #{order.display_id}
@@ -41,7 +41,7 @@ const OrderDetails = ({ order }: OrderDetailsProps) => {
             Order Date
           </Text>
           <Text
-            className="font-medium text-corewave-graphite"
+            className="font-medium text-voltra-dark"
             data-testid="order-date"
           >
             {formattedDate}
@@ -51,10 +51,10 @@ const OrderDetails = ({ order }: OrderDetailsProps) => {
 
       {order.email && (
         <div className="flex items-center gap-2 pt-2 border-t border-border-subtle text-xs text-text-secondary">
-          <Envelope className="w-4 h-4 text-corewave-blue shrink-0" aria-hidden="true" />
+          <Envelope className="w-4 h-4 text-voltra-cyan-text shrink-0" aria-hidden="true" />
           <Text>
             We&apos;ve sent a confirmation email to{" "}
-            <span className="font-semibold text-corewave-graphite">
+            <span className="font-semibold text-voltra-dark">
               {order.email}
             </span>
             .

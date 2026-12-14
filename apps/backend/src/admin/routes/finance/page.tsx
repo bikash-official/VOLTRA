@@ -87,7 +87,7 @@ const FinanceAdminPage = () => {
             className="font-mono text-[11px] uppercase tracking-[0.16em] font-semibold mb-1"
             style={{ color: "#22D3EE" }}
           >
-            CoreWave Finance · Australia (AUD / 10% GST vs GST-Exempt)
+            VOLTRA Finance · Australia (AUD / 10% GST vs GST-Exempt)
           </p>
           <Heading className="font-sans font-bold text-white h1-core">
             Finance &amp; GST Ledger

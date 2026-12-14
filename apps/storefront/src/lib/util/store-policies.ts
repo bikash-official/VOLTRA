@@ -15,7 +15,7 @@ const toNumber = (value: unknown) => {
 }
 
 /**
- * Reads the store policy keys set on a region's metadata in CoreWave Operations Admin.
+ * Reads the store policy keys set on a region's metadata in VOLTRA Operations Admin.
  * Returns null when any value is missing or invalid, so callers omit policy
  * data instead of publishing guesses.
  */

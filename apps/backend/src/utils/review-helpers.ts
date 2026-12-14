@@ -136,7 +136,7 @@ export function buildApprovedReviewsAggregate(
   const approved = approvedRaw.map((r) => ({
     id: r.id,
     product_id: r.product_id,
-    author_name: r.author_name || "CoreWave Customer",
+    author_name: r.author_name || "VOLTRA Customer",
     rating: Number(r.rating),
     title: r.title,
     body: r.body,

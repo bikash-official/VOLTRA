@@ -85,7 +85,7 @@ export interface ResolvedVariantAvailability {
   total_stocked: number;
   total_reserved: number;
   total_net_available: number;
-  corewave_net_available: number;
+  voltra_net_available: number;
   partner_net_available: number;
   dispatch_business_days: number | null;
   carrier_transit_days: number | null;
@@ -167,18 +167,18 @@ export function resolveVariantAvailability(
   const totalReserved = locations.reduce((acc, l) => acc + l.reserved_quantity, 0);
   const totalNet = locations.reduce((acc, l) => acc + l.net_quantity, 0);
 
-  const corewaveLocations = locations.filter(
+  const voltraLocations = locations.filter(
     (l) => l.location_kind === "corewave_hub"
   );
   const partnerLocations = locations.filter(
     (l) => l.location_kind === "partner_hub"
   );
 
-  const corewaveNet = corewaveLocations.reduce((a, l) => a + l.net_quantity, 0);
+  const voltraNet = voltraLocations.reduce((a, l) => a + l.net_quantity, 0);
   const partnerNet = partnerLocations.reduce((a, l) => a + l.net_quantity, 0);
 
   const pickupLocation =
-    corewaveLocations.find((l) => l.pickup_enabled && l.net_quantity > 0) ??
+    voltraLocations.find((l) => l.pickup_enabled && l.net_quantity > 0) ??
     locations.find((l) => l.pickup_enabled && l.net_quantity > 0) ??
     null;
 
@@ -211,7 +211,7 @@ export function resolveVariantAvailability(
     (s) => s.supplier_availability !== "out_of_stock"
   );
 
-  const primaryCorewaveLoc = input.locations.find(
+  const primaryVoltraLoc = input.locations.find(
     (l) => l.location_kind === "corewave_hub" && l.stocked_quantity - l.reserved_quantity > 0
   ) ?? input.locations.find((l) => l.location_kind === "corewave_hub") ?? input.locations[0];
 
@@ -241,7 +241,7 @@ export function resolveVariantAvailability(
   let dispatchDays: number | null = null;
   let carrierDays: number | null = null;
   let estimatedDeliveryDays: number | null = null;
-  let locationProcDays = primaryCorewaveLoc?.processing_days ?? 1;
+  let locationProcDays = primaryVoltraLoc?.processing_days ?? 1;
   let supplierEtaDays: number | null = null;
   let bestSupplier: ResolvedVariantAvailability["best_supplier"] = null;
   let pickupEligible = false;
@@ -255,36 +255,36 @@ export function resolveVariantAvailability(
   } else if (!input.manage_inventory) {
     state = "IN_STOCK_FAST";
     tone = "in_stock";
-    label = "In Stock at CoreWave";
+    label = "In Stock at VOLTRA";
     subtext = `Dispatches within ${locationProcDays} business day${
       locationProcDays === 1 ? "" : "s"
-    } from ${primaryCorewaveLoc?.location_name || "Sydney Hub"}.`;
+    } from ${primaryVoltraLoc?.location_name || "Sydney Hub"}.`;
     canPurchase = true;
     dispatchDays = locationProcDays;
     carrierDays = resolveCarrierTransitDays(
-      primaryCorewaveLoc,
+      primaryVoltraLoc,
       input.postal_code,
       input.country_code
     );
     estimatedDeliveryDays = dispatchDays + carrierDays;
     pickupEligible = postcodePickupEligible;
-  } else if (corewaveNet > 0) {
+  } else if (voltraNet > 0) {
     state = "IN_STOCK_FAST";
     tone = "in_stock";
     label =
-      corewaveNet <= (primaryCorewaveLoc?.low_stock_threshold ?? 5)
-        ? `Low Stock (${corewaveNet})`
-        : `In Stock at CoreWave (${corewaveNet})`;
+      voltraNet <= (primaryVoltraLoc?.low_stock_threshold ?? 5)
+        ? `Low Stock (${voltraNet})`
+        : `In Stock at VOLTRA (${voltraNet})`;
     subtext = `Dispatches in ${locationProcDays} business day${
       locationProcDays === 1 ? "" : "s"
     } from ${
-      corewaveLocations.find((l) => l.net_quantity > 0)?.location_name ||
-      "CoreWave Sydney Hub"
+      voltraLocations.find((l) => l.net_quantity > 0)?.location_name ||
+      "VOLTRA Sydney Hub"
     }.`;
     canPurchase = true;
     dispatchDays = locationProcDays;
     carrierDays = resolveCarrierTransitDays(
-      primaryCorewaveLoc,
+      primaryVoltraLoc,
       input.postal_code,
       input.country_code
     );
@@ -310,10 +310,10 @@ export function resolveVariantAvailability(
   } else if (confirmedSuppliers.length > 0) {
     const top = confirmedSuppliers[0];
     supplierEtaDays = Math.max(1, Math.round(top.supplier_eta_days ?? 3));
-    locationProcDays = primaryCorewaveLoc?.processing_days ?? 1;
+    locationProcDays = primaryVoltraLoc?.processing_days ?? 1;
     dispatchDays = locationProcDays + supplierEtaDays;
     carrierDays = resolveCarrierTransitDays(
-      primaryCorewaveLoc,
+      primaryVoltraLoc,
       input.postal_code,
       input.country_code
     );
@@ -338,7 +338,7 @@ export function resolveVariantAvailability(
     label = "Pre-order";
     subtext = "Reserve allocation ahead of upcoming local arrival.";
     canPurchase = true;
-    locationProcDays = primaryCorewaveLoc?.processing_days ?? 1;
+    locationProcDays = primaryVoltraLoc?.processing_days ?? 1;
   } else if (unknownEtaSuppliers.length > 0 || anySupplierFeedRef) {
     const first = unknownEtaSuppliers[0] ?? anySupplierFeedRef!;
     state = "SUPPLIER_PENDING";
@@ -361,7 +361,7 @@ export function resolveVariantAvailability(
     label = "Backorder";
     subtext = "Accepted on backorder; dispatches when replenishment arrives.";
     canPurchase = true;
-    locationProcDays = primaryCorewaveLoc?.processing_days ?? 1;
+    locationProcDays = primaryVoltraLoc?.processing_days ?? 1;
   } else {
     state = "NOTIFY_ME";
     tone = "out_of_stock";
@@ -383,7 +383,7 @@ export function resolveVariantAvailability(
     total_stocked: totalStocked,
     total_reserved: totalReserved,
     total_net_available: totalNet,
-    corewave_net_available: corewaveNet,
+    voltra_net_available: voltraNet,
     partner_net_available: partnerNet,
     dispatch_business_days: dispatchDays,
     carrier_transit_days: carrierDays,

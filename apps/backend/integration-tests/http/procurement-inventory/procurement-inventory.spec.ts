@@ -57,9 +57,9 @@ medusaIntegrationTestRunner({
     });
 
     it("enforces TRUNCATE trigger on audit_entry, supplier RBAC, PO goods receipt, and company BOLA", async () => {
-      const sa = await issueStaffBearer(container, "admin@corewave.com.au");
-      const supMgr = await issueStaffBearer(container, "supplier@corewave.com.au");
-      const purchMgr = await issueStaffBearer(container, "purchasing@corewave.com.au");
+      const sa = await issueStaffBearer(container, "admin@voltra.com.au");
+      const supMgr = await issueStaffBearer(container, "supplier@voltra.com.au");
+      const purchMgr = await issueStaffBearer(container, "purchasing@voltra.com.au");
 
       // supplier_manager -> 200 on /admin/suppliers, 403 on /admin/finance
       const supRes = await api.get("/admin/suppliers", { headers: supMgr.headers });
@@ -84,7 +84,7 @@ medusaIntegrationTestRunner({
 
       // PO -> Goods Receipt -> Stock increment -> Audit row
       const invRes = await api.get("/admin/inventory", { headers: purchMgr.headers });
-      const targetItem = invRes.data.items.find((i: any) => i.sku === "CW-GPU-APX16-GR");
+      const targetItem = invRes.data.items.find((i: any) => i.sku === "VT-GPU-APX16-GR");
       const sydneyWh = invRes.data.warehouses.find((w: any) =>
         w.location_name.includes("Sydney")
       );

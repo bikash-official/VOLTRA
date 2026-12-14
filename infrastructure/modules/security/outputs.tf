@@ -1,4 +1,4 @@
-output "kms_key_arn" { value = aws_kms_key.corewave.arn }
+output "kms_key_arn" { value = aws_kms_key.voltra.arn }
 output "database_url_secret_arn" { value = aws_secretsmanager_secret.database_url.arn }
 output "database_url_secret_id" { value = aws_secretsmanager_secret.database_url.id }
 output "database_url_secret_name" { value = aws_secretsmanager_secret.database_url.name }

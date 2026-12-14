@@ -1,6 +1,6 @@
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils";
 import type { SubscriberArgs, SubscriberConfig } from "@medusajs/medusa";
-import { renderCoreWaveEmail } from "../emails";
+import { renderVOLTRAEmail } from "../emails";
 
 interface EmailTriggerPayload {
   id?: string;
@@ -26,7 +26,7 @@ function formatAuDate(date: Date = new Date()): string {
   });
 }
 
-export default async function corewaveEmailDispatcher({
+export default async function voltraEmailDispatcher({
   event,
   container,
 }: SubscriberArgs<EmailTriggerPayload>) {
@@ -76,14 +76,14 @@ export default async function corewaveEmailDispatcher({
           ].filter(Boolean)
         : [];
 
-      const rendered = await renderCoreWaveEmail({
+      const rendered = await renderVOLTRAEmail({
         template: "order-confirmation",
         props: {
           customerName: addr?.first_name || "Valued Customer",
-          orderNumber: `CW-${order.display_id || order.id}`,
+          orderNumber: `VT-${order.display_id || order.id}`,
           orderDateAu: formatAuDate(),
           items: ((order as any).items || []).map((item: any) => ({
-            title: item.title || "CoreWave Hardware Item",
+            title: item.title || "VOLTRA Hardware Item",
             sku: item.variant_sku || null,
             quantity: Number(item.quantity || 1),
             unitPriceAud: Number(item.unit_price || 0),
@@ -101,18 +101,18 @@ export default async function corewaveEmailDispatcher({
       });
 
       logger.info(
-        `[corewave-email] Rendered order-confirmation for ${order.email || order.id} | subject="${rendered.subject}" | htmlBytes=${rendered.html.length}`
+        `[voltra-email] Rendered order-confirmation for ${order.email || order.id} | subject="${rendered.subject}" | htmlBytes=${rendered.html.length}`
       );
       return;
     }
 
     if (event.name === "shipment.created" && event.data?.id) {
-      const rendered = await renderCoreWaveEmail({
+      const rendered = await renderVOLTRAEmail({
         template: "shipping-notice",
         props: {
-          customerName: "CoreWave Customer",
+          customerName: "VOLTRA Customer",
           orderNumber: String(event.data.order_id || event.data.id),
-          carrierName: "CoreWave AU Dispatch",
+          carrierName: "VOLTRA AU Dispatch",
           trackingNumber: String(event.data.id),
           trackingUrl: `${baseUrl}/au/account/orders`,
           estimatedDeliveryWindow: "2–5 business days",
@@ -121,7 +121,7 @@ export default async function corewaveEmailDispatcher({
         },
       });
       logger.info(
-        `[corewave-email] Rendered shipping-notice | subject="${rendered.subject}" | htmlBytes=${rendered.html.length}`
+        `[voltra-email] Rendered shipping-notice | subject="${rendered.subject}" | htmlBytes=${rendered.html.length}`
       );
       return;
     }
@@ -137,34 +137,34 @@ export default async function corewaveEmailDispatcher({
         "rma.completed": "Completed",
       };
       const rmaId = String(event.data?.rma_id || event.data?.id || "RMA");
-      const rendered = await renderCoreWaveEmail({
+      const rendered = await renderVOLTRAEmail({
         template: "rma-update",
         props: {
-          customerName: "CoreWave Customer",
+          customerName: "VOLTRA Customer",
           rmaNumber: rmaId,
-          orderNumber: String(event.data?.order_id || "CoreWave Order"),
+          orderNumber: String(event.data?.order_id || "VOLTRA Order"),
           statusLabel: statusMap[event.name] || "Updated",
-          productTitle: "CoreWave Hardware Claim",
-          technicianNote: "Updated by CoreWave Sydney RMA & Workshop QC team.",
-          nextStepInstruction: "Sign in to your CoreWave portal to view full RMA notes.",
+          productTitle: "VOLTRA Hardware Claim",
+          technicianNote: "Updated by VOLTRA Sydney RMA & Workshop QC team.",
+          nextStepInstruction: "Sign in to your VOLTRA portal to view full RMA notes.",
           rmaPortalUrl: `${baseUrl}/au/account/rmas`,
         },
       });
       logger.info(
-        `[corewave-email] Rendered rma-update (${event.name}) | subject="${rendered.subject}" | htmlBytes=${rendered.html.length}`
+        `[voltra-email] Rendered rma-update (${event.name}) | subject="${rendered.subject}" | htmlBytes=${rendered.html.length}`
       );
       return;
     }
 
     if (event.name === "quote.approved") {
       const quoteId = String(event.data?.quote_id || event.data?.id || "QUOTE");
-      const rendered = await renderCoreWaveEmail({
+      const rendered = await renderVOLTRAEmail({
         template: "quote-approval",
         props: {
           recipientName: "Procurement Contact",
-          companyName: "CoreWave B2B Account",
+          companyName: "VOLTRA B2B Account",
           quoteNumber: quoteId,
-          approvedByName: "CoreWave Sales & Finance",
+          approvedByName: "VOLTRA Sales & Finance",
           itemCount: 1,
           subtotalExclGstAud: 0,
           gstAud: 0,
@@ -174,12 +174,12 @@ export default async function corewaveEmailDispatcher({
         },
       });
       logger.info(
-        `[corewave-email] Rendered quote-approval | subject="${rendered.subject}" | htmlBytes=${rendered.html.length}`
+        `[voltra-email] Rendered quote-approval | subject="${rendered.subject}" | htmlBytes=${rendered.html.length}`
       );
     }
   } catch (err: any) {
     logger.warn(
-      `[corewave-email] Non-fatal email render warning on '${event.name}': ${err?.message || String(err)}`
+      `[voltra-email] Non-fatal email render warning on '${event.name}': ${err?.message || String(err)}`
     );
   }
 }

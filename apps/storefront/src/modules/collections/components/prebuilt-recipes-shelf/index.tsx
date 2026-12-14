@@ -66,10 +66,10 @@ export default function PrebuiltRecipesShelf({
     >
       <div className="flex items-center justify-between gap-2">
         <div>
-          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-corewave-blue">
+          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-voltra-cyan-text">
             Sydney Workshop Turnkey Builds
           </span>
-          <h2 className="text-xl font-bold text-corewave-graphite">
+          <h2 className="text-xl font-bold text-voltra-dark">
             Published Prebuilt Systems (BOM Verified)
           </h2>
         </div>
@@ -85,7 +85,7 @@ export default function PrebuiltRecipesShelf({
               className="rounded-card border border-border-subtle bg-surface-page overflow-hidden shadow-card-rest flex flex-col justify-between"
             >
               <div>
-                <div className="relative h-44 w-full bg-corewave-navy overflow-hidden">
+                <div className="relative h-44 w-full bg-voltra-black overflow-hidden">
                   {recipe.hero_image ? (
                     <SafeImage
                       src={recipe.hero_image}
@@ -95,7 +95,7 @@ export default function PrebuiltRecipesShelf({
                       className="object-cover"
                     />
                   ) : (
-                    <div className="flex h-full items-center justify-center text-corewave-cyan">
+                    <div className="flex h-full items-center justify-center text-voltra-cyan">
                       <Tools className="w-10 h-10" />
                     </div>
                   )}
@@ -114,10 +114,10 @@ export default function PrebuiltRecipesShelf({
 
                 <div className="p-5 flex flex-col gap-3">
                   <div>
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-corewave-blue font-bold">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-voltra-cyan-text font-bold">
                       {recipe.category} · {recipe.warranty_months}-Mo AU Warranty
                     </span>
-                    <h3 className="mt-1 text-base font-bold text-corewave-graphite">
+                    <h3 className="mt-1 text-base font-bold text-voltra-dark">
                       {recipe.name}
                     </h3>
                     {recipe.description && (
@@ -133,7 +133,7 @@ export default function PrebuiltRecipesShelf({
                         key={item.id}
                         className="flex items-center justify-between gap-2 text-[11px]"
                       >
-                        <span className="font-mono uppercase font-semibold text-corewave-graphite">
+                        <span className="font-mono uppercase font-semibold text-voltra-dark">
                           {item.slot}
                         </span>
                         <span className="truncate text-text-secondary flex-1 text-right">
@@ -147,7 +147,7 @@ export default function PrebuiltRecipesShelf({
 
               <div className="px-5 pb-5 pt-2 border-t border-border-subtle flex flex-col gap-2">
                 <div className="flex items-baseline justify-between">
-                  <span className="font-mono text-lg font-bold tabular-nums text-corewave-graphite">
+                  <span className="font-mono text-lg font-bold tabular-nums text-voltra-dark">
                     {convertToLocale({
                       amount: recipe.total_price_aud,
                       currency_code: "aud",
@@ -178,7 +178,7 @@ export default function PrebuiltRecipesShelf({
                   }
                   onClick={() => handleAddPrebuilt(recipe)}
                   data-testid={`add-prebuilt-cart-${recipe.handle}`}
-                  className="w-full h-10 rounded-control bg-corewave-blue hover:bg-corewave-blue-hover text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 disabled:opacity-50 transition-colors"
+                  className="w-full h-10 rounded-control bg-voltra-cyan hover:bg-voltra-cyan-hover text-voltra-black font-semibold text-xs font-bold inline-flex items-center justify-center gap-1.5 disabled:opacity-50 transition-colors"
                 >
                   <ShoppingBag className="w-3.5 h-3.5" />
                   <span>

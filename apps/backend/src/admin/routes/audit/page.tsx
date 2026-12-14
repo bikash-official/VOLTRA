@@ -161,7 +161,7 @@ const AuditAdminPage = () => {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "corewave-audit-log.csv";
+      a.download = "voltra-audit-log.csv";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -212,7 +212,7 @@ const AuditAdminPage = () => {
               className="font-mono text-[11px] uppercase tracking-[0.16em] font-semibold mb-1"
               style={{ color: "#22D3EE" }}
             >
-              CoreWave Append-Only Audit Ledger
+              VOLTRA Append-Only Audit Ledger
             </p>
             <Heading className="font-sans font-bold text-white h1-core">
               Immutable Audit Log

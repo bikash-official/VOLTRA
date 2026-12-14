@@ -54,7 +54,7 @@ const AssemblyAdminPage = () => {
               className="font-mono text-[11px] uppercase tracking-[0.16em] font-semibold mb-1"
               style={{ color: "#22D3EE" }}
             >
-              CoreWave Internal Operations
+              VOLTRA Internal Operations
             </p>
             <Heading className="font-sans font-bold text-white h1-core">
               Workshop Assembly &amp; QC Work Orders
@@ -77,7 +77,7 @@ const AssemblyAdminPage = () => {
           ) : !data?.work_orders?.length ? (
             <Text size="small" className="text-ui-fg-subtle">
               No Custom PC assembly work orders recorded yet. Place an order from
-              the CoreWave PC Builder storefront to generate a work order.
+              the VOLTRA PC Builder storefront to generate a work order.
             </Text>
           ) : (
             <Table>

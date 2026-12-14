@@ -1,24 +1,24 @@
 import { defineWidgetConfig } from "@medusajs/admin-sdk";
 import { useLayoutEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { installCoreWaveAdminBranding } from "../lib/brand-shell";
+import { installVOLTRAAdminBranding } from "../lib/brand-shell";
 import "../styles/admin-brand.css";
 
-const CoreWaveLoginHeaderWidget = () => {
+const VOLTRALoginHeaderWidget = () => {
   const { i18n } = useTranslation();
   const rootRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
-    installCoreWaveAdminBranding();
-    document.title = "CoreWave Commerce Admin";
+    installVOLTRAAdminBranding();
+    document.title = "VOLTRA Admin";
 
     const translations = {
       login: {
-        title: "Welcome to CoreWave",
-        hint: "Sign in to access your CoreWave account area",
+        title: "Welcome to VOLTRA",
+        hint: "Sign in to access your VOLTRA account area",
       },
       resetPassword: {
-        title: "Reset CoreWave Password",
+        title: "Reset VOLTRA Password",
       },
     };
 
@@ -41,64 +41,58 @@ const CoreWaveLoginHeaderWidget = () => {
       <div
         className="mb-3 flex h-[52px] w-[52px] items-center justify-center rounded-xl border shadow-sm"
         style={{
-          background:
-            "linear-gradient(135deg, #0F172A 0%, #111827 60%, #1E293B 100%)",
-          borderColor: "rgba(6, 182, 212, 0.45)",
+          background: "#000000",
+          borderColor: "rgba(0, 229, 255, 0.55)",
         }}
       >
         <svg
-          width="30"
-          height="30"
-          viewBox="0 0 28 28"
+          width="32"
+          height="32"
+          viewBox="0 0 64 64"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
         >
           <path
-            d="M4.5 14.5H8.5L11 8.5L14.5 19.5L17.5 11.8L19.6 14.5H23"
-            stroke="#06B6D4"
-            strokeWidth="2.3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+            d="M10 15H27L34 39L49 15H56L37 51H23L15 22L8 15H10Z"
+            fill="#00E5FF"
           />
-          <circle cx="23.5" cy="14.5" r="1.6" fill="#3B82F6" />
         </svg>
       </div>
 
       <div className="mb-4 text-center">
         <h1 className="text-lg font-bold tracking-tight text-ui-fg-base">
-          Welcome to CoreWave
+          Welcome to VOLTRA
         </h1>
         <p className="text-xs text-ui-fg-subtle mt-0.5">
-          Sign in to access your CoreWave account area
+          Sign in to access your VOLTRA account area
         </p>
       </div>
 
       <div
         className="mb-3 w-full rounded-xl border p-3.5 text-white shadow-sm"
         style={{
-          background:
-            "linear-gradient(135deg, #0F172A 0%, #111827 55%, #1E293B 100%)",
-          borderColor: "rgba(6, 182, 212, 0.35)",
+          background: "linear-gradient(135deg, #000000 0%, #0A0A0A 60%, #121212 100%)",
+          borderColor: "rgba(0, 229, 255, 0.45)",
         }}
       >
         <div className="flex items-center justify-between gap-2">
           <div className="flex flex-col leading-tight">
-            <span className="text-sm font-bold tracking-tight text-white">
-              CoreWave Commerce
+            <span className="text-sm font-extrabold italic tracking-tight text-white">
+              VOLTRA
             </span>
             <span
               className="font-mono text-[10px] uppercase tracking-[0.14em] font-semibold mt-0.5"
-              style={{ color: "#22D3EE" }}
+              style={{ color: "#00E5FF" }}
             >
-              Operations &amp; Admin Console
+              BUILD. PLAY. DOMINATE. · Admin
             </span>
           </div>
           <span
             className="rounded-md px-2 py-0.5 font-mono text-[10px] font-semibold"
             style={{
-              backgroundColor: "rgba(6, 182, 212, 0.16)",
-              color: "#22D3EE",
+              backgroundColor: "rgba(0, 229, 255, 0.16)",
+              color: "#00E5FF",
             }}
           >
             AU
@@ -111,7 +105,7 @@ const CoreWaveLoginHeaderWidget = () => {
 
 export const config = defineWidgetConfig({
   zone: "login.before",
-  id: "corewave-login-header",
+  id: "voltra-login-header",
 });
 
-export default CoreWaveLoginHeaderWidget;
+export default VOLTRALoginHeaderWidget;

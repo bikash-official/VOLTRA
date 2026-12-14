@@ -76,7 +76,7 @@ export function CompanyForm({
             name="name"
             value={formData.name}
             onChange={handleChange}
-            placeholder="CoreWave Enterprise Pty Ltd"
+            placeholder="VOLTRA Enterprise Pty Ltd"
           />
           <Label size="xsmall">Company Phone</Label>
           <Input
@@ -92,7 +92,7 @@ export function CompanyForm({
             name="email"
             value={formData.email}
             onChange={handleChange}
-            placeholder="procurement@corewave.local"
+            placeholder="procurement@voltra.local"
           />
           <Label size="xsmall">Company Address</Label>
           <Input
@@ -221,7 +221,7 @@ export function CompanyForm({
               name="logo_url"
               value={formData.logo_url || ""}
               onChange={handleChange}
-              placeholder="https://corewave.local/company-logo.png"
+              placeholder="https://voltra.local/company-logo.png"
             />
           </div>
         </div>

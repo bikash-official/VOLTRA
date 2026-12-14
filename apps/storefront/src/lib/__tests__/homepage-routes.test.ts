@@ -40,7 +40,7 @@ assert.equal(buildUnsplashSrcSet("http://localhost:9000/static/cpu.svg"), undefi
 // Brand Clearbit logo resolution & fallback behavior
 assert.equal(getBrandLogoUrl("AMD"), "https://logo.clearbit.com/amd.com")
 assert.equal(getBrandLogoUrl("NVIDIA"), "https://logo.clearbit.com/nvidia.com")
-assert.equal(getBrandLogoUrl("CoreWave Graphics"), null)
+assert.equal(getBrandLogoUrl("VOLTRA Graphics"), null)
 assert.equal(getBrandLogoUrl(""), null)
 
 // Editorial content & routes

@@ -137,13 +137,13 @@ medusaIntegrationTestRunner({
         );
 
         const cpu = products.find(
-          (p: any) => p.handle === "cw-test-cpu-nova-x8-am5"
+          (p: any) => p.handle === "vt-test-cpu-nova-x8-am5"
         );
         expect(cpu).toBeDefined();
-        expect(cpu.metadata?.brand).toBe("CoreWave Silicon (Test)");
+        expect(cpu.metadata?.brand).toBe("VOLTRA Silicon (Test)");
 
         const boxVariant = cpu.variants.find(
-          (v: any) => v.sku === "CW-CPU-NX8-BOX"
+          (v: any) => v.sku === "VT-CPU-NX8-BOX"
         );
         expect(boxVariant.calculated_price.currency_code).toBe("aud");
         expect(boxVariant.calculated_price.calculated_amount).toBe(549);
@@ -154,10 +154,10 @@ medusaIntegrationTestRunner({
         expect(boxVariant.inventory_quantity).toBe(24);
 
         const hdd = products.find(
-          (p: any) => p.handle === "cw-test-hdd-vaultnas-8tb"
+          (p: any) => p.handle === "vt-test-hdd-vaultnas-8tb"
         );
         const oosVariant = hdd.variants.find(
-          (v: any) => v.sku === "CW-HDD-VNAS-12TB"
+          (v: any) => v.sku === "VT-HDD-VNAS-12TB"
         );
         expect(oosVariant.inventory_quantity).toBe(0);
       });
@@ -175,14 +175,14 @@ medusaIntegrationTestRunner({
           storeHeaders
         );
         const cpu = products.find(
-          (p: any) => p.handle === "cw-test-cpu-nova-x8-am5"
+          (p: any) => p.handle === "vt-test-cpu-nova-x8-am5"
         );
         const exemptVoucher = products.find(
-          (p: any) => p.handle === "cw-test-gst-exempt-diagnostic-voucher"
+          (p: any) => p.handle === "vt-test-gst-exempt-diagnostic-voucher"
         );
 
         const cpuBox = cpu.variants.find(
-          (v: any) => v.sku === "CW-CPU-NX8-BOX"
+          (v: any) => v.sku === "VT-CPU-NX8-BOX"
         );
         const voucherVar = exemptVoucher.variants[0];
 
@@ -192,7 +192,7 @@ medusaIntegrationTestRunner({
           "/store/carts",
           {
             region_id: auRegion.id,
-            email: "buyer@corewave.local",
+            email: "buyer@voltra.local",
             shipping_address: {
               first_name: "Alex",
               last_name: "Buyer",
@@ -240,10 +240,10 @@ medusaIntegrationTestRunner({
           storeHeaders
         );
         const ssd = products.find(
-          (p: any) => p.handle === "cw-test-ssd-velocity-nvme"
+          (p: any) => p.handle === "vt-test-ssd-velocity-nvme"
         );
         const ssd1Tb = ssd.variants.find(
-          (v: any) => v.sku === "CW-SSD-VP4-1TB"
+          (v: any) => v.sku === "VT-SSD-VP4-1TB"
         );
 
         // 1) Sydney Metro (2000) with $139 item (< $199 free shipping threshold)
@@ -394,7 +394,7 @@ medusaIntegrationTestRunner({
           {
             entity: "product",
             filters: {
-              q: "CW-GPU-APX16-GR",
+              q: "VT-GPU-APX16-GR",
             },
           },
           storeHeaders
@@ -406,9 +406,9 @@ medusaIntegrationTestRunner({
         expect(hits.length).toBeGreaterThan(0);
         const doc = hits[0].document ?? hits[0];
         expect(doc.min_price_aud).toBe(1299);
-        expect(doc.brand).toBe("CoreWave Graphics (Test)");
-        expect(doc.skus).toContain("CW-GPU-APX16-GR");
-        expect(doc.mpns).toContain("CW-GPU-APX16-GR");
+        expect(doc.brand).toBe("VOLTRA Graphics (Test)");
+        expect(doc.skus).toContain("VT-GPU-APX16-GR");
+        expect(doc.mpns).toContain("VT-GPU-APX16-GR");
       });
     });
   },

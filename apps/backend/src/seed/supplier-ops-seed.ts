@@ -23,14 +23,14 @@ export const MELBOURNE_PARTNER_HUB_NAME =
   "Melbourne Partner Hub (Dev Placeholder)";
 
 const PARTNER_STOCK_OVERRIDES: Record<string, number> = {
-  "CW-CPU-NX8-BOX": 8,
-  "CW-GPU-APX16-GR": 5,
-  "CW-GPU-APX16-WH": 4,
-  "CW-MB-B650M-PRO": 6,
-  "CW-RAM-VLT32-BK": 10,
-  "CW-SSD-PULSE-2TB": 9,
-  "CW-MON-34QD-SL": 7, // Stocked ONLY at Melbourne Partner Hub (0 in Sydney -> IN_STOCK_AT_PARTNER)
-  "CW-PSU-850G-AU": 5,
+  "VT-CPU-NX8-BOX": 8,
+  "VT-GPU-APX16-GR": 5,
+  "VT-GPU-APX16-WH": 4,
+  "VT-MB-B650M-PRO": 6,
+  "VT-RAM-VLT32-BK": 10,
+  "VT-SSD-PULSE-2TB": 9,
+  "VT-MON-34QD-SL": 7, // Stocked ONLY at Melbourne Partner Hub (0 in Sydney -> IN_STOCK_AT_PARTNER)
+  "VT-PSU-850G-AU": 5,
 };
 
 export async function seedInitialSuppliersAndInventoryOps(
@@ -171,9 +171,9 @@ export async function seedInitialSuppliersAndInventoryOps(
   const supplierSpecs = [
     {
       name: "Synnex Australia (Dev Stub)",
-      code: "CW-SUP-SYN",
+      code: "VT-SUP-SYN",
       contacts: {
-        email: "edi-stub@synnex-dev.corewave.example",
+        email: "edi-stub@synnex-dev.voltra.example",
         phone: "+61 2 9000 1100",
         account_manager: "Local Dev Adapter",
       },
@@ -184,9 +184,9 @@ export async function seedInitialSuppliersAndInventoryOps(
     },
     {
       name: "Ingram Micro AU (Dev Stub)",
-      code: "CW-SUP-ING",
+      code: "VT-SUP-ING",
       contacts: {
-        email: "edi-stub@ingram-dev.corewave.example",
+        email: "edi-stub@ingram-dev.voltra.example",
         phone: "+61 3 9000 2200",
         account_manager: "Local Dev Adapter",
       },
@@ -208,13 +208,13 @@ export async function seedInitialSuppliersAndInventoryOps(
     }
   }
 
-  const synnex = supplierByCode.get("CW-SUP-SYN");
-  const ingram = supplierByCode.get("CW-SUP-ING");
+  const synnex = supplierByCode.get("VT-SUP-SYN");
+  const ingram = supplierByCode.get("VT-SUP-ING");
 
   const supplierCatalogLinks = [
     {
       supplier: synnex,
-      sku: "CW-MON-PV32-SUP", // 0 local stock -> SUPPLIER_CONFIRMED (1d Sydney + 4d supplier = 5 business days)
+      sku: "VT-MON-PV32-SUP", // 0 local stock -> SUPPLIER_CONFIRMED (1d Sydney + 4d supplier = 5 business days)
       supplier_sku: "SYN-PV32-OLED",
       supplier_cost: 1120,
       supplier_availability: SupplierAvailability.IN_STOCK,
@@ -222,7 +222,7 @@ export async function seedInitialSuppliersAndInventoryOps(
     },
     {
       supplier: synnex,
-      sku: "CW-GPU-APX16-GR",
+      sku: "VT-GPU-APX16-GR",
       supplier_sku: "SYN-APX16-GR",
       supplier_cost: 960,
       supplier_availability: SupplierAvailability.IN_STOCK,
@@ -230,7 +230,7 @@ export async function seedInitialSuppliersAndInventoryOps(
     },
     {
       supplier: synnex,
-      sku: "CW-GPU-APX16-WH",
+      sku: "VT-GPU-APX16-WH",
       supplier_sku: "SYN-APX16-WH",
       supplier_cost: 980,
       supplier_availability: SupplierAvailability.LIMITED,
@@ -238,7 +238,7 @@ export async function seedInitialSuppliersAndInventoryOps(
     },
     {
       supplier: ingram,
-      sku: "CW-CPU-NX8-BOX",
+      sku: "VT-CPU-NX8-BOX",
       supplier_sku: "ING-NX8-BOX",
       supplier_cost: 410,
       supplier_availability: SupplierAvailability.IN_STOCK,
@@ -246,7 +246,7 @@ export async function seedInitialSuppliersAndInventoryOps(
     },
     {
       supplier: ingram,
-      sku: "CW-MB-B650M-PRO",
+      sku: "VT-MB-B650M-PRO",
       supplier_sku: "ING-B650M-PRO",
       supplier_cost: 215,
       supplier_availability: SupplierAvailability.IN_STOCK,
@@ -254,7 +254,7 @@ export async function seedInitialSuppliersAndInventoryOps(
     },
     {
       supplier: ingram,
-      sku: "CW-SSD-PULSE-2TB",
+      sku: "VT-SSD-PULSE-2TB",
       supplier_sku: "ING-SSD-2TB",
       supplier_cost: 195,
       supplier_availability: SupplierAvailability.IN_STOCK,
@@ -262,7 +262,7 @@ export async function seedInitialSuppliersAndInventoryOps(
     },
     {
       supplier: synnex,
-      sku: "CW-HDD-VNAS-12TB", // 0 local + out_of_stock at supplier -> stays NOTIFY_ME!
+      sku: "VT-HDD-VNAS-12TB", // 0 local + out_of_stock at supplier -> stays NOTIFY_ME!
       supplier_sku: "SYN-VNAS-12T",
       supplier_cost: 340,
       supplier_availability: SupplierAvailability.OUT_OF_STOCK,
@@ -299,6 +299,6 @@ export async function seedInitialSuppliersAndInventoryOps(
   }
 
   logger.info(
-    "Seeded CoreWave warehouses, availability profiles, and dev-stub supplier catalogs."
+    "Seeded VOLTRA warehouses, availability profiles, and dev-stub supplier catalogs."
   );
 }

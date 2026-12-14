@@ -31,11 +31,11 @@ const SearchForm = ({
       name="q"
       defaultValue={defaultValue}
       placeholder="Search GPUs, CPUs, SKUs, MPNs..."
-      className="flex-1 h-10 px-4 border rounded-control border-border-subtle bg-surface-page text-sm text-corewave-graphite focus:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+      className="flex-1 h-10 px-4 border rounded-control border-border-subtle bg-surface-page text-sm text-voltra-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
     />
     <button
       type="submit"
-      className="h-10 px-5 rounded-control bg-corewave-blue hover:bg-corewave-blue-hover text-white font-semibold text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+      className="h-10 px-5 rounded-control bg-voltra-cyan hover:bg-voltra-cyan-hover text-voltra-black font-semibold font-semibold text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
     >
       Search
     </button>

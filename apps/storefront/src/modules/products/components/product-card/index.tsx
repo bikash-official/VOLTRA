@@ -132,8 +132,8 @@ export function ProductCard({
         "group relative flex h-full flex-col justify-between rounded-card border bg-surface-page p-4 hover:-translate-y-1 transition-[transform,border-color,box-shadow,opacity] duration-200 ease-out",
         !pcBuilder && "min-h-[398px] small:min-h-[416px]",
         pcBuilder?.selected
-          ? "border-corewave-cyan ring-2 ring-corewave-cyan shadow-card-hover"
-          : "border-border-subtle shadow-card-rest hover:border-border-strong hover:shadow-card-hover",
+          ? "border-voltra-cyan ring-2 ring-voltra-cyan shadow-card-hover"
+          : "border-border-subtle shadow-card-rest hover:border-voltra-cyan hover:shadow-card-hover",
         pcBuilder &&
           !pcBuilder.selected &&
           pcBuilder.compatibilityStatus === "incompatible" &&
@@ -181,7 +181,7 @@ export function ProductCard({
           {pcBuilder && (
             <div className="absolute left-2.5 top-2.5 z-10 flex flex-col gap-1">
               {pcBuilder.selected && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-corewave-cyan px-2.5 py-0.5 text-[11px] font-bold text-corewave-graphite shadow-sm">
+                <span className="inline-flex items-center gap-1 rounded-full bg-voltra-cyan px-2.5 py-0.5 text-[11px] font-bold text-voltra-dark shadow-sm">
                   <CheckMini />
                   <span>Selected</span>
                 </span>
@@ -198,7 +198,7 @@ export function ProductCard({
                   {pcBuilder.compatibilityReason && (
                     <span
                       role="tooltip"
-                      className="pointer-events-none invisible opacity-0 group-hover/tip:visible group-hover/tip:opacity-100 group-focus/tip:visible group-focus/tip:opacity-100 transition-opacity absolute left-0 top-full mt-1.5 z-30 w-56 rounded-control border border-border-subtle bg-corewave-graphite p-2.5 text-[11px] font-normal leading-snug text-white shadow-lg"
+                      className="pointer-events-none invisible opacity-0 group-hover/tip:visible group-hover/tip:opacity-100 group-focus/tip:visible group-focus/tip:opacity-100 transition-opacity absolute left-0 top-full mt-1.5 z-30 w-56 rounded-control border border-border-subtle bg-voltra-dark p-2.5 text-[11px] font-normal leading-snug text-white shadow-lg"
                     >
                       {pcBuilder.compatibilityReason}
                     </span>
@@ -217,7 +217,7 @@ export function ProductCard({
                   {pcBuilder.compatibilityReason && (
                     <span
                       role="tooltip"
-                      className="pointer-events-none invisible opacity-0 group-hover/tip:visible group-hover/tip:opacity-100 group-focus/tip:visible group-focus/tip:opacity-100 transition-opacity absolute left-0 top-full mt-1.5 z-30 w-56 rounded-control border border-border-subtle bg-corewave-graphite p-2.5 text-[11px] font-normal leading-snug text-white shadow-lg"
+                      className="pointer-events-none invisible opacity-0 group-hover/tip:visible group-hover/tip:opacity-100 group-focus/tip:visible group-focus/tip:opacity-100 transition-opacity absolute left-0 top-full mt-1.5 z-30 w-56 rounded-control border border-border-subtle bg-voltra-dark p-2.5 text-[11px] font-normal leading-snug text-white shadow-lg"
                     >
                       {pcBuilder.compatibilityReason}
                     </span>
@@ -240,7 +240,7 @@ export function ProductCard({
                 "flex h-8 w-8 items-center justify-center rounded-full border shadow-sm transition-colors duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus",
                 wishlisted
                   ? "border-status-oos/30 bg-status-oos-bg text-status-oos"
-                  : "border-border-subtle bg-white/95 text-neutral-500 hover:border-border-strong hover:text-corewave-graphite"
+                  : "border-border-subtle bg-white/95 text-neutral-500 hover:border-border-strong hover:text-voltra-dark"
               )}
             >
               <HeartSvg filled={wishlisted} />
@@ -258,7 +258,7 @@ export function ProductCard({
           </p>
           <h3
             data-testid="product-title"
-            className="font-sans text-sm font-semibold leading-snug text-corewave-graphite line-clamp-2 min-h-[2.5rem] transition-colors duration-micro group-hover:text-corewave-blue"
+            className="font-sans text-sm font-semibold leading-snug text-voltra-dark line-clamp-2 min-h-[2.5rem] transition-colors duration-micro group-hover:text-voltra-cyan-text"
           >
             {title}
           </h3>
@@ -318,7 +318,7 @@ export function ProductCard({
                   className={clx(
                     "rounded-control border px-2 py-0.5 text-[11px] font-mono transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus",
                     active
-                      ? "border-corewave-blue bg-corewave-blue/10 font-semibold text-corewave-graphite"
+                      ? "border-voltra-cyan-text bg-voltra-cyan-text/10 font-semibold text-voltra-dark"
                       : "border-border-subtle bg-surface-subtle text-text-secondary hover:border-border-strong"
                   )}
                 >
@@ -339,7 +339,7 @@ export function ProductCard({
                 data-testid="price"
                 className={clx(
                   "font-mono text-lg font-bold tabular-nums",
-                  isOnSale ? "text-corewave-blue" : "text-corewave-graphite"
+                  isOnSale ? "text-voltra-cyan-text" : "text-voltra-dark"
                 )}
               >
                 {formattedPrice}
@@ -391,12 +391,12 @@ export function ProductCard({
               className={clx(
                 "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-control px-3 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus",
                 pcBuilder.selected
-                  ? "bg-corewave-graphite text-white hover:bg-status-oos"
+                  ? "bg-voltra-dark text-white hover:bg-status-oos"
                   : pcBuilder.disableSelect
                   ? "cursor-not-allowed bg-surface-muted text-neutral-600"
                   : pcBuilder.compatibilityStatus === "incompatible"
                   ? "border border-status-oos/40 bg-status-oos-bg text-status-oos hover:bg-status-oos hover:text-white"
-                  : "bg-corewave-blue text-white hover:bg-corewave-blue-hover"
+                  : "bg-voltra-cyan text-voltra-black hover:bg-voltra-cyan-hover"
               )}
             >
               {pcBuilder.selected ? (
@@ -421,7 +421,7 @@ export function ProductCard({
                 justAdded
                   ? "bg-status-stock text-white small:opacity-100 small:translate-y-0"
                   : quickAdd.canPurchase
-                  ? "bg-corewave-graphite text-white hover:bg-corewave-blue"
+                  ? "bg-voltra-dark text-white hover:bg-voltra-cyan hover:text-voltra-black"
                   : "cursor-not-allowed bg-surface-muted text-neutral-600"
               )}
             >
@@ -443,7 +443,7 @@ export function ProductCard({
           ) : (
             <LocalizedClientLink
               href={`/products/${handle}`}
-              className="inline-flex h-8 shrink-0 items-center rounded-control border border-border-subtle bg-surface-subtle px-2.5 text-xs font-semibold text-corewave-graphite hover:border-corewave-blue hover:text-corewave-blue transition-colors duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+              className="inline-flex h-8 shrink-0 items-center rounded-control border border-border-subtle bg-surface-subtle px-2.5 text-xs font-semibold text-voltra-dark hover:border-voltra-cyan-text hover:text-voltra-cyan-text transition-colors duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
             >
               View Specs
             </LocalizedClientLink>

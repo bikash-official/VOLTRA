@@ -1,6 +1,6 @@
 "use client"
 
-import { CW_EASE_OUT, MotionScaleButton } from "@/lib/motion"
+import { VT_EASE_EXPO, MotionScaleButton } from "@/lib/motion"
 import {
   extractHardwareSpecs,
   PC_BUILDER_STEPS,
@@ -78,10 +78,10 @@ function BuildSummaryInner({
       {/* Header & Live AUD Price */}
       <div className="flex items-start justify-between gap-3 border-b border-border-subtle pb-4">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-corewave-cyan-hover font-semibold">
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-voltra-cyan-hover font-semibold">
             Custom PC Configuration
           </p>
-          <h2 className="text-lg font-bold text-corewave-graphite">
+          <h2 className="text-lg font-bold text-voltra-dark">
             Build Summary
           </h2>
           <p className="text-xs text-text-muted font-mono tabular-nums mt-0.5">
@@ -94,7 +94,7 @@ function BuildSummaryInner({
           </span>
           <span
             data-testid="pc-builder-total-price"
-            className="text-xl font-bold text-corewave-graphite font-mono tabular-nums"
+            className="text-xl font-bold text-voltra-dark font-mono tabular-nums"
           >
             {convertToLocale({
               amount: currentBuild.totalPrice,
@@ -142,7 +142,7 @@ function BuildSummaryInner({
         </div>
 
         {(errors.length > 0 || warnings.length > 0) && (
-          <ul className="mt-2 flex flex-col gap-1.5 text-[11px] leading-snug text-corewave-graphite">
+          <ul className="mt-2 flex flex-col gap-1.5 text-[11px] leading-snug text-voltra-dark">
             {[...errors, ...warnings].map((issue) => {
               const targetSlot = issue.relatedSlots?.[0]
               const clickableSlot =
@@ -184,12 +184,12 @@ function BuildSummaryInner({
       {/* Live Estimated Wattage Bar */}
       <div className="rounded-control border border-border-subtle bg-surface-subtle p-3.5">
         <div className="flex items-center justify-between gap-2 text-xs">
-          <span className="font-semibold text-corewave-graphite">
+          <span className="font-semibold text-voltra-dark">
             Estimated Power Draw
           </span>
           <span
             data-testid="pc-builder-wattage"
-            className="font-mono font-bold text-corewave-graphite tabular-nums"
+            className="font-mono font-bold text-voltra-dark tabular-nums"
           >
             {psuCapacity
               ? `Estimated Draw: ${currentBuild.totalWattage}W / ${psuCapacity}W PSU`
@@ -231,7 +231,7 @@ function BuildSummaryInner({
               className={clx(
                 "flex items-center justify-between gap-2 rounded-control border px-3 py-2 text-xs transition-colors",
                 isStepActive
-                  ? "border-corewave-blue bg-corewave-blue/5"
+                  ? "border-voltra-cyan-text bg-voltra-cyan-text/5"
                   : "border-border-subtle bg-surface-page"
               )}
             >
@@ -247,7 +247,7 @@ function BuildSummaryInner({
                   {step.shortLabel}
                 </span>
                 {sel ? (
-                  <span className="font-semibold text-corewave-graphite truncate">
+                  <span className="font-semibold text-voltra-dark truncate">
                     {sel.product.title}
                   </span>
                 ) : (
@@ -260,7 +260,7 @@ function BuildSummaryInner({
               {sel && (
                 <div className="flex items-center gap-2 shrink-0">
                   {slotPrice !== null && (
-                    <span className="font-mono font-semibold text-corewave-graphite tabular-nums">
+                    <span className="font-mono font-semibold text-voltra-dark tabular-nums">
                       {convertToLocale({
                         amount: slotPrice,
                         currency_code: currencyCode,
@@ -289,7 +289,7 @@ function BuildSummaryInner({
           onClick={addEntireBuildToCart}
           disabled={selectedCount === 0 || errors.length > 0 || isAddingBuildToCart}
           data-testid="pc-builder-add-all-button"
-          className="w-full h-11 rounded-control bg-corewave-blue hover:bg-corewave-blue-hover text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+          className="w-full h-11 rounded-control bg-voltra-cyan hover:bg-voltra-cyan-hover text-voltra-black font-semibold font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
         >
           {isAddingBuildToCart ? (
             <>
@@ -319,7 +319,7 @@ function BuildSummaryInner({
             type="button"
             onClick={saveBuild}
             disabled={selectedCount === 0}
-            className="h-9 rounded-control border border-border-subtle bg-surface-page hover:bg-surface-subtle text-xs font-semibold text-corewave-graphite disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+            className="h-9 rounded-control border border-border-subtle bg-surface-page hover:bg-surface-subtle text-xs font-semibold text-voltra-dark disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
           >
             Save Build
           </MotionScaleButton>
@@ -327,7 +327,7 @@ function BuildSummaryInner({
             type="button"
             onClick={shareBuild}
             disabled={selectedCount === 0}
-            className="h-9 rounded-control border border-border-subtle bg-surface-page hover:bg-surface-subtle text-xs font-semibold text-corewave-graphite disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+            className="h-9 rounded-control border border-border-subtle bg-surface-page hover:bg-surface-subtle text-xs font-semibold text-voltra-dark disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
           >
             Share Build
           </MotionScaleButton>
@@ -380,7 +380,7 @@ export function BuildSummaryPanel({ currencyCode }: { currencyCode: string }) {
           className="w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
         >
           <div className="flex items-center gap-2 min-w-0">
-            <span className="text-sm font-bold text-corewave-graphite">
+            <span className="text-sm font-bold text-voltra-dark">
               Build Summary
             </span>
             <span className="font-mono text-xs text-text-muted tabular-nums">
@@ -399,7 +399,7 @@ export function BuildSummaryPanel({ currencyCode }: { currencyCode: string }) {
               aria-hidden="true"
             />
           </div>
-          <span className="font-mono text-base font-bold text-corewave-graphite tabular-nums">
+          <span className="font-mono text-base font-bold text-voltra-dark tabular-nums">
             {convertToLocale({
               amount: currentBuild.totalPrice,
               currency_code: currencyCode,
@@ -414,7 +414,7 @@ export function BuildSummaryPanel({ currencyCode }: { currencyCode: string }) {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.22, ease: CW_EASE_OUT }}
+              transition={{ duration: 0.22, ease: VT_EASE_EXPO }}
               className="overflow-hidden border-t border-border-subtle"
             >
               <div className="p-4">

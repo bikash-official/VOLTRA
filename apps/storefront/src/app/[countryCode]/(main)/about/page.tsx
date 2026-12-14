@@ -15,11 +15,11 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <PolicyPage
-      title="About CoreWave Commerce"
+      title="About VOLTRA"
       eyebrow="Technology. Performance. Possibility."
     >
-      <p className="text-corewave-graphite font-medium">
-        CoreWave Commerce is an independent Australian computer hardware
+      <p className="text-voltra-dark font-medium">
+        VOLTRA is an independent Australian computer hardware
         retailer and B2B technology supplier built for PC builders, content
         workstations, and commercial IT teams.
       </p>
@@ -33,7 +33,7 @@ export default function AboutPage() {
 
       <div className="grid grid-cols-1 mobile:grid-cols-2 gap-4 my-2">
         <div className="rounded-control border border-border-subtle bg-surface-subtle p-4">
-          <p className="font-mono text-[11px] uppercase tracking-wider text-corewave-cyan-hover font-semibold mb-1">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-voltra-cyan-hover font-semibold mb-1">
             01 · Transparent AUD &amp; GST Pricing
           </p>
           <p className="text-sm text-text-secondary">
@@ -44,7 +44,7 @@ export default function AboutPage() {
         </div>
 
         <div className="rounded-control border border-border-subtle bg-surface-subtle p-4">
-          <p className="font-mono text-[11px] uppercase tracking-wider text-corewave-cyan-hover font-semibold mb-1">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-voltra-cyan-hover font-semibold mb-1">
             02 · Rule-Checked Custom PC Builder
           </p>
           <p className="text-sm text-text-secondary">
@@ -55,7 +55,7 @@ export default function AboutPage() {
         </div>
 
         <div className="rounded-control border border-border-subtle bg-surface-subtle p-4">
-          <p className="font-mono text-[11px] uppercase tracking-wider text-corewave-cyan-hover font-semibold mb-1">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-voltra-cyan-hover font-semibold mb-1">
             03 · 6-Point Workshop QC &amp; Serial Logging
           </p>
           <p className="text-sm text-text-secondary">
@@ -66,7 +66,7 @@ export default function AboutPage() {
         </div>
 
         <div className="rounded-control border border-border-subtle bg-surface-subtle p-4">
-          <p className="font-mono text-[11px] uppercase tracking-wider text-corewave-cyan-hover font-semibold mb-1">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-voltra-cyan-hover font-semibold mb-1">
             04 · Corporate &amp; Education Procurement
           </p>
           <p className="text-sm text-text-secondary">
@@ -80,13 +80,13 @@ export default function AboutPage() {
       <div className="flex flex-wrap gap-3 pt-2">
         <LocalizedClientLink
           href="/store"
-          className="inline-flex h-10 items-center rounded-control bg-corewave-blue hover:bg-corewave-blue-hover px-5 text-sm font-semibold text-white transition-colors"
+          className="inline-flex h-10 items-center rounded-control bg-voltra-cyan hover:bg-voltra-cyan-hover px-5 text-sm font-semibold text-voltra-black transition-colors"
         >
           Browse Hardware Catalogue
         </LocalizedClientLink>
         <LocalizedClientLink
           href="/pc-builder"
-          className="inline-flex h-10 items-center rounded-control border border-border-strong bg-surface-page hover:bg-surface-muted px-5 text-sm font-semibold text-corewave-graphite transition-colors"
+          className="inline-flex h-10 items-center rounded-control border border-border-strong bg-surface-page hover:bg-surface-muted px-5 text-sm font-semibold text-voltra-dark transition-colors"
         >
           Launch Custom PC Builder
         </LocalizedClientLink>

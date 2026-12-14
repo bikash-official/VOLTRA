@@ -1,6 +1,6 @@
 "use client"
 
-import { CW_EASE_OUT } from "@/lib/motion"
+import { VT_EASE_EXPO } from "@/lib/motion"
 import { indexedCurrency, priceAttribute } from "@/lib/search-client"
 import { convertToLocale } from "@/lib/util/money"
 import { XMark } from "@medusajs/icons"
@@ -11,7 +11,7 @@ import { useClearRefinements, useCurrentRefinements } from "react-instantsearch"
 const OPTION_VALUES_ATTRIBUTE = "option_values"
 
 const chipClassName =
-  "inline-flex items-center gap-1.5 rounded-full border border-corewave-blue/30 bg-corewave-blue-soft px-3 py-1 text-xs font-medium text-corewave-graphite hover:border-corewave-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+  "inline-flex items-center gap-1.5 rounded-full border border-voltra-cyan-text/30 bg-voltra-cyan-soft px-3 py-1 text-xs font-medium text-voltra-dark hover:border-voltra-cyan-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
 
 const priceLabelFor = (
   item: CurrentRefinementsConnectorParamsItem | undefined,
@@ -111,7 +111,7 @@ const AppliedRefinements = ({ currencyCode }: { currencyCode: string }) => {
     <m.div
       initial={shouldReduceMotion ? false : { opacity: 0, y: -4 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.16, ease: CW_EASE_OUT }}
+      transition={{ duration: 0.16, ease: VT_EASE_EXPO }}
       className="flex flex-wrap items-center gap-2"
       data-testid="applied-refinements"
     >
@@ -127,7 +127,7 @@ const AppliedRefinements = ({ currencyCode }: { currencyCode: string }) => {
             initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.85 }}
-            transition={{ duration: 0.15, ease: CW_EASE_OUT }}
+            transition={{ duration: 0.15, ease: VT_EASE_EXPO }}
           >
             <PriceChip label={priceLabel} attribute={priceAttributeName} />
           </m.div>
@@ -145,14 +145,14 @@ const AppliedRefinements = ({ currencyCode }: { currencyCode: string }) => {
                 exit={
                   shouldReduceMotion ? undefined : { opacity: 0, scale: 0.85 }
                 }
-                transition={{ duration: 0.15, ease: CW_EASE_OUT }}
+                transition={{ duration: 0.15, ease: VT_EASE_EXPO }}
                 type="button"
                 onClick={() => item.refine(refinement)}
                 className={chipClassName}
                 data-testid={`remove-refinement-${item.attribute}`}
               >
                 <span>{toLabel(item.attribute, refinement.label)}</span>
-                <XMark className="h-3 w-3 text-corewave-blue" />
+                <XMark className="h-3 w-3 text-voltra-cyan-text" />
               </m.button>
             ))
           )}
@@ -161,7 +161,7 @@ const AppliedRefinements = ({ currencyCode }: { currencyCode: string }) => {
       <button
         type="button"
         onClick={clearAll}
-        className="text-xs font-medium text-neutral-600 underline hover:text-corewave-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
+        className="text-xs font-medium text-neutral-600 underline hover:text-voltra-cyan-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
         data-testid="clear-refinements"
       >
         Clear all

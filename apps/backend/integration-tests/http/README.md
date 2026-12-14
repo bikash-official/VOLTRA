@@ -26,4 +26,4 @@ medusaIntegrationTestRunner({
 })
 ```
 
-See `docs/ADMIN.md` and `AGENTS.md` for running CoreWave backend HTTP integration suites.
+See `docs/ADMIN.md` and `AGENTS.md` for running VOLTRA backend HTTP integration suites.

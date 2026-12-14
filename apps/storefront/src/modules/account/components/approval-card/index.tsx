@@ -80,7 +80,7 @@ export default async function ApprovalCard({
           })}
         </div>
 
-        <div className="flex items-center text-xs font-mono font-semibold text-corewave-graphite">
+        <div className="flex items-center text-xs font-mono font-semibold text-voltra-dark">
           <DocumentIcon className="inline-block mr-1" />
           <span data-testid="order-display-id">#{cart.id.slice(-4)}</span>
         </div>
@@ -129,7 +129,7 @@ export default async function ApprovalCard({
       </div>
 
       <div className="flex gap-x-4 divide-border-subtle small:justify-normal justify-between w-full small:w-auto">
-        <div className="flex items-center text-sm text-corewave-graphite">
+        <div className="flex items-center text-sm text-voltra-dark">
           <span
             className="px-2 font-mono font-bold tabular-nums"
             data-testid="order-amount"

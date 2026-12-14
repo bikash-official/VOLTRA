@@ -32,12 +32,12 @@ const CartTemplate = ({ customer }: { customer: B2BCustomer | null }) => {
           <div className="flex flex-col py-4 gap-y-6">
             <div className="pb-2 flex items-baseline justify-between gap-4 flex-wrap border-b border-border-subtle">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-corewave-cyan-hover font-semibold">
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-voltra-cyan-hover font-semibold">
                   Shopping Cart
                 </p>
-                <Heading className="text-2xl small:text-3xl font-bold text-corewave-graphite mt-0.5">
+                <Heading className="text-2xl small:text-3xl font-bold text-voltra-dark mt-0.5">
                   You have{" "}
-                  <span className="tabular-nums text-corewave-blue">
+                  <span className="tabular-nums text-voltra-cyan-text">
                     {totalItems}
                   </span>{" "}
                   {totalItems === 1 ? "item" : "items"} in your cart

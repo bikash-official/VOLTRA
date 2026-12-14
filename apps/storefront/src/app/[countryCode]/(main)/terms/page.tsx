@@ -15,15 +15,15 @@ export default function TermsPage() {
   return (
     <PolicyPage
       title="Terms & Conditions"
-      eyebrow="CoreWave Commerce Australia · Conditions of Sale"
+      eyebrow="VOLTRA Australia · Conditions of Sale"
     >
-      <p className="text-corewave-graphite font-medium">
+      <p className="text-voltra-dark font-medium">
         By placing an order, accepting a B2B quote, or submitting a Custom PC
         Build through {STORE_NAME}, you agree to the trading terms below.
       </p>
 
       <div className="rounded-control border border-border-subtle bg-surface-subtle p-4 flex flex-col gap-2">
-        <h2 className="text-sm font-semibold text-corewave-graphite">
+        <h2 className="text-sm font-semibold text-voltra-dark">
           Pricing, Stock Allocation &amp; Orders
         </h2>
         <ul className="list-disc pl-5 text-xs small:text-sm text-text-secondary space-y-1.5">
@@ -62,14 +62,14 @@ export default function TermsPage() {
         See also our{" "}
         <LocalizedClientLink
           href="/warranty"
-          className="font-semibold text-corewave-blue hover:text-corewave-blue-hover"
+          className="font-semibold text-voltra-cyan-text hover:text-voltra-cyan-hover"
         >
           Warranty &amp; ACL Policy
         </LocalizedClientLink>{" "}
         and{" "}
         <LocalizedClientLink
           href="/returns"
-          className="font-semibold text-corewave-blue hover:text-corewave-blue-hover"
+          className="font-semibold text-voltra-cyan-text hover:text-voltra-cyan-hover"
         >
           Returns &amp; RMA Policy
         </LocalizedClientLink>

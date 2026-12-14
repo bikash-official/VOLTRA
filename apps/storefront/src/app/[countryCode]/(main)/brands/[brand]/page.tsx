@@ -30,8 +30,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   ])
 
   const displayTitle = brand?.name ?? brandLabel
-  const title = `${displayTitle} | CoreWave Commerce Australia`
-  const description = `Shop genuine ${displayTitle} hardware at CoreWave Commerce Australia with AUD (Incl. 10% GST) pricing and Sydney dispatch.`
+  const title = `${displayTitle} | VOLTRA Australia`
+  const description = `Shop genuine ${displayTitle} hardware at VOLTRA Australia with AUD (Incl. 10% GST) pricing and Sydney dispatch.`
 
   return {
     title: {

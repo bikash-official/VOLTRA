@@ -102,7 +102,7 @@ const AdminNewsletterPage = () => {
             className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em]"
             style={{ color: "#22D3EE" }}
           >
-            CoreWave Marketing · Real Opt-In List
+            VOLTRA Marketing · Real Opt-In List
           </div>
           <Heading level="h1" className="text-white mt-1">
             Newsletter Subscribers

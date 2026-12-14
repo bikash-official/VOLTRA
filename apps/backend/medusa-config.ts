@@ -24,7 +24,7 @@ loadEnv(process.env.NODE_ENV || "development", process.cwd());
 
 const stripeConfig = getStripePaymentConfig();
 if (stripeConfig.enabled) {
-  console.info("[corewave-payment] @medusajs/medusa/payment-stripe registered");
+  console.info("[voltra-payment] @medusajs/medusa/payment-stripe registered");
 }
 
 function normalizeOptionalEnv(value?: string): string {

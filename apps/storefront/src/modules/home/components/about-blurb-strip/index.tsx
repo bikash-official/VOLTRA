@@ -7,22 +7,22 @@ export default function AboutBlurbStrip({
 }) {
   return (
     <section
-      aria-label="About CoreWave Commerce"
+      aria-label="About VOLTRA"
       className="bg-surface-subtle border-t border-border-subtle py-6"
       data-testid="about-blurb-strip"
     >
       <div className="content-container text-center">
         {section?.subtitle ? (
           <p className="text-xs small:text-sm font-medium text-text-secondary max-w-4xl mx-auto leading-relaxed">
-            <span className="font-bold text-corewave-graphite">
+            <span className="font-bold text-voltra-dark">
               {section.title}
             </span>{" "}
             {section.subtitle}
           </p>
         ) : (
           <p className="text-xs small:text-sm font-medium text-text-secondary max-w-4xl mx-auto leading-relaxed">
-            <span className="font-bold text-corewave-graphite">
-              CoreWave Commerce
+            <span className="font-bold text-voltra-dark">
+              VOLTRA
             </span>{" "}
             supplies desktop components, compatibility-checked custom PCs,
             high-refresh displays, and commercial B2B quotes across Australia —

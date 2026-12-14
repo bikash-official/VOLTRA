@@ -5,9 +5,9 @@ import { Metadata } from "next"
 export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
-  title: "Saved Wishlist | CoreWave Commerce Australia",
+  title: "Saved Wishlist | VOLTRA Australia",
   description:
-    "View and manage your saved computer hardware and PC components on CoreWave Commerce Australia.",
+    "View and manage your saved computer hardware and PC components on VOLTRA Australia.",
 }
 
 export default async function WishlistPage(props: {
@@ -19,14 +19,14 @@ export default async function WishlistPage(props: {
     <PageTransition className="bg-surface-subtle min-h-[75vh] py-10 small:py-14">
       <div className="content-container flex flex-col gap-6">
         <div>
-          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-corewave-blue">
+          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-voltra-cyan-text">
             Saved Builds &amp; Components
           </span>
-          <h1 className="mt-1.5 text-2xl small:text-3xl font-bold text-corewave-graphite">
+          <h1 className="mt-1.5 text-2xl small:text-3xl font-bold text-voltra-dark">
             Your Wishlist
           </h1>
           <p className="mt-1.5 text-sm text-text-secondary">
-            Save hardware across your CoreWave account or share a custom parts
+            Save hardware across your VOLTRA account or share a custom parts
             list via direct link or email.
           </p>
         </div>

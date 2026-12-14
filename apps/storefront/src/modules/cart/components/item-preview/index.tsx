@@ -38,7 +38,7 @@ const ItemPreview = ({ item, showBorders = true, currencyCode }: ItemProps) => {
         <div className="flex flex-col gap-y-0.5 min-w-0">
           <LocalizedClientLink
             href={`/products/${handle}`}
-            className="text-sm font-semibold text-corewave-graphite hover:text-corewave-blue line-clamp-1 transition-colors"
+            className="text-sm font-semibold text-voltra-dark hover:text-voltra-cyan-text line-clamp-1 transition-colors"
           >
             {item.product?.title}
           </LocalizedClientLink>
@@ -54,7 +54,7 @@ const ItemPreview = ({ item, showBorders = true, currencyCode }: ItemProps) => {
           </div>
           {(item.metadata?.note as string) && (
             <div className="flex gap-x-1 pt-0.5">
-              <span className="text-corewave-graphite text-xs font-medium">
+              <span className="text-voltra-dark text-xs font-medium">
                 Note:
               </span>
               <span className="text-xs text-text-secondary truncate max-w-44">

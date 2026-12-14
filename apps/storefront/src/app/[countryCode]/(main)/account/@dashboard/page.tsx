@@ -8,8 +8,8 @@ import { ApprovalStatusType, ApprovalType } from "@/types/approval"
 import { notFound } from "next/navigation"
 
 export const metadata: Metadata = {
-  title: "Account Overview | CoreWave Commerce",
-  description: "Overview of your CoreWave account, company spending limits, approvals, and hardware orders.",
+  title: "Account Overview | VOLTRA",
+  description: "Overview of your VOLTRA account, company spending limits, approvals, and hardware orders.",
 }
 
 export default async function OverviewTemplate() {

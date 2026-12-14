@@ -61,7 +61,7 @@ const ItemsTemplate = ({
             Items subtotal ({totalQuantity}{" "}
             {totalQuantity === 1 ? "unit" : "units"})
           </Text>
-          <Text className="font-mono font-bold text-corewave-graphite tabular-nums">
+          <Text className="font-mono font-bold text-voltra-dark tabular-nums">
             {convertToLocale({
               amount: cart?.item_total ?? 0,
               currency_code: cart?.currency_code,

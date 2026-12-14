@@ -1,6 +1,6 @@
 import LocalizedClientLink from "@/modules/common/components/localized-client-link"
 import LogoIcon from "@/modules/common/icons/logo"
-import CoreWaveFooterBadge from "@/modules/layout/components/corewave-footer-badge"
+import VoltraFooterBadge from "@/modules/layout/components/voltra-footer-badge"
 import { ArrowLeft, ShieldCheck } from "@medusajs/icons"
 
 export default function CheckoutLayout({
@@ -21,10 +21,10 @@ export default function CheckoutLayout({
           >
             <LogoIcon />
             <span className="flex flex-col leading-none">
-              <span className="text-sm mobile:text-base font-bold tracking-tight text-corewave-graphite">
-                CoreWave
+              <span className="text-sm mobile:text-base font-bold tracking-tight text-voltra-dark">
+                VOLTRA
               </span>
-              <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-corewave-cyan-hover font-semibold">
+              <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-voltra-cyan-hover font-semibold">
                 Commerce AU · Checkout
               </span>
             </span>
@@ -38,7 +38,7 @@ export default function CheckoutLayout({
             </span>
             <LocalizedClientLink
               href="/cart"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-text-secondary hover:text-corewave-graphite rounded-control px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-text-secondary hover:text-voltra-dark rounded-control px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
             >
               <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Return to Cart</span>
@@ -55,11 +55,11 @@ export default function CheckoutLayout({
       </div>
 
       <footer className="py-5 border-t border-border-subtle bg-surface-page w-full flex flex-col sm:flex-row items-center justify-center gap-3 text-xs text-text-muted">
-        <span>CoreWave Commerce Australia · Localhost Sandbox</span>
+        <span>VOLTRA Australia · Localhost Sandbox</span>
         <span className="hidden sm:inline" aria-hidden="true">
           ·
         </span>
-        <CoreWaveFooterBadge />
+        <VoltraFooterBadge />
       </footer>
     </div>
   )

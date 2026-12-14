@@ -25,7 +25,7 @@ export async function generateMetadata(props: {
   const origin = await getSiteOrigin()
   const title = "Deals & More | Australia"
   const description =
-    "Explore CoreWave Flash Deals, Combo Deals (Use Code: COMBO), Bundle Deals, Open Box, Refurbished, New Arrivals, Specials, and Clearance hardware in AUD."
+    "Explore VOLTRA Flash Deals, Combo Deals (Use Code: COMBO), Bundle Deals, Open Box, Refurbished, New Arrivals, Specials, and Clearance hardware in AUD."
 
   return {
     title,

@@ -19,10 +19,10 @@ export function NavShell({ children }: { children: ReactNode }) {
   return (
     <div
       className={clx(
-        "sticky top-0 inset-x-0 z-50 h-[72px] w-full backdrop-blur-header transition-[background-color,border-color,box-shadow] duration-ui ease-standard border-b",
+        "sticky top-0 inset-x-0 z-50 h-[72px] w-full backdrop-blur-header transition-[background-color,border-color,box-shadow] duration-ui ease-standard border-b text-white",
         isScrolled
-          ? "bg-white/95 border-border-strong shadow-header-sticky"
-          : "bg-surface-glass border-border-subtle"
+          ? "bg-voltra-black/95 border-voltra-cyan/40 shadow-header-sticky"
+          : "bg-voltra-black/90 border-white/10"
       )}
     >
       {children}

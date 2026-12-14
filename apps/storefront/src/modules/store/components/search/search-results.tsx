@@ -92,11 +92,11 @@ const SearchResults = ({
           ) : (
             <>
               Showing{" "}
-              <span className="font-semibold text-corewave-graphite">
+              <span className="font-semibold text-voltra-dark">
                 {startIndex}–{endIndex}
               </span>{" "}
               of{" "}
-              <span className="font-semibold text-corewave-graphite">
+              <span className="font-semibold text-voltra-dark">
                 {displayTotal}
               </span>{" "}
               {displayTotal === 1 ? "product" : "products"}
@@ -108,12 +108,12 @@ const SearchResults = ({
           <button
             type="button"
             onClick={() => setMobileFiltersOpen(true)}
-            className="inline-flex small:hidden h-9 items-center gap-1.5 rounded-control border border-border-subtle bg-surface-subtle px-3 text-xs font-semibold text-corewave-graphite hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+            className="inline-flex small:hidden h-9 items-center gap-1.5 rounded-control border border-border-subtle bg-surface-subtle px-3 text-xs font-semibold text-voltra-dark hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
           >
             <Funnel />
             <span>Filter &amp; Sort</span>
             {activeFilterCount > 0 && (
-              <span className="inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-corewave-blue px-1 font-mono text-[10px] text-white tabular-nums">
+              <span className="inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-voltra-cyan px-1 font-mono text-[10px] text-voltra-black tabular-nums">
                 {activeFilterCount}
               </span>
             )}
@@ -127,7 +127,7 @@ const SearchResults = ({
         <SkeletonProductGrid count={12} />
       ) : displayItems.length === 0 ? (
         <div className="rounded-card border border-border-subtle bg-surface-page p-10 text-center shadow-card-rest">
-          <p className="text-sm font-semibold text-corewave-graphite">
+          <p className="text-sm font-semibold text-voltra-dark">
             No products match these filters.
           </p>
           <p className="mt-1 text-xs text-neutral-500">
@@ -136,7 +136,7 @@ const SearchResults = ({
           <button
             type="button"
             onClick={clearAll}
-            className="mt-4 inline-flex h-9 items-center rounded-control bg-corewave-blue px-4 text-xs font-semibold text-white hover:bg-corewave-blue-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+            className="mt-4 inline-flex h-9 items-center rounded-control bg-voltra-cyan px-4 text-xs font-semibold text-voltra-black hover:bg-voltra-cyan-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
           >
             Clear All Filters
           </button>

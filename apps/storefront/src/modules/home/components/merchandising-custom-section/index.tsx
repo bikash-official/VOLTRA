@@ -20,7 +20,7 @@ export default function MerchandisingCustomSection({
       className="content-container py-6"
       data-testid={`merch-section-${section.id}`}
     >
-      <div className="relative overflow-hidden rounded-card border border-border-subtle bg-corewave-navy text-white p-6 small:p-8 flex flex-col small:flex-row items-start small:items-center justify-between gap-6 shadow-card-rest">
+      <div className="relative overflow-hidden rounded-card border border-border-subtle bg-voltra-black text-white p-6 small:p-8 flex flex-col small:flex-row items-start small:items-center justify-between gap-6 shadow-card-rest">
         {section.image_url && (
           <>
             <SafeImage
@@ -32,13 +32,13 @@ export default function MerchandisingCustomSection({
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-r from-corewave-navy/95 via-corewave-navy/85 to-corewave-navy/45"
+              className="absolute inset-0 bg-gradient-to-r from-voltra-black/95 via-voltra-black/85 to-voltra-black/45"
             />
           </>
         )}
 
         <div className="relative z-10 max-w-2xl">
-          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-corewave-cyan">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-voltra-cyan">
             {section.linked_collection?.title || section.kind.replace(/_/g, " ")}
           </span>
           <h2 className="mt-1 text-xl small:text-2xl font-bold text-white">
@@ -54,7 +54,7 @@ export default function MerchandisingCustomSection({
         <div className="relative z-10 shrink-0">
           <LocalizedClientLink
             href={href}
-            className="inline-flex items-center gap-2 rounded-control bg-corewave-cyan px-4 py-2.5 text-xs font-bold text-corewave-navy hover:bg-sky-300 transition-colors"
+            className="inline-flex items-center gap-2 rounded-control bg-voltra-cyan px-4 py-2.5 text-xs font-bold text-voltra-black hover:bg-sky-300 transition-colors"
           >
             <span>{section.cta_label || "Explore Now"}</span>
             <ArrowRight className="w-3.5 h-3.5" />

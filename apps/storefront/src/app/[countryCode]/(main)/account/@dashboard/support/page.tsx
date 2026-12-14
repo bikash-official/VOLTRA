@@ -4,8 +4,8 @@ import SupportPortalClient from "@/modules/account/components/support-portal"
 import { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Support Tickets | CoreWave Commerce",
-  description: "Contact CoreWave Commerce support and view your ticket conversation history.",
+  title: "Support Tickets | VOLTRA",
+  description: "Contact VOLTRA support and view your ticket conversation history.",
 }
 
 export default async function CustomerSupportPage() {

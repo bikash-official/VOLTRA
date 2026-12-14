@@ -14,7 +14,7 @@ const DUAL_BANNERS = [
     href: "/categories/gpus",
     image: HOME_MEDIA.bannerCustomPc.url,
     imageAlt: HOME_MEDIA.bannerCustomPc.alt,
-    pillClass: "bg-corewave-cyan text-corewave-navy hover:bg-sky-300",
+    pillClass: "bg-voltra-cyan text-voltra-black hover:bg-sky-300",
   },
   {
     id: "gaming-pcs-promo",
@@ -42,7 +42,7 @@ export default function DualPromoBanners() {
           <LocalizedClientLink
             key={banner.id}
             href={banner.href}
-            className="group relative overflow-hidden rounded-card border border-border-subtle bg-corewave-navy p-6 small:p-8 min-h-[220px] flex flex-col justify-between text-white shadow-card-rest hover:border-corewave-cyan/60 hover:shadow-card-hover transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+            className="group relative overflow-hidden rounded-card border border-border-subtle bg-voltra-black p-6 small:p-8 min-h-[220px] flex flex-col justify-between text-white shadow-card-rest hover:border-voltra-cyan/60 hover:shadow-card-hover transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
           >
             <SafeImage
               src={banner.image}
@@ -53,11 +53,11 @@ export default function DualPromoBanners() {
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-r from-corewave-navy/95 via-corewave-navy/75 to-corewave-navy/30"
+              className="absolute inset-0 bg-gradient-to-r from-voltra-black/95 via-voltra-black/75 to-voltra-black/30"
             />
 
             <div className="relative z-10 max-w-md flex flex-col gap-2">
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-corewave-cyan">
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-voltra-cyan">
                 {banner.eyebrow}
               </span>
               <h3 className="text-xl small:text-2xl font-bold leading-snug text-white">

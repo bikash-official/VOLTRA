@@ -1,5 +1,6 @@
 "use client"
 
+import { migrateLegacyStorageKey } from "@/lib/util/storage-migration"
 import {
   mergeWishlistIds,
   sanitizeWishlistIds,
@@ -7,7 +8,7 @@ import {
 } from "@/lib/util/wishlist-sync"
 import { useCallback, useSyncExternalStore } from "react"
 
-const STORAGE_KEY = "corewave:wishlist:v1"
+const STORAGE_KEY = "voltra:wishlist:v1"
 const EMPTY_LIST: string[] = []
 
 let cachedRaw: string | null = null
@@ -51,7 +52,9 @@ function readLocalIds(): string[] {
   }
 
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY)
+    const raw =
+      migrateLegacyStorageKey(STORAGE_KEY, ":wishlist:v1") ??
+      window.localStorage.getItem(STORAGE_KEY)
     if (raw === cachedRaw) {
       return cachedLocalIds
     }

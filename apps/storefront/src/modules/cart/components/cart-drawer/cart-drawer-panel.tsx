@@ -1,6 +1,6 @@
 "use client"
 
-import { CW_EASE_OUT, rightDrawerVariants } from "@/lib/motion"
+import { VT_EASE_EXPO, rightDrawerVariants } from "@/lib/motion"
 import { getCheckoutStep } from "@/lib/util/get-checkout-step"
 import { convertToLocale } from "@/lib/util/money"
 import AppliedPromotions from "@/modules/cart/components/applied-promotions"
@@ -63,7 +63,7 @@ export default function CartDrawerPanel({
             initial={shouldReduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={shouldReduceMotion ? undefined : { opacity: 0 }}
-            transition={{ duration: 0.2, ease: CW_EASE_OUT }}
+            transition={{ duration: 0.2, ease: VT_EASE_EXPO }}
             onClick={close}
             className="fixed inset-0 bg-surface-glass-dark backdrop-blur-sm"
           />
@@ -82,7 +82,7 @@ export default function CartDrawerPanel({
           >
             <div className="flex items-center justify-between border-b border-border-subtle bg-white px-5 h-[72px] shrink-0">
               <div>
-                <h2 className="text-base font-semibold text-corewave-graphite">
+                <h2 className="text-base font-semibold text-voltra-dark">
                   Shopping Cart
                 </h2>
                 <p className="text-xs text-neutral-500 tabular-nums">
@@ -93,7 +93,7 @@ export default function CartDrawerPanel({
                 type="button"
                 onClick={close}
                 aria-label="Close cart drawer"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-control text-neutral-500 hover:bg-surface-muted hover:text-corewave-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-control text-neutral-500 hover:bg-surface-muted hover:text-voltra-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
               >
                 <XMark />
               </button>
@@ -128,7 +128,7 @@ export default function CartDrawerPanel({
                   <div className="flex flex-col gap-1.5 text-xs">
                     <div className="flex justify-between text-neutral-600">
                       <span>Subtotal</span>
-                      <span className="font-mono font-medium text-corewave-graphite tabular-nums">
+                      <span className="font-mono font-medium text-voltra-dark tabular-nums">
                         {convertToLocale({
                           amount: subtotal,
                           currency_code: cart.currency_code,
@@ -144,7 +144,7 @@ export default function CartDrawerPanel({
                         })}
                       </span>
                     </div>
-                    <div className="flex justify-between border-t border-border-subtle pt-2 text-sm font-semibold text-corewave-graphite">
+                    <div className="flex justify-between border-t border-border-subtle pt-2 text-sm font-semibold text-voltra-dark">
                       <span>Total</span>
                       <span className="font-mono text-base font-bold tabular-nums">
                         {convertToLocale({
@@ -156,7 +156,7 @@ export default function CartDrawerPanel({
                   </div>
 
                   {spendLimitExceeded && (
-                    <div className="flex items-center gap-x-2 rounded-control border border-status-supplier/30 bg-status-supplier-bg p-3 text-xs text-corewave-graphite">
+                    <div className="flex items-center gap-x-2 rounded-control border border-status-supplier/30 bg-status-supplier-bg p-3 text-xs text-voltra-dark">
                       <ExclamationCircle className="text-status-supplier shrink-0" />
                       <p>
                         This order exceeds your spending limit. Please contact
@@ -169,7 +169,7 @@ export default function CartDrawerPanel({
                     <LocalizedClientLink
                       href="/cart"
                       onClick={close}
-                      className="inline-flex h-10 w-full items-center justify-center rounded-control border border-border-subtle bg-surface-subtle text-sm font-semibold text-corewave-graphite hover:border-border-strong hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                      className="inline-flex h-10 w-full items-center justify-center rounded-control border border-border-subtle bg-surface-subtle text-sm font-semibold text-voltra-dark hover:border-border-strong hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
                     >
                       View Full Cart
                     </LocalizedClientLink>
@@ -180,7 +180,7 @@ export default function CartDrawerPanel({
                       className={`inline-flex h-11 w-full items-center justify-center gap-2 rounded-control text-sm font-semibold text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus ${
                         spendLimitExceeded
                           ? "pointer-events-none bg-neutral-300 text-neutral-600"
-                          : "bg-corewave-blue hover:bg-corewave-blue-hover"
+                          : "bg-voltra-cyan-text hover:bg-voltra-cyan-text-hover"
                       }`}
                     >
                       <LockClosedSolidMini />
@@ -195,20 +195,20 @@ export default function CartDrawerPanel({
               </div>
             ) : (
               <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
-                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-corewave-blue-soft text-corewave-blue border border-corewave-blue/20">
+                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-voltra-cyan-soft text-voltra-cyan-text border border-voltra-cyan-text/20">
                   <ShoppingBag fill="currentColor" />
                 </div>
-                <Text className="text-base font-semibold text-corewave-graphite">
+                <Text className="text-base font-semibold text-voltra-dark">
                   Your cart is empty
                 </Text>
                 <Text className="mt-1.5 mb-6 text-xs text-neutral-600 max-w-xs leading-relaxed">
-                  Browse CoreWave CPUs, graphics cards, memory kits, and
+                  Browse VOLTRA CPUs, graphics cards, memory kits, and
                   workstation builds to get started.
                 </Text>
                 <LocalizedClientLink
                   href="/store"
                   onClick={close}
-                  className="inline-flex h-10 items-center gap-2 rounded-control bg-corewave-blue px-5 text-sm font-semibold text-white hover:bg-corewave-blue-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                  className="inline-flex h-10 items-center gap-2 rounded-control bg-voltra-cyan px-5 text-sm font-semibold text-voltra-black hover:bg-voltra-cyan-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
                 >
                   <span>Start Shopping</span>
                   <ArrowRight />

@@ -1,9 +1,9 @@
 import { Button, Section, Text } from "@react-email/components";
 import * as React from "react";
 import {
-  COREWAVE_EMAIL_COLORS,
-  CoreWaveEmailLayout,
-} from "./corewave-email-layout";
+  VOLTRA_EMAIL_COLORS,
+  VoltraEmailLayout,
+} from "./voltra-email-layout";
 
 export interface RmaUpdateEmailProps {
   customerName: string;
@@ -29,8 +29,8 @@ export function RmaUpdateEmail({
   rmaPortalUrl,
 }: RmaUpdateEmailProps) {
   return (
-    <CoreWaveEmailLayout
-      preview={`CoreWave RMA #${rmaNumber} status updated: ${statusLabel}`}
+    <VoltraEmailLayout
+      preview={`VOLTRA RMA #${rmaNumber} status updated: ${statusLabel}`}
       eyebrow={`After-Sales & RMA · #${rmaNumber}`}
       heading={`Update on your return authorisation (${statusLabel})`}
     >
@@ -39,7 +39,7 @@ export function RmaUpdateEmail({
           margin: "0 0 16px 0",
           fontSize: "14px",
           lineHeight: "22px",
-          color: COREWAVE_EMAIL_COLORS.textSecondary,
+          color: VOLTRA_EMAIL_COLORS.textSecondary,
         }}
       >
         Hi {customerName}, our Sydney RMA and warranty team has updated claim{" "}
@@ -48,8 +48,8 @@ export function RmaUpdateEmail({
 
       <Section
         style={{
-          backgroundColor: COREWAVE_EMAIL_COLORS.subtleBg,
-          border: `1px solid ${COREWAVE_EMAIL_COLORS.border}`,
+          backgroundColor: VOLTRA_EMAIL_COLORS.subtleBg,
+          border: `1px solid ${VOLTRA_EMAIL_COLORS.border}`,
           borderRadius: "8px",
           padding: "16px",
           marginBottom: "18px",
@@ -62,7 +62,7 @@ export function RmaUpdateEmail({
             fontWeight: 700,
             textTransform: "uppercase",
             letterSpacing: "0.12em",
-            color: COREWAVE_EMAIL_COLORS.blue,
+            color: VOLTRA_EMAIL_COLORS.blue,
           }}
         >
           Current Status: {statusLabel}
@@ -72,7 +72,7 @@ export function RmaUpdateEmail({
             margin: "0 0 6px 0",
             fontSize: "14px",
             fontWeight: 700,
-            color: COREWAVE_EMAIL_COLORS.graphite,
+            color: VOLTRA_EMAIL_COLORS.graphite,
           }}
         >
           {productTitle}
@@ -83,7 +83,7 @@ export function RmaUpdateEmail({
               margin: "0 0 10px 0",
               fontSize: "12px",
               fontFamily: "monospace",
-              color: COREWAVE_EMAIL_COLORS.textMuted,
+              color: VOLTRA_EMAIL_COLORS.textMuted,
             }}
           >
             Serial: {serialNumber}
@@ -94,7 +94,7 @@ export function RmaUpdateEmail({
             margin: "0 0 10px 0",
             fontSize: "13px",
             lineHeight: "20px",
-            color: COREWAVE_EMAIL_COLORS.textSecondary,
+            color: VOLTRA_EMAIL_COLORS.textSecondary,
           }}
         >
           <strong>Technician Note:</strong> {technicianNote}
@@ -104,7 +104,7 @@ export function RmaUpdateEmail({
             margin: 0,
             fontSize: "13px",
             lineHeight: "20px",
-            color: COREWAVE_EMAIL_COLORS.graphite,
+            color: VOLTRA_EMAIL_COLORS.graphite,
           }}
         >
           <strong>Next Step:</strong> {nextStepInstruction}
@@ -114,7 +114,7 @@ export function RmaUpdateEmail({
       <Button
         href={rmaPortalUrl}
         style={{
-          backgroundColor: COREWAVE_EMAIL_COLORS.blue,
+          backgroundColor: VOLTRA_EMAIL_COLORS.blue,
           color: "#FFFFFF",
           fontSize: "13px",
           fontWeight: 700,
@@ -126,6 +126,6 @@ export function RmaUpdateEmail({
       >
         View RMA Claim Status
       </Button>
-    </CoreWaveEmailLayout>
+    </VoltraEmailLayout>
   );
 }

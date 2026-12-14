@@ -23,30 +23,30 @@ export default function LiveChatWidget() {
       {open && (
         <div
           role="dialog"
-          aria-label="CoreWave Live Chat (Tawk.to Dev Placeholder)"
+          aria-label="VOLTRA Live Chat (Tawk.to Dev Placeholder)"
           className="w-80 max-w-[calc(100vw-2.5rem)] rounded-card border border-border-subtle bg-surface-page shadow-2xl overflow-hidden"
         >
-          <div className="bg-corewave-navy text-white px-4 py-3 flex items-center justify-between gap-2 border-b border-corewave-cyan/30">
+          <div className="bg-voltra-black text-white px-4 py-3 flex items-center justify-between gap-2 border-b border-voltra-cyan/30">
             <div>
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-corewave-cyan">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-voltra-cyan">
                 Tawk.to · Dev Placeholder
               </p>
               <p className="text-sm font-bold leading-snug">
-                CoreWave Sydney Hardware Chat
+                VOLTRA Sydney Hardware Chat
               </p>
             </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close live chat panel"
-              className="rounded-full p-1 text-slate-300 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-corewave-cyan"
+              className="rounded-full p-1 text-slate-300 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan"
             >
               <XMark className="w-4 h-4" />
             </button>
           </div>
 
           <div className="p-4 flex flex-col gap-3 text-xs text-text-secondary">
-            <div className="rounded-control border border-amber-500/40 bg-status-supplier-bg px-3 py-2 text-[11px] text-corewave-graphite">
+            <div className="rounded-control border border-amber-500/40 bg-status-supplier-bg px-3 py-2 text-[11px] text-voltra-dark">
               <strong className="font-mono text-status-supplier">
                 DEV STUB:
               </strong>{" "}
@@ -64,21 +64,21 @@ export default function LiveChatWidget() {
               <LocalizedClientLink
                 href="/account/support"
                 onClick={() => setOpen(false)}
-                className="rounded-control border border-border-subtle bg-surface-subtle px-3 py-2 font-semibold text-corewave-graphite hover:border-corewave-blue hover:text-corewave-blue transition-colors"
+                className="rounded-control border border-border-subtle bg-surface-subtle px-3 py-2 font-semibold text-voltra-dark hover:border-voltra-cyan-text hover:text-voltra-cyan-text transition-colors"
               >
                 Lodge Support Ticket →
               </LocalizedClientLink>
               <LocalizedClientLink
                 href="/account/rma"
                 onClick={() => setOpen(false)}
-                className="rounded-control border border-border-subtle bg-surface-subtle px-3 py-2 font-semibold text-corewave-graphite hover:border-corewave-blue hover:text-corewave-blue transition-colors"
+                className="rounded-control border border-border-subtle bg-surface-subtle px-3 py-2 font-semibold text-voltra-dark hover:border-voltra-cyan-text hover:text-voltra-cyan-text transition-colors"
               >
                 Warranty &amp; RMA Portal →
               </LocalizedClientLink>
               <LocalizedClientLink
                 href="/faq"
                 onClick={() => setOpen(false)}
-                className="rounded-control border border-border-subtle bg-surface-subtle px-3 py-2 font-semibold text-corewave-graphite hover:border-corewave-blue hover:text-corewave-blue transition-colors"
+                className="rounded-control border border-border-subtle bg-surface-subtle px-3 py-2 font-semibold text-voltra-dark hover:border-voltra-cyan-text hover:text-voltra-cyan-text transition-colors"
               >
                 Browse FAQ &amp; Help Centre →
               </LocalizedClientLink>
@@ -91,13 +91,13 @@ export default function LiveChatWidget() {
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
-        aria-label="Open CoreWave live chat (Tawk.to dev placeholder)"
+        aria-label="Open VOLTRA live chat (Tawk.to dev placeholder)"
         data-testid="live-chat-trigger"
-        className="inline-flex h-11 items-center gap-2 rounded-full border border-corewave-cyan/40 bg-corewave-navy px-4 text-xs font-semibold text-white shadow-lg hover:bg-corewave-graphite transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-corewave-cyan"
+        className="inline-flex h-11 items-center gap-2 rounded-full border border-voltra-cyan/40 bg-voltra-black px-4 text-xs font-semibold text-white shadow-lg hover:bg-voltra-dark transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan"
       >
-        <ChatBubbleLeftRight className="w-4 h-4 text-corewave-cyan shrink-0" />
+        <ChatBubbleLeftRight className="w-4 h-4 text-voltra-cyan shrink-0" />
         <span>Live Chat</span>
-        <span className="rounded-full bg-corewave-cyan/20 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-corewave-cyan">
+        <span className="rounded-full bg-voltra-cyan/20 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-voltra-cyan">
           Dev
         </span>
       </button>

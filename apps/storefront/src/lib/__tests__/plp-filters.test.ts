@@ -10,7 +10,7 @@ const mockProducts: any[] = [
   {
     id: "prod_gpu",
     title: "Apex GPU 16GB",
-    metadata: { brand: "CoreWave Graphics (Test)" },
+    metadata: { brand: "VOLTRA Graphics (Test)" },
     options: [{ title: "Finish", values: [{ value: "Graphite" }] }],
     variants: [
       {
@@ -23,7 +23,7 @@ const mockProducts: any[] = [
   {
     id: "prod_hdd",
     title: "VaultNAS 12TB HDD",
-    metadata: { brand: "CoreWave Storage (Test)" },
+    metadata: { brand: "VOLTRA Storage (Test)" },
     options: [{ title: "Capacity", values: [{ value: "12TB" }] }],
     variants: [
       {
@@ -39,7 +39,7 @@ const mockProducts: any[] = [
 test("parsePlpSearchParams parses sort, multi-value brand, price, stock, and spec params", () => {
   const parsed = parsePlpSearchParams({
     sort: "price_asc",
-    brand: ["CoreWave Graphics (Test)", "CoreWave Storage (Test)"],
+    brand: ["VOLTRA Graphics (Test)", "VOLTRA Storage (Test)"],
     minPrice: "200",
     maxPrice: "1500",
     stock: "in_stock",
@@ -49,8 +49,8 @@ test("parsePlpSearchParams parses sort, multi-value brand, price, stock, and spe
 
   assert.equal(parsed.sort, "price_asc")
   assert.deepEqual(parsed.brands, [
-    "CoreWave Graphics (Test)",
-    "CoreWave Storage (Test)",
+    "VOLTRA Graphics (Test)",
+    "VOLTRA Storage (Test)",
   ])
   assert.equal(parsed.minPrice, 200)
   assert.equal(parsed.maxPrice, 1500)
@@ -68,7 +68,7 @@ test("buildPlpFacets and filterProductsByPlpState compute accurate real counts a
   assert.equal(facets.maxAvailablePrice, 1299)
 
   const filters = parsePlpSearchParams({
-    brand: "CoreWave Graphics (Test)",
+    brand: "VOLTRA Graphics (Test)",
     minPrice: "1000",
     stock: "in_stock",
   })

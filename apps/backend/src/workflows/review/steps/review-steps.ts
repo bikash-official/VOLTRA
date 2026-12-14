@@ -71,7 +71,7 @@ export const createProductReviewStep = createStep(
         .trim() ||
       (typeof customer.email === "string"
         ? customer.email.split("@")[0]
-        : "CoreWave Customer");
+        : "VOLTRA Customer");
 
     // Detect verified purchaser by checking non-canceled customer orders containing this product
     let verifiedOrderId: string | null = null;

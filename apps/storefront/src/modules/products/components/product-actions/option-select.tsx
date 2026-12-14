@@ -50,8 +50,8 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
               className={clx(
                 "min-h-[38px] rounded-control border px-3.5 py-1.5 text-xs font-medium transition-colors duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus",
                 isSelected
-                  ? "border-corewave-blue bg-corewave-blue-soft text-corewave-blue font-semibold"
-                  : "border-border-subtle bg-surface-subtle text-corewave-graphite hover:border-border-strong hover:bg-white"
+                  ? "border-voltra-cyan-text bg-voltra-cyan-soft text-voltra-cyan-text font-semibold"
+                  : "border-border-subtle bg-surface-subtle text-voltra-dark hover:border-border-strong hover:bg-white"
               )}
             >
               {v}

@@ -54,7 +54,7 @@ export function QcChecklist({
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-corewave-cyan font-semibold">
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-voltra-cyan font-semibold">
             Mandatory Workshop Verification
           </p>
           <h3
@@ -88,7 +88,7 @@ export function QcChecklist({
               key={item.key}
               htmlFor={inputId}
               className={clx(
-                "min-h-[3.25rem] flex items-start gap-3 rounded-control border p-3.5 cursor-pointer transition-colors focus-within:ring-2 focus-within:ring-corewave-cyan",
+                "min-h-[3.25rem] flex items-start gap-3 rounded-control border p-3.5 cursor-pointer transition-colors focus-within:ring-2 focus-within:ring-voltra-cyan",
                 checked
                   ? "border-emerald-500/50 bg-emerald-950/35 text-white"
                   : "border-slate-700 bg-slate-950/70 text-slate-200 hover:border-slate-500"
@@ -101,7 +101,7 @@ export function QcChecklist({
                 disabled={disabled || isSaving}
                 onChange={(e) => onToggleCheck(item.key, e.target.checked)}
                 data-testid={`qc-checkbox-${item.key}`}
-                className="mt-0.5 h-5 w-5 shrink-0 rounded border-slate-500 bg-slate-900 text-corewave-cyan focus:ring-corewave-cyan"
+                className="mt-0.5 h-5 w-5 shrink-0 rounded border-slate-500 bg-slate-900 text-voltra-cyan focus:ring-voltra-cyan"
               />
               <div className="flex flex-col min-w-0">
                 <span className="text-sm font-semibold leading-tight">
@@ -133,7 +133,7 @@ export function QcChecklist({
             {formattedApprovedTime ? ` · Approved at ${formattedApprovedTime}` : ""}
           </p>
           {dispatchNotificationLog && (
-            <div className="rounded bg-slate-950/80 border border-slate-700 px-3 py-2 text-xs text-corewave-cyan font-mono">
+            <div className="rounded bg-slate-950/80 border border-slate-700 px-3 py-2 text-xs text-voltra-cyan font-mono">
               {dispatchNotificationLog}
             </div>
           )}

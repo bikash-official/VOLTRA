@@ -80,7 +80,7 @@ const TaxReportAdminPage = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `corewave-gst-report-${period}.csv`;
+    a.download = `voltra-gst-report-${period}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -114,7 +114,7 @@ const TaxReportAdminPage = () => {
             className="font-mono text-[11px] uppercase tracking-[0.16em] font-semibold mb-1"
             style={{ color: "#22D3EE" }}
           >
-            CoreWave Finance · ATO BAS Preparation
+            VOLTRA Finance · ATO BAS Preparation
           </p>
           <Heading className="font-sans font-bold text-white h1-core">
             Australian GST Tax Report

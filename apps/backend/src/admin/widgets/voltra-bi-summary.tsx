@@ -20,7 +20,7 @@ interface BiSummaryResponse {
   };
 }
 
-const CoreWaveBiSummaryWidget = () => {
+const VOLTRABiSummaryWidget = () => {
   const { data: perms } = useQuery({
     queryKey: ["admin-me-permissions"],
     retry: false,
@@ -52,7 +52,7 @@ const CoreWaveBiSummaryWidget = () => {
   return (
     <Container
       className="p-0 overflow-hidden mb-4"
-      data-testid="corewave-bi-summary-widget"
+      data-testid="voltra-bi-summary-widget"
     >
       <div
         className="px-5 py-3 text-white flex items-center justify-between gap-4 flex-wrap"
@@ -65,7 +65,7 @@ const CoreWaveBiSummaryWidget = () => {
             className="font-mono text-[10px] font-bold uppercase tracking-[0.14em]"
             style={{ color: "#22D3EE" }}
           >
-            CoreWave AU · Operations Snapshot
+            VOLTRA AU · Operations Snapshot
           </span>
           <Heading level="h2" className="text-white text-sm mt-0.5">
             Monthly Commerce &amp; Inventory Pulse
@@ -118,7 +118,7 @@ const CoreWaveBiSummaryWidget = () => {
 
 export const config = defineWidgetConfig({
   zone: "order.list.before",
-  id: "corewave-bi-summary",
+  id: "voltra-bi-summary",
 });
 
-export default CoreWaveBiSummaryWidget;
+export default VOLTRABiSummaryWidget;

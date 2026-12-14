@@ -10,7 +10,7 @@ export const AssignStaffRoleSchema = z.object({
 });
 
 export const adminRbacMiddlewares: MiddlewareRoute[] = [
-  // Authenticated self-permissions probe (any valid CoreWave staff role)
+  // Authenticated self-permissions probe (any valid VOLTRA staff role)
   {
     method: ["GET"],
     matcher: "/admin/me/permissions",

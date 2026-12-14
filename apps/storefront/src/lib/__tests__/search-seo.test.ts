@@ -30,14 +30,14 @@ test("truncateSeoDescription and buildProductSeoCopy enforce <= 158 chars with b
 
   const seo = buildProductSeoCopy({
     title: "Nova X8 AM5 Processor",
-    brand: "CoreWave Silicon (Test)",
+    brand: "VOLTRA Silicon (Test)",
     description: longText,
-    storeName: "CoreWave Commerce",
+    storeName: "VOLTRA",
   })
   assert.equal(
     seo.title,
-    "Nova X8 AM5 Processor — CoreWave Silicon (Test) | CoreWave Commerce"
+    "Nova X8 AM5 Processor — VOLTRA Silicon (Test) | VOLTRA"
   )
   assert.ok(seo.description.length <= 158)
-  assert.ok(seo.description.includes("CoreWave Silicon (Test)"))
+  assert.ok(seo.description.includes("VOLTRA Silicon (Test)"))
 })

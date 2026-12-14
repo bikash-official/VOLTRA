@@ -36,7 +36,7 @@ test("recordIdempotentAuditEntry deduplicates repeated calls and concurrent conf
   const first = await recordIdempotentAuditEntry(
     {
       actor_id: "usr_admin",
-      actor_email: "admin@corewave.com.au",
+      actor_email: "admin@voltra.com.au",
       actor_role: "super_admin",
       action: "product.price.update",
       resource_type: "product",
@@ -96,11 +96,11 @@ test("computeBeforeAfterDiff detects price change and formats safe CSV export", 
   const diff = computeBeforeAfterDiff(
     {
       id: "prod_1",
-      variants: [{ sku: "CW-GPU", prices: [{ currency_code: "aud", amount: 1299 }] }],
+      variants: [{ sku: "VT-GPU", prices: [{ currency_code: "aud", amount: 1299 }] }],
     },
     {
       id: "prod_1",
-      variants: [{ sku: "CW-GPU", prices: [{ currency_code: "aud", amount: 1199 }] }],
+      variants: [{ sku: "VT-GPU", prices: [{ currency_code: "aud", amount: 1199 }] }],
     }
   );
 
@@ -116,7 +116,7 @@ test("computeBeforeAfterDiff detects price change and formats safe CSV export", 
     {
       id: "aud_1",
       actor_id: "usr_1",
-      actor_email: "admin@corewave.com.au",
+      actor_email: "admin@voltra.com.au",
       actor_role: "super_admin",
       action: "product.price.update",
       resource_type: "product",

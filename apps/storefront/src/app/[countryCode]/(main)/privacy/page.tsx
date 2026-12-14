@@ -15,15 +15,15 @@ export default function PrivacyPage() {
   return (
     <PolicyPage
       title="Privacy Policy"
-      eyebrow="CoreWave Commerce Australia · Data & Privacy"
+      eyebrow="VOLTRA Australia · Data & Privacy"
     >
-      <p className="text-corewave-graphite font-medium">
+      <p className="text-voltra-dark font-medium">
         {STORE_NAME} handles personal information in line with the Australian
         Privacy Principles (APPs) under the <em>Privacy Act 1988 (Cth)</em>.
       </p>
 
       <div className="rounded-control border border-border-subtle bg-surface-subtle p-4 flex flex-col gap-2">
-        <h2 className="text-sm font-semibold text-corewave-graphite">
+        <h2 className="text-sm font-semibold text-voltra-dark">
           Information We Collect &amp; Why
         </h2>
         <ul className="list-disc pl-5 text-xs small:text-sm text-text-secondary space-y-1.5">
@@ -41,7 +41,7 @@ export default function PrivacyPage() {
           <li>
             <strong>Payment Security:</strong> Full card numbers are tokenised
             directly by our PCI-DSS payment gateway and are never stored in
-            CoreWave application databases.
+            VOLTRA application databases.
           </li>
           <li>
             <strong>Essential Cookies &amp; Local Preferences:</strong> Used to
@@ -56,14 +56,14 @@ export default function PrivacyPage() {
         about you at any time via{" "}
         <LocalizedClientLink
           href="/account/profile"
-          className="font-semibold text-corewave-blue hover:text-corewave-blue-hover"
+          className="font-semibold text-voltra-cyan-text hover:text-voltra-cyan-hover"
         >
           Account Profile
         </LocalizedClientLink>{" "}
         or by contacting our privacy desk on the{" "}
         <LocalizedClientLink
           href="/contact"
-          className="font-semibold text-corewave-blue hover:text-corewave-blue-hover"
+          className="font-semibold text-voltra-cyan-text hover:text-voltra-cyan-hover"
         >
           Contact Support
         </LocalizedClientLink>{" "}

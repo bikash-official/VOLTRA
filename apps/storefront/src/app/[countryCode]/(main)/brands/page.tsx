@@ -14,9 +14,9 @@ export async function generateMetadata(props: {
 }): Promise<Metadata> {
   const { countryCode } = await props.params
   const origin = await getSiteOrigin()
-  const title = "All Brands | CoreWave Commerce Australia"
+  const title = "All Brands | VOLTRA Australia"
   const description =
-    "Shop by hardware brand at CoreWave Commerce Australia. Browse GPUs, CPUs, motherboards, memory, storage, cooling, cases, and networking by manufacturer."
+    "Shop by hardware brand at VOLTRA Australia. Browse GPUs, CPUs, motherboards, memory, storage, cooling, cases, and networking by manufacturer."
 
   return {
     title: {
@@ -50,11 +50,11 @@ export default async function BrandsIndexPage(props: {
   return (
     <PageTransition className="bg-surface-subtle min-h-[75vh] py-6 small:py-10">
       <div className="content-container flex flex-col gap-6">
-        <section className="rounded-card border border-border-subtle bg-gradient-to-r from-corewave-navy via-corewave-graphite to-corewave-slate p-6 small:p-8 text-white shadow-card-rest">
+        <section className="rounded-card border border-border-subtle bg-gradient-to-r from-voltra-black via-voltra-dark to-voltra-elevated p-6 small:p-8 text-white shadow-card-rest">
           <div className="flex flex-col small:flex-row small:items-end justify-between gap-4">
             <div className="max-w-2xl">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-corewave-cyan font-semibold">
-                CoreWave Brand Directory · A–Z
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-voltra-cyan font-semibold">
+                VOLTRA Brand Directory · A–Z
               </p>
               <h1 className="text-2xl small:text-3xl font-bold mt-1">
                 Shop by Brand
@@ -65,7 +65,7 @@ export default async function BrandsIndexPage(props: {
               </p>
             </div>
             <div className="font-mono text-xs text-slate-300 shrink-0 tabular-nums">
-              <span className="text-corewave-cyan font-semibold">
+              <span className="text-voltra-cyan font-semibold">
                 {brands.length}
               </span>{" "}
               {brands.length === 1 ? "brand" : "brands"} indexed

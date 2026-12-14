@@ -7,7 +7,7 @@ import { Container, Text } from "@medusajs/ui"
 
 const SignInPrompt = () => {
   return (
-    <Container className="relative flex justify-between self-stretch w-full min-h-[112px] p-0 overflow-hidden rounded-card border border-white/10 bg-gradient-to-r from-corewave-navy via-corewave-graphite to-corewave-slate shadow-card-rest">
+    <Container className="relative flex justify-between self-stretch w-full min-h-[112px] p-0 overflow-hidden rounded-card border border-white/10 bg-gradient-to-r from-voltra-black via-voltra-dark to-voltra-elevated shadow-card-rest">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-20"
@@ -19,15 +19,15 @@ const SignInPrompt = () => {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-corewave-cyan/20 blur-2xl"
+        className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-voltra-cyan/20 blur-2xl"
       />
 
       <div className="relative z-10 flex flex-col mobile:flex-row justify-between items-start mobile:items-center gap-4 w-full px-5 py-4">
         <div className="flex items-center gap-3">
           <LogoIcon className="w-8 h-8 shrink-0 hidden mobile:block" />
           <div className="text-left">
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-corewave-cyan font-semibold">
-              CoreWave Account
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-voltra-cyan font-semibold">
+              VOLTRA Account
             </p>
             <Text className="small:text-xl text-base font-semibold text-white">
               Log in for faster checkout &amp; B2B approvals.
@@ -48,7 +48,7 @@ const SignInPrompt = () => {
           <LocalizedClientLink href="/account?view=log-in">
             <Button
               variant="primary"
-              className="h-9 px-5 rounded-control bg-corewave-cyan hover:bg-corewave-cyan-hover text-slate-950 font-semibold border-none"
+              className="h-9 px-5 rounded-control bg-voltra-cyan hover:bg-voltra-cyan-hover text-slate-950 font-semibold border-none"
               data-testid="sign-in-button"
             >
               Log in

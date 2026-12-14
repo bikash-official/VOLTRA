@@ -37,19 +37,19 @@ export function StepSelector() {
             className={clx(
               "group relative flex flex-col justify-between rounded-control border p-3 text-left transition-all duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus",
               isActive
-                ? "border-corewave-cyan bg-corewave-graphite text-white shadow-sm ring-1 ring-corewave-cyan"
+                ? "border-voltra-cyan bg-voltra-dark text-white shadow-sm ring-1 ring-voltra-cyan"
                 : hasError
-                ? "border-status-oos/50 bg-status-oos-bg/50 text-corewave-graphite hover:border-status-oos"
+                ? "border-status-oos/50 bg-status-oos-bg/50 text-voltra-dark hover:border-status-oos"
                 : selected
-                ? "border-corewave-cyan/50 bg-surface-page text-corewave-graphite hover:border-corewave-cyan"
-                : "border-border-subtle bg-surface-page text-corewave-graphite hover:border-border-strong"
+                ? "border-voltra-cyan/50 bg-surface-page text-voltra-dark hover:border-voltra-cyan"
+                : "border-border-subtle bg-surface-page text-voltra-dark hover:border-border-strong"
             )}
           >
             <div className="flex items-center justify-between gap-1 w-full">
               <span
                 className={clx(
                   "font-mono text-[10px] font-bold uppercase tracking-wider",
-                  isActive ? "text-corewave-cyan" : "text-text-muted"
+                  isActive ? "text-voltra-cyan" : "text-text-muted"
                 )}
               >
                 0{step.stepNumber}
@@ -63,7 +63,7 @@ export function StepSelector() {
                 <CheckCircleSolid
                   className={clx(
                     "w-3.5 h-3.5 shrink-0",
-                    isActive ? "text-corewave-cyan" : "text-status-stock"
+                    isActive ? "text-voltra-cyan" : "text-status-stock"
                   )}
                   aria-hidden="true"
                 />
@@ -71,7 +71,7 @@ export function StepSelector() {
                 <span
                   className={clx(
                     "h-2 w-2 rounded-full",
-                    isActive ? "bg-corewave-cyan" : "bg-neutral-300"
+                    isActive ? "bg-voltra-cyan" : "bg-neutral-300"
                   )}
                   aria-hidden="true"
                 />

@@ -38,7 +38,7 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
       typeof product.metadata?.brand === "string" &&
       product.metadata.brand.trim()
         ? product.metadata.brand.trim()
-        : product.categories?.[0]?.name || "CoreWave",
+        : product.categories?.[0]?.name || "VOLTRA",
     thumbnail: product.thumbnail ?? product.images?.[0]?.url ?? null,
     sku: firstVariant?.sku ?? null,
     formattedPrice: cheapestPrice?.calculated_price ?? null,

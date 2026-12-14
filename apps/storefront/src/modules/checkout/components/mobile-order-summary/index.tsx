@@ -1,6 +1,6 @@
 "use client"
 
-import { CW_EASE_OUT } from "@/lib/motion"
+import { VT_EASE_EXPO } from "@/lib/motion"
 import { convertToLocale } from "@/lib/util/money"
 import ItemsPreviewTemplate from "@/modules/cart/templates/preview"
 import CheckoutTotals from "@/modules/checkout/components/checkout-totals"
@@ -27,10 +27,10 @@ const MobileOrderSummary = ({ cart }: { cart: B2BCart }) => {
       >
         <div className="flex items-center gap-2.5">
           <ShoppingBag
-            className="w-4 h-4 text-corewave-blue shrink-0"
+            className="w-4 h-4 text-voltra-cyan-text shrink-0"
             aria-hidden="true"
           />
-          <span className="text-sm font-semibold text-corewave-graphite">
+          <span className="text-sm font-semibold text-voltra-dark">
             {isOpen ? "Hide order summary" : "Show order summary"}
           </span>
           <span className="font-mono text-xs text-text-muted tabular-nums">
@@ -43,7 +43,7 @@ const MobileOrderSummary = ({ cart }: { cart: B2BCart }) => {
             aria-hidden="true"
           />
         </div>
-        <span className="text-base font-bold text-corewave-graphite tabular-nums">
+        <span className="text-base font-bold text-voltra-dark tabular-nums">
           {convertToLocale({
             amount: cart?.total ?? 0,
             currency_code: cart?.currency_code,
@@ -59,7 +59,7 @@ const MobileOrderSummary = ({ cart }: { cart: B2BCart }) => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.22, ease: CW_EASE_OUT }}
+            transition={{ duration: 0.22, ease: VT_EASE_EXPO }}
             className="overflow-hidden border-t border-border-subtle"
           >
             <div className="p-4 flex flex-col gap-y-4">

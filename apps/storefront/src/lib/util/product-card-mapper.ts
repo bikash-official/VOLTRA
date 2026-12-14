@@ -33,7 +33,7 @@ export function mapStoreProductToCardProps(
   const resolvedMap = variants.map(
     (v) =>
       ((v.metadata as Record<string, unknown> | undefined)
-        ?._corewave_availability as StorefrontVariantAvailability | undefined)
+        ?._voltra_availability as StorefrontVariantAvailability | undefined)
   )
   const validResolved = resolvedMap.filter(
     (r): r is StorefrontVariantAvailability => Boolean(r)
@@ -90,7 +90,7 @@ export function mapStoreProductToCardProps(
   const brandName =
     typeof product.metadata?.brand === "string" && product.metadata.brand.trim()
       ? product.metadata.brand.trim()
-      : product.categories?.[0]?.name || "CoreWave"
+      : product.categories?.[0]?.name || "VOLTRA"
 
   const variantMeta = (purchasableVariant?.metadata ??
     variants[0]?.metadata ??

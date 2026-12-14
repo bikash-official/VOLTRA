@@ -65,7 +65,7 @@ export const GET = async (
     res.setHeader("Content-Type", "text/csv; charset=utf-8");
     res.setHeader(
       "Content-Disposition",
-      `attachment; filename="corewave-gst-report-${period}.csv"`
+      `attachment; filename="voltra-gst-report-${period}.csv"`
     );
     return res.status(200).send(csv);
   }

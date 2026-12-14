@@ -68,18 +68,18 @@ const Search = ({
           setIsOpen(true)
         }}
         title="Search hardware products (/ or Ctrl+K)"
-        className="group inline-flex h-9 w-9 tablet:w-48 medium:w-64 items-center justify-center tablet:justify-between rounded-control border border-border-subtle bg-surface-muted/80 tablet:px-3 text-sm text-neutral-600 hover:border-corewave-blue/60 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-corewave-blue transition-colors duration-micro"
+        className="group inline-flex h-9 w-9 tablet:w-48 medium:w-64 items-center justify-center tablet:justify-between rounded-control border border-white/15 bg-voltra-elevated tablet:px-3 text-sm text-slate-300 hover:border-voltra-cyan/70 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan transition-colors duration-micro"
         data-testid="nav-search-button"
       >
         <span className="flex items-center gap-2 min-w-0">
-          <MagnifyingGlass className="shrink-0 text-neutral-500 group-hover:text-corewave-blue transition-colors duration-micro" />
-          <span className="sr-only tablet:not-sr-only truncate text-xs text-neutral-500">
+          <MagnifyingGlass className="shrink-0 text-voltra-cyan group-hover:text-voltra-cyan-hover transition-colors duration-micro" />
+          <span className="sr-only tablet:not-sr-only truncate text-xs text-slate-300">
             Search GPUs, CPUs, SKUs...
           </span>
         </span>
         <kbd
           aria-hidden="true"
-          className="hidden medium:inline-flex items-center rounded border border-border-strong bg-white px-1.5 py-0.5 font-mono text-[10px] text-neutral-500"
+          className="hidden medium:inline-flex items-center rounded border border-white/15 bg-voltra-black px-1.5 py-0.5 font-mono text-[10px] text-voltra-muted-dark"
         >
           Ctrl+K
         </kbd>

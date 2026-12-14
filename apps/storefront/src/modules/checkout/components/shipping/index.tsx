@@ -2,7 +2,7 @@
 
 import { setShippingMethod } from "@/lib/data/cart"
 import type { StorefrontCartDispatchEta } from "@/lib/data/inventory"
-import { CW_EASE_OUT, MotionScaleButton } from "@/lib/motion"
+import { VT_EASE_EXPO, MotionScaleButton } from "@/lib/motion"
 import { convertToLocale } from "@/lib/util/money"
 import ErrorMessage from "@/modules/checkout/components/error-message"
 import Divider from "@/modules/common/components/divider"
@@ -129,14 +129,14 @@ const Shipping: React.FC<ShippingProps> = ({
           <Heading
             level="h2"
             className={clx(
-              "flex flex-row text-lg small:text-xl font-bold text-corewave-graphite gap-x-2.5 items-center",
+              "flex flex-row text-lg small:text-xl font-bold text-voltra-dark gap-x-2.5 items-center",
               {
                 "opacity-50 pointer-events-none select-none":
                   !isOpen && (cart.shipping_methods?.length ?? 0) === 0,
               }
             )}
           >
-            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-corewave-graphite text-white text-xs font-mono">
+            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-voltra-dark text-white text-xs font-mono">
               3
             </span>
             <span>Delivery Method</span>
@@ -151,7 +151,7 @@ const Shipping: React.FC<ShippingProps> = ({
               <button
                 type="button"
                 onClick={handleEdit}
-                className="text-sm font-semibold text-corewave-blue hover:text-corewave-blue-hover rounded-control px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                className="text-sm font-semibold text-voltra-cyan-text hover:text-voltra-cyan-hover rounded-control px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
                 data-testid="edit-delivery-button"
               >
                 Edit
@@ -182,7 +182,7 @@ const Shipping: React.FC<ShippingProps> = ({
                     className={clx(
                       "flex items-start justify-between gap-4 cursor-pointer rounded-control border p-4 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus",
                       isSelected
-                        ? "border-corewave-blue bg-corewave-blue/5 ring-1 ring-corewave-blue/20"
+                        ? "border-voltra-cyan-text bg-voltra-cyan-text/5 ring-1 ring-voltra-cyan-text/20"
                         : "border-border-subtle bg-surface-page hover:border-border-strong"
                     )}
                   >
@@ -191,15 +191,15 @@ const Shipping: React.FC<ShippingProps> = ({
                         <Radio checked={isSelected} />
                       </div>
                       <div className="flex flex-col gap-0.5">
-                        <span className="text-sm font-semibold text-corewave-graphite inline-flex items-center gap-1.5">
+                        <span className="text-sm font-semibold text-voltra-dark inline-flex items-center gap-1.5">
                           {meta.isClickAndCollect ? (
                             <MapPin
-                              className="w-3.5 h-3.5 text-corewave-cyan-hover shrink-0"
+                              className="w-3.5 h-3.5 text-voltra-cyan-hover shrink-0"
                               aria-hidden="true"
                             />
                           ) : (
                             <TruckFast
-                              className="w-3.5 h-3.5 text-corewave-blue shrink-0"
+                              className="w-3.5 h-3.5 text-voltra-cyan-text shrink-0"
                               aria-hidden="true"
                             />
                           )}
@@ -216,7 +216,7 @@ const Shipping: React.FC<ShippingProps> = ({
                         "text-sm font-semibold tabular-nums shrink-0",
                         option.amount === 0
                           ? "text-status-stock"
-                          : "text-corewave-graphite"
+                          : "text-voltra-dark"
                       )}
                     >
                       {option.amount === 0
@@ -238,16 +238,16 @@ const Shipping: React.FC<ShippingProps> = ({
                   initial={{ opacity: 0, y: -4 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.2, ease: CW_EASE_OUT }}
-                  className="mt-3 rounded-control border border-corewave-cyan/30 bg-corewave-cyan/5 p-4"
+                  transition={{ duration: 0.2, ease: VT_EASE_EXPO }}
+                  className="mt-3 rounded-control border border-voltra-cyan/30 bg-voltra-cyan/5 p-4"
                   data-testid="click-and-collect-instructions"
                 >
                   <div className="flex items-start gap-2.5">
                     <MapPin
-                      className="w-4 h-4 text-corewave-cyan-hover mt-0.5 shrink-0"
+                      className="w-4 h-4 text-voltra-cyan-hover mt-0.5 shrink-0"
                       aria-hidden="true"
                     />
-                    <div className="text-xs leading-relaxed text-corewave-graphite">
+                    <div className="text-xs leading-relaxed text-voltra-dark">
                       <p className="font-semibold">
                         Sydney Development Warehouse (Test) — Pickup Instructions
                       </p>
@@ -264,7 +264,7 @@ const Shipping: React.FC<ShippingProps> = ({
 
             {serverEta && (
               <div
-                className="rounded-control border border-border-subtle bg-surface-subtle px-3.5 py-2.5 text-xs text-corewave-graphite mb-3"
+                className="rounded-control border border-border-subtle bg-surface-subtle px-3.5 py-2.5 text-xs text-voltra-dark mb-3"
                 data-testid="checkout-server-dispatch-eta"
               >
                 <span className="font-semibold">Server Dispatch ETA: </span>
@@ -293,7 +293,7 @@ const Shipping: React.FC<ShippingProps> = ({
                 type="button"
                 onClick={handleSubmit}
                 disabled={!cart.shipping_methods?.[0] || isLoading}
-                className="h-10 px-6 rounded-control bg-corewave-blue hover:bg-corewave-blue-hover text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                className="h-10 px-6 rounded-control bg-voltra-cyan hover:bg-voltra-cyan-hover text-voltra-black font-semibold font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
                 data-testid="submit-delivery-option-button"
               >
                 {isLoading ? (
@@ -315,7 +315,7 @@ const Shipping: React.FC<ShippingProps> = ({
                 <Text className="text-text-secondary font-medium">
                   {selectedShippingMethod?.name}
                 </Text>
-                <Text className="text-corewave-graphite font-semibold tabular-nums">
+                <Text className="text-voltra-dark font-semibold tabular-nums">
                   {selectedShippingMethod?.amount === 0
                     ? "Free"
                     : convertToLocale({

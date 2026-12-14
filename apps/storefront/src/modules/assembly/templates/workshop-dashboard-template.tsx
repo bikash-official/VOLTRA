@@ -1,7 +1,7 @@
 "use client"
 
 import type { WorkshopStaffUser } from "@/lib/admin/auth"
-import { CW_EASE_OUT, MotionScaleButton, PageTransition } from "@/lib/motion"
+import { VT_EASE_EXPO, MotionScaleButton, PageTransition } from "@/lib/motion"
 import { QcChecklist } from "@/modules/assembly/components/qc-checklist"
 import {
   ASSEMBLY_STATUS_LABELS,
@@ -135,7 +135,7 @@ export function WorkshopDashboardTemplate({
       const data = await res.json()
       if (Array.isArray(data?.work_orders)) {
         setWorkOrders(data.work_orders)
-        toast.success("Synced latest workshop queue from CoreWave backend.")
+        toast.success("Synced latest workshop queue from VOLTRA backend.")
       }
     } catch {
       toast.error("Failed to refresh work orders.")
@@ -261,12 +261,12 @@ export function WorkshopDashboardTemplate({
       <header className="sticky top-0 z-30 border-b border-slate-800 bg-slate-950/95 backdrop-blur-md">
         <div className="max-w-[1440px] mx-auto px-4 small:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-corewave-cyan/15 text-corewave-cyan border border-corewave-cyan/30">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-voltra-cyan/15 text-voltra-cyan border border-voltra-cyan/30">
               <Tools className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-corewave-cyan font-semibold">
-                CoreWave Commerce · Workshop Bench
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-voltra-cyan font-semibold">
+                VOLTRA · Workshop Bench
               </p>
               <h1 className="text-base small:text-lg font-bold text-white truncate">
                 Assembly &amp; Quality Control Dashboard
@@ -278,7 +278,7 @@ export function WorkshopDashboardTemplate({
             <div className="hidden tablet:flex items-center gap-2 rounded-control border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs">
               <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
               <span className="font-mono text-slate-200">{staffUser.email}</span>
-              <span className="rounded bg-corewave-cyan/15 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-corewave-cyan">
+              <span className="rounded bg-voltra-cyan/15 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-voltra-cyan">
                 {staffUser.role}
               </span>
             </div>
@@ -287,7 +287,7 @@ export function WorkshopDashboardTemplate({
               type="button"
               onClick={refreshWorkOrders}
               disabled={isRefreshing}
-              className="h-9 px-3 rounded-control border border-slate-700 bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-white inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-corewave-cyan"
+              className="h-9 px-3 rounded-control border border-slate-700 bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-white inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan"
             >
               <ArrowPath
                 className={clx("w-3.5 h-3.5", isRefreshing && "animate-spin")}
@@ -298,7 +298,7 @@ export function WorkshopDashboardTemplate({
             <button
               type="button"
               onClick={handleSignOut}
-              className="h-9 px-3 rounded-control border border-slate-700 bg-slate-900 hover:bg-red-950/60 hover:border-red-500/40 text-xs font-semibold text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-corewave-cyan"
+              className="h-9 px-3 rounded-control border border-slate-700 bg-slate-900 hover:bg-red-950/60 hover:border-red-500/40 text-xs font-semibold text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan"
             >
               Sign Out
             </button>
@@ -329,7 +329,7 @@ export function WorkshopDashboardTemplate({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Filter by #Order, ID, or customer..."
                 aria-label="Filter work orders"
-                className="h-10 w-full rounded-control border border-slate-700 bg-slate-950 pl-9 pr-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-corewave-cyan focus-visible:ring-2 focus-visible:ring-corewave-cyan"
+                className="h-10 w-full rounded-control border border-slate-700 bg-slate-950 pl-9 pr-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-voltra-cyan focus-visible:ring-2 focus-visible:ring-voltra-cyan"
               />
             </div>
 
@@ -349,9 +349,9 @@ export function WorkshopDashboardTemplate({
                     aria-selected={active}
                     onClick={() => setStatusFilter(tab.id)}
                     className={clx(
-                      "rounded-control border px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-corewave-cyan",
+                      "rounded-control border px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan",
                       active
-                        ? "border-corewave-cyan bg-corewave-cyan text-slate-950"
+                        ? "border-voltra-cyan bg-voltra-cyan text-slate-950"
                         : "border-slate-700 bg-slate-950 text-slate-300 hover:border-slate-500"
                     )}
                   >
@@ -366,7 +366,7 @@ export function WorkshopDashboardTemplate({
               {filteredOrders.length === 0 ? (
                 <div className="rounded-control border border-dashed border-slate-700 bg-slate-950/60 p-6 text-center text-xs text-slate-400">
                   No work orders match this filter. Place a custom PC order from{" "}
-                  <code className="font-mono text-corewave-cyan">
+                  <code className="font-mono text-voltra-cyan">
                     /au/pc-builder
                   </code>{" "}
                   to generate a live queue entry.
@@ -383,9 +383,9 @@ export function WorkshopDashboardTemplate({
                       onClick={() => setSelectedId(wo.id)}
                       data-testid={`work-order-item-${wo.id}`}
                       className={clx(
-                        "w-full text-left rounded-control border p-3.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-corewave-cyan",
+                        "w-full text-left rounded-control border p-3.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan",
                         isSelected
-                          ? "border-corewave-cyan bg-slate-950 ring-1 ring-corewave-cyan"
+                          ? "border-voltra-cyan bg-slate-950 ring-1 ring-voltra-cyan"
                           : "border-slate-800 bg-slate-950/60 hover:border-slate-600"
                       )}
                     >
@@ -430,10 +430,10 @@ export function WorkshopDashboardTemplate({
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.18, ease: CW_EASE_OUT }}
+                  transition={{ duration: 0.18, ease: VT_EASE_EXPO }}
                   className="rounded-card border border-slate-800 bg-slate-900 p-10 text-center"
                 >
-                  <Tools className="w-10 h-10 text-corewave-cyan mx-auto mb-3" />
+                  <Tools className="w-10 h-10 text-voltra-cyan mx-auto mb-3" />
                   <h2 className="text-lg font-bold text-white">
                     No Assembly Work Order Selected
                   </h2>
@@ -449,7 +449,7 @@ export function WorkshopDashboardTemplate({
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.2, ease: CW_EASE_OUT }}
+                  transition={{ duration: 0.2, ease: VT_EASE_EXPO }}
                   className="flex flex-col gap-5"
                 >
                   {/* Order Info Header */}
@@ -457,7 +457,7 @@ export function WorkshopDashboardTemplate({
                     <div className="flex flex-col tablet:flex-row tablet:items-center justify-between gap-4 border-b border-slate-800 pb-4">
                       <div>
                         <div className="flex items-center gap-2.5 flex-wrap">
-                          <span className="font-mono text-xs text-corewave-cyan font-semibold">
+                          <span className="font-mono text-xs text-voltra-cyan font-semibold">
                             {selectedOrder.id}
                           </span>
                           <span
@@ -508,7 +508,7 @@ export function WorkshopDashboardTemplate({
                               }`
                             )
                           }
-                          className="h-10 rounded-control border border-slate-700 bg-slate-950 px-3 text-sm font-semibold text-white focus:outline-none focus:border-corewave-cyan focus-visible:ring-2 focus-visible:ring-corewave-cyan"
+                          className="h-10 rounded-control border border-slate-700 bg-slate-950 px-3 text-sm font-semibold text-white focus:outline-none focus:border-voltra-cyan focus-visible:ring-2 focus-visible:ring-voltra-cyan"
                         >
                           {(
                             Object.keys(ASSEMBLY_STATUS_LABELS) as AssemblyStatus[]
@@ -530,7 +530,7 @@ export function WorkshopDashboardTemplate({
                                 "Work order marked Ready for Dispatch."
                               )
                             }
-                            className="h-10 px-4 rounded-control bg-corewave-cyan hover:bg-corewave-cyan-hover text-slate-950 font-bold text-xs inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                            className="h-10 px-4 rounded-control bg-voltra-cyan hover:bg-voltra-cyan-hover text-slate-950 font-bold text-xs inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                           >
                             <CheckCircleSolid className="w-4 h-4" />
                             <span>Mark Ready for Dispatch</span>
@@ -545,7 +545,7 @@ export function WorkshopDashboardTemplate({
                         <h3 className="text-sm font-bold text-white uppercase tracking-wider font-mono">
                           Build Manifest — Part Picked from Shelf
                         </h3>
-                        <span className="font-mono text-xs text-corewave-cyan tabular-nums">
+                        <span className="font-mono text-xs text-voltra-cyan tabular-nums">
                           {pickedCount} / {currentManifest.length} Picked
                         </span>
                       </div>
@@ -558,9 +558,9 @@ export function WorkshopDashboardTemplate({
                               key={item.line_item_id}
                               htmlFor={checkboxId}
                               className={clx(
-                                "min-h-[3rem] flex items-center justify-between gap-3 rounded-control border px-3.5 py-2.5 cursor-pointer transition-colors focus-within:ring-2 focus-within:ring-corewave-cyan",
+                                "min-h-[3rem] flex items-center justify-between gap-3 rounded-control border px-3.5 py-2.5 cursor-pointer transition-colors focus-within:ring-2 focus-within:ring-voltra-cyan",
                                 item.picked
-                                  ? "border-corewave-cyan/40 bg-corewave-cyan/10"
+                                  ? "border-voltra-cyan/40 bg-voltra-cyan/10"
                                   : "border-slate-800 bg-slate-950/70 hover:border-slate-600"
                               )}
                             >
@@ -576,11 +576,11 @@ export function WorkshopDashboardTemplate({
                                       e.target.checked
                                     )
                                   }
-                                  className="h-5 w-5 shrink-0 rounded border-slate-500 bg-slate-900 text-corewave-cyan focus:ring-corewave-cyan"
+                                  className="h-5 w-5 shrink-0 rounded border-slate-500 bg-slate-900 text-voltra-cyan focus:ring-voltra-cyan"
                                 />
                                 <div className="min-w-0">
                                   <div className="flex items-center gap-2 flex-wrap">
-                                    <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-corewave-cyan">
+                                    <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-voltra-cyan">
                                       {item.slot}
                                     </span>
                                     <span className="text-sm font-semibold text-white truncate">
@@ -601,7 +601,7 @@ export function WorkshopDashboardTemplate({
                                 className={clx(
                                   "text-xs font-mono font-semibold shrink-0",
                                   item.picked
-                                    ? "text-corewave-cyan"
+                                    ? "text-voltra-cyan"
                                     : "text-slate-300"
                                 )}
                               >
@@ -622,7 +622,7 @@ export function WorkshopDashboardTemplate({
                     >
                       <div className="flex items-center justify-between gap-3 border-b border-slate-800 pb-3">
                         <div>
-                          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-corewave-cyan font-semibold">
+                          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-voltra-cyan font-semibold">
                             Warranty &amp; Barcode Scanner Traceability
                           </p>
                           <h3 className="text-base font-bold text-white mt-0.5">
@@ -632,7 +632,7 @@ export function WorkshopDashboardTemplate({
                         <MotionScaleButton
                           type="submit"
                           disabled={isSaving}
-                          className="h-9 px-4 rounded-control bg-corewave-blue hover:bg-corewave-blue-hover text-white text-xs font-bold inline-flex items-center gap-1.5 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                          className="h-9 px-4 rounded-control bg-voltra-cyan hover:bg-voltra-cyan-hover text-voltra-black font-semibold text-xs font-bold inline-flex items-center gap-1.5 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                         >
                           {isSaving ? (
                             <>
@@ -680,7 +680,7 @@ export function WorkshopDashboardTemplate({
                               }}
                               placeholder={`Scan or type ${field.key.toUpperCase()} S/N...`}
                               data-testid={`serial-input-${field.key}`}
-                              className="h-11 w-full rounded-control border border-slate-700 bg-slate-950 px-3.5 font-mono text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-corewave-cyan focus-visible:ring-2 focus-visible:ring-corewave-cyan"
+                              className="h-11 w-full rounded-control border border-slate-700 bg-slate-950 px-3.5 font-mono text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-voltra-cyan focus-visible:ring-2 focus-visible:ring-voltra-cyan"
                             />
                           </div>
                         ))}
@@ -705,7 +705,7 @@ export function WorkshopDashboardTemplate({
                             }))
                           }}
                           placeholder="Record BIOS version, fan curve tuning, XMP/EXPO profile stability, or packaging notes..."
-                          className="w-full rounded-control border border-slate-700 bg-slate-950 p-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-corewave-cyan focus-visible:ring-2 focus-visible:ring-corewave-cyan"
+                          className="w-full rounded-control border border-slate-700 bg-slate-950 p-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-voltra-cyan focus-visible:ring-2 focus-visible:ring-voltra-cyan"
                         />
                       </div>
                     </form>

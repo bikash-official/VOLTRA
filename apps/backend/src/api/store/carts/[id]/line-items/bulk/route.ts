@@ -88,7 +88,7 @@ export async function POST(
     pg && typeof pg.transaction === "function"
       ? await pg.transaction(async (trx: any) => {
           await trx.raw("SELECT pg_advisory_xact_lock(hashtext(?))", [
-            `cw_cart_bulk:${id}`,
+            `vt_cart_bulk:${id}`,
           ]);
           return runBulk();
         })

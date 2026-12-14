@@ -57,7 +57,7 @@ export function buildUnsplashSrcSet(
 
 /**
  * Curated Unsplash computer hardware & workstation photography (free-license
- * developer placeholders, mapped by CoreWave section/category with local fallbacks).
+ * developer placeholders, mapped by VOLTRA section/category with local fallbacks).
  */
 export const HOME_MEDIA = {
   heroSpotlight: {
@@ -163,7 +163,7 @@ const BRAND_DOMAIN_MAP: Record<string, string> = {
 
 /**
  * Returns a Clearbit logo URL when a real manufacturer domain exists,
- * or null so brand tiles render the crisp CoreWave text-tile fallback cleanly.
+ * or null so brand tiles render the crisp VOLTRA text-tile fallback cleanly.
  */
 export function getBrandLogoUrl(brandName: string): string | null {
   const normalized = brandName.trim().toLowerCase()

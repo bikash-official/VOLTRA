@@ -14,7 +14,7 @@ export const ProductQuestion = model.define("product_question", {
     .primaryKey(),
   product_id: model.text().searchable(),
   customer_id: model.text().nullable(),
-  author_name: model.text().default("CoreWave Customer"),
+  author_name: model.text().default("VOLTRA Customer"),
   question: model.text(),
   answer: model.text().nullable(),
   answered_by: model.text().nullable(),

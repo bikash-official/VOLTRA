@@ -131,7 +131,7 @@ const AdminComparisonPage = () => {
             className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em]"
             style={{ color: "#22D3EE" }}
           >
-            CoreWave Compare Engine · Spec Rows
+            VOLTRA Compare Engine · Spec Rows
           </div>
           <Heading level="h1" className="text-white mt-1">
             Comparison Attribute Manager

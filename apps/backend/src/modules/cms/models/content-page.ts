@@ -20,7 +20,7 @@ export const ContentPage = model.define("cms_content_page", {
   excerpt: model.text().nullable(),
   body: model.text().default(""),
   hero_image_url: model.text().nullable(),
-  author: model.text().default("CoreWave Editorial Team"),
+  author: model.text().default("VOLTRA Editorial Team"),
   category_label: model.text().nullable(),
   read_time: model.text().nullable(),
   status: model.enum(ContentPageStatus).default(ContentPageStatus.DRAFT),

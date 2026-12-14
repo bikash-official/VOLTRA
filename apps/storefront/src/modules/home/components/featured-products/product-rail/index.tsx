@@ -26,7 +26,7 @@ export default async function ProductRail({
   return (
     <div className="content-container py-12 small:py-16">
       <div className="flex items-center justify-between mb-6">
-        <Text className="text-heading-md text-corewave-graphite font-semibold">
+        <Text className="text-heading-md text-voltra-dark font-semibold">
           {collection.title}
         </Text>
         <InteractiveLink href={`/collections/${collection.handle}`}>

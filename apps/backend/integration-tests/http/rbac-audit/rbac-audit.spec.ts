@@ -82,18 +82,18 @@ medusaIntegrationTestRunner({
       await initial_data_seed({ container });
 
       superAdminHeaders = (
-        await issueBearerForEmail(container, "admin@corewave.com.au")
+        await issueBearerForEmail(container, "admin@voltra.com.au")
       ).headers;
       merchHeaders = (
-        await issueBearerForEmail(container, "merch@corewave.com.au")
+        await issueBearerForEmail(container, "merch@voltra.com.au")
       ).headers;
       techHeaders = (
-        await issueBearerForEmail(container, "tech@corewave.com.au")
+        await issueBearerForEmail(container, "tech@voltra.com.au")
       ).headers;
       supportHeaders = (
         await issueBearerForEmail(
           container,
-          "support@corewave.com.au",
+          "support@voltra.com.au",
           "support_agent",
           true
         )
@@ -154,7 +154,7 @@ medusaIntegrationTestRunner({
       const auditService: AuditModuleService = container.resolve(AUDIT_MODULE);
       const entry = await auditService.record({
         actor_id: "usr_test",
-        actor_email: "admin@corewave.com.au",
+        actor_email: "admin@voltra.com.au",
         actor_role: "super_admin",
         action: "test.immutability",
         resource_type: "system",

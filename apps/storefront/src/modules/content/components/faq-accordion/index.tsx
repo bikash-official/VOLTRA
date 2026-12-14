@@ -24,10 +24,10 @@ export default function FaqAccordion({ items }: { items: FaqEntry[] }) {
               className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-surface-subtle transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
             >
               <div>
-                <span className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-corewave-blue">
+                <span className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-voltra-cyan-text">
                   {item.category}
                 </span>
-                <span className="text-sm font-semibold text-corewave-graphite">
+                <span className="text-sm font-semibold text-voltra-dark">
                   {item.question}
                 </span>
               </div>

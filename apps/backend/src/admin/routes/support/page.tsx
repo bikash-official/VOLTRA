@@ -121,7 +121,7 @@ const SupportAdminPage = () => {
             className="font-mono text-[11px] uppercase tracking-[0.16em] font-semibold mb-1"
             style={{ color: "#22D3EE" }}
           >
-            CoreWave Customer Care · Omnichannel Desk
+            VOLTRA Customer Care · Omnichannel Desk
           </p>
           <Heading className="font-sans font-bold text-white h1-core">
             Support Ticket Desk
@@ -279,7 +279,7 @@ const SupportAdminPage = () => {
                 <div className="space-y-2 border-t border-ui-border-base pt-3">
                   <Textarea
                     rows={3}
-                    placeholder="Write an official CoreWave support response..."
+                    placeholder="Write an official VOLTRA support response..."
                     value={replyBody}
                     onChange={(e) => setReplyBody(e.target.value)}
                   />

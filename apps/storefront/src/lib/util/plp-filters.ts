@@ -110,7 +110,7 @@ export function getProductBrand(product: HttpTypes.StoreProduct): string {
   if (typeof rawBrand === "string" && rawBrand.trim()) {
     return rawBrand.trim()
   }
-  return product.categories?.[0]?.name || "CoreWave"
+  return product.categories?.[0]?.name || "VOLTRA"
 }
 
 export function getProductStockBucket(

@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic"
 export const metadata: Metadata = {
   title: "Compare Hardware Specifications",
   description:
-    "Compare up to 4 CoreWave computer hardware products side by side in AUD including specs, stock status, and pricing.",
+    "Compare up to 4 VOLTRA computer hardware products side by side in AUD including specs, stock status, and pricing.",
 }
 
 export default async function ComparePage(props: {
@@ -60,10 +60,10 @@ export default async function ComparePage(props: {
     <PageTransition className="bg-surface-subtle min-h-[75vh] py-10 small:py-14">
       <div className="content-container flex flex-col gap-6">
         <div>
-          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-corewave-blue">
+          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-voltra-cyan-text">
             Side-by-Side Spec Matrix
           </span>
-          <h1 className="mt-1.5 text-2xl small:text-3xl font-bold text-corewave-graphite">
+          <h1 className="mt-1.5 text-2xl small:text-3xl font-bold text-voltra-dark">
             Compare Hardware
           </h1>
           <p className="mt-1.5 text-sm text-text-secondary">

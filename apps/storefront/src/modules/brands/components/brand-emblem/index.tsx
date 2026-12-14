@@ -7,7 +7,7 @@ const BRAND_ACCENTS = [
 ]
 
 /**
- * Deterministic CoreWave wave mark tinted per hardware brand.
+ * Deterministic VOLTRA wave mark tinted per hardware brand.
  */
 export default function BrandEmblem({
   accentIndex = 0,
@@ -22,7 +22,7 @@ export default function BrandEmblem({
 
   return (
     <div
-      className={`${boxClass} flex items-center justify-center bg-corewave-navy shrink-0 border shadow-sm`}
+      className={`${boxClass} flex items-center justify-center bg-voltra-black shrink-0 border shadow-sm`}
       style={{ borderColor: palette.ring }}
       aria-hidden="true"
     >

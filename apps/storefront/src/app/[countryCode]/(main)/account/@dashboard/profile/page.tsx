@@ -7,8 +7,8 @@ import { Metadata } from "next"
 import { notFound } from "next/navigation"
 
 export const metadata: Metadata = {
-  title: "Profile | CoreWave Commerce",
-  description: "View and edit your CoreWave Commerce profile.",
+  title: "Profile | VOLTRA",
+  description: "View and edit your VOLTRA profile.",
 }
 
 export default async function Profile() {

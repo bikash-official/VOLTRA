@@ -109,7 +109,7 @@ const InvoicesAdminPage = () => {
             className="font-mono text-[11px] uppercase tracking-[0.16em] font-semibold mb-1"
             style={{ color: "#22D3EE" }}
           >
-            CoreWave Finance · Sequential Tax Invoices
+            VOLTRA Finance · Sequential Tax Invoices
           </p>
           <Heading className="font-sans font-bold text-white h1-core">
             Invoices &amp; Tax Breakdown

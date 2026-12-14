@@ -59,7 +59,7 @@ export async function seedInitialMerchandising(
         input: { ...slide, enabled: true },
       });
     }
-    logger.info("Seeded default CoreWave announcement slides.");
+    logger.info("Seeded default VOLTRA announcement slides.");
   }
 
   // 2. Homepage Sections (Hero Spotlight, Banners, Promo Row + Ordered Body Blocks)
@@ -82,15 +82,15 @@ export async function seedInitialMerchandising(
       },
       {
         kind: HomepageSectionKind.HERO_BANNER,
-        title: "Sydney-Stocked Components & Custom Systems",
+        title: "POWER UP YOUR GAMING EXPERIENCE.",
         subtitle:
-          "AM5 and LGA1700 CPUs, 16 GB–24 GB GPUs, 175 Hz QD-OLED displays, and workshop-tested gaming towers dispatched across Australia.",
-        cta_label: "Shop Active Deals",
-        cta_href: "/deals",
+          "AM5 and LGA1700 CPUs, 16 GB–24 GB GPUs, 175 Hz QD-OLED displays, and workshop-tested custom rigs dispatched from Sydney in AUD incl. 10% GST.",
+        cta_label: "Build Your PC",
+        cta_href: "/pc-builder",
         image_url:
           "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=1400&q=80",
         position: 1,
-        config: { badge: "SYDNEY HUB · AUD INCL. 10% GST" },
+        config: { badge: "BUILD. PLAY. DOMINATE." },
       },
       {
         kind: HomepageSectionKind.HERO_BANNER,
@@ -197,7 +197,7 @@ export async function seedInitialMerchandising(
       },
       {
         kind: HomepageSectionKind.ABOUT_BLURB,
-        title: "CoreWave Commerce",
+        title: "VOLTRA",
         subtitle:
           "supplies desktop components, compatibility-checked custom PCs, high-refresh displays, and commercial B2B quotes across Australia — backed by Sydney warehouse fulfilment, 6-point workshop QC, and 10% GST-inclusive AUD pricing.",
         position: 13,
@@ -210,7 +210,7 @@ export async function seedInitialMerchandising(
         input: { ...sec, enabled: true },
       });
     }
-    logger.info("Seeded default CoreWave homepage sections.");
+    logger.info("Seeded default VOLTRA homepage sections.");
   }
 
   // 3. Sample Timed Campaign
@@ -222,7 +222,7 @@ export async function seedInitialMerchandising(
 
     await upsertCampaignWorkflow(container).run({
       input: {
-        name: "CoreWave Combo Week",
+        name: "VOLTRA Combo Week",
         type: CampaignType.COMBO_DEAL,
         status: CampaignStatus.ACTIVE,
         starts_at: now.toISOString(),
@@ -242,7 +242,7 @@ export async function seedInitialMerchandising(
         collection_id: comboCollectionId,
       },
     });
-    logger.info("Seeded sample CoreWave Combo campaign & COMBO promotion.");
+    logger.info("Seeded sample VOLTRA Combo campaign & COMBO promotion.");
   }
 
   // 4. Sample Hardware Bundle
@@ -256,7 +256,7 @@ export async function seedInitialMerchandising(
     if (pickIds.length >= 2) {
       await upsertBundleWorkflow(container).run({
         input: {
-          name: "CoreWave Essential Creator Duo",
+          name: "VOLTRA Essential Creator Duo",
           description:
             "Paired CPU + Motherboard enthusiast upgrade combo with 10% bundle discount.",
           bundle_price_mode: BundlePriceMode.PERCENT_OFF,
@@ -268,7 +268,7 @@ export async function seedInitialMerchandising(
           ],
         },
       });
-      logger.info("Seeded sample CoreWave hardware bundle.");
+      logger.info("Seeded sample VOLTRA hardware bundle.");
     }
   }
 }

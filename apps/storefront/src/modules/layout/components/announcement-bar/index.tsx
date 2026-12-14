@@ -1,7 +1,7 @@
 "use client"
 
 import type { StoreAnnouncementSlide } from "@/lib/data/merchandising"
-import { CW_EASE_OUT } from "@/lib/motion"
+import { VT_EASE_EXPO } from "@/lib/motion"
 import LocalizedClientLink from "@/modules/common/components/localized-client-link"
 import { AnimatePresence, m, useReducedMotion } from "motion/react"
 import { useEffect, useMemo, useState } from "react"
@@ -72,7 +72,7 @@ export default function AnnouncementBar({
 
   return (
     <div
-      className="bg-corewave-navy border-b border-white/10 text-slate-200 text-xs"
+      className="bg-voltra-black border-b border-white/10 text-slate-200 text-xs"
       data-testid="announcement-bar"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
@@ -80,9 +80,9 @@ export default function AnnouncementBar({
       onBlurCapture={() => setIsPaused(false)}
     >
       <div className="content-container flex items-center justify-between gap-3 py-2 min-h-[34px]">
-        <div className="hidden small:flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-corewave-cyan shrink-0">
-          <span className="h-1.5 w-1.5 rounded-full bg-corewave-cyan" aria-hidden="true" />
-          <span>CoreWave AU · {currencyCode.toUpperCase()}</span>
+        <div className="hidden small:flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-voltra-cyan shrink-0">
+          <span className="h-1.5 w-1.5 rounded-full bg-voltra-cyan" aria-hidden="true" />
+          <span>VOLTRA AU · {currencyCode.toUpperCase()}</span>
         </div>
 
         <div className="flex-1 flex items-center justify-center overflow-hidden min-w-0">
@@ -92,14 +92,14 @@ export default function AnnouncementBar({
               initial={disableMotion ? false : { opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={disableMotion ? undefined : { opacity: 0, y: -6 }}
-              transition={{ duration: 0.22, ease: CW_EASE_OUT }}
+              transition={{ duration: 0.22, ease: VT_EASE_EXPO }}
               className="flex items-center justify-center gap-2 text-center truncate"
               data-testid="announcement-message"
             >
               <span className="truncate font-medium">{current.text}</span>
               <LocalizedClientLink
                 href={current.href}
-                className="shrink-0 font-semibold text-corewave-cyan hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-corewave-cyan rounded"
+                className="shrink-0 font-semibold text-voltra-cyan hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-voltra-cyan rounded"
               >
                 {current.cta} →
               </LocalizedClientLink>
@@ -122,13 +122,13 @@ export default function AnnouncementBar({
                 aria-selected={active}
                 aria-label={`Announcement ${idx + 1}`}
                 onClick={() => setActiveIndex(idx)}
-                className="inline-flex h-6 min-w-[24px] items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-corewave-cyan"
+                className="inline-flex h-6 min-w-[24px] items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-voltra-cyan"
               >
                 <span
                   aria-hidden="true"
                   className={`h-1.5 rounded-full transition-all ${
                     active
-                      ? "w-4 bg-corewave-cyan"
+                      ? "w-4 bg-voltra-cyan"
                       : "w-1.5 bg-white/40 hover:bg-white/70"
                   }`}
                 />

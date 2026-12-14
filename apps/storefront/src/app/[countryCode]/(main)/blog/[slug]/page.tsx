@@ -18,9 +18,9 @@ export async function generateMetadata(props: {
     getSiteOrigin(),
   ])
   if (!post || post.type !== "blog") {
-    return { title: "Article Not Found | CoreWave Commerce" }
+    return { title: "Article Not Found | VOLTRA" }
   }
-  const title = post.seo?.title || `${post.title} | CoreWave Tech Blog`
+  const title = post.seo?.title || `${post.title} | VOLTRA Tech Blog`
   const description = post.seo?.description || post.excerpt || post.title
   const ogImage = post.seo?.og_image || post.hero_image_url || undefined
 
@@ -71,15 +71,15 @@ export default async function BlogArticlePage(props: {
       >
         <LocalizedClientLink
           href="/blog"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-corewave-blue hover:text-corewave-blue-hover w-fit"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-voltra-cyan-text hover:text-voltra-cyan-hover w-fit"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to CoreWave Tech Blog</span>
+          <span>Back to VOLTRA Tech Blog</span>
         </LocalizedClientLink>
 
         <div className="rounded-card border border-border-subtle bg-surface-page p-7 small:p-10 flex flex-col gap-6">
           <div>
-            <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] font-semibold text-corewave-blue">
+            <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] font-semibold text-voltra-cyan-text">
               <span>{post.category_label || "Hardware"}</span>
               {publishedDate && (
                 <>
@@ -100,7 +100,7 @@ export default async function BlogArticlePage(props: {
                 </>
               )}
             </div>
-            <h1 className="mt-2 text-2xl small:text-3xl font-bold text-corewave-graphite">
+            <h1 className="mt-2 text-2xl small:text-3xl font-bold text-voltra-dark">
               {post.title}
             </h1>
             {post.excerpt && (
@@ -128,7 +128,7 @@ export default async function BlogArticlePage(props: {
                 return (
                   <h2
                     key={index}
-                    className="text-base font-bold text-corewave-graphite pt-1"
+                    className="text-base font-bold text-voltra-dark pt-1"
                   >
                     {block.replace(/^##\s+/, "")}
                   </h2>
@@ -138,7 +138,7 @@ export default async function BlogArticlePage(props: {
                 return (
                   <h3
                     key={index}
-                    className="text-sm font-bold text-corewave-graphite"
+                    className="text-sm font-bold text-voltra-dark"
                   >
                     {block.replace(/^###\s+/, "")}
                   </h3>
@@ -158,14 +158,14 @@ export default async function BlogArticlePage(props: {
           <div className="border-t border-border-subtle pt-5 flex flex-wrap items-center justify-between gap-3">
             <LocalizedClientLink
               href="/pc-builder"
-              className="inline-flex items-center gap-1.5 rounded-control bg-corewave-blue px-4 py-2 text-xs font-semibold text-white hover:bg-corewave-blue-hover transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-control bg-voltra-cyan px-4 py-2 text-xs font-semibold text-voltra-black hover:bg-voltra-cyan-hover transition-colors"
             >
               <span>Open Custom PC Builder</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </LocalizedClientLink>
             <LocalizedClientLink
               href="/guides"
-              className="text-xs font-semibold text-corewave-blue hover:text-corewave-blue-hover"
+              className="text-xs font-semibold text-voltra-cyan-text hover:text-voltra-cyan-hover"
             >
               View Buying Guides
             </LocalizedClientLink>

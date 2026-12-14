@@ -9,11 +9,11 @@ FROM base AS deps
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json .npmrc ./
 COPY apps/backend/package.json ./apps/backend/package.json
 COPY apps/storefront/package.json ./apps/storefront/package.json
-RUN pnpm install --frozen-lockfile --filter @corewave/backend...
+RUN pnpm install --frozen-lockfile --filter @voltra/backend...
 
 FROM deps AS builder
 COPY apps/backend ./apps/backend
-RUN pnpm --filter @corewave/backend build
+RUN pnpm --filter @voltra/backend build
 
 FROM node:22.23.4-alpine AS runner
 ENV PNPM_HOME="/pnpm"

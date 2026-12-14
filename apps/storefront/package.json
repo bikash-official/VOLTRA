@@ -1,11 +1,11 @@
 {
-  "name": "@corewave/storefront",
+  "name": "@voltra/storefront",
   "version": "1.0.3",
-  "description": "CoreWave Commerce Storefront — Australian Computer Hardware, Custom PC Builder & B2B Portal.",
-  "author": "CoreWave Commerce",
+  "description": "VOLTRA Storefront — Australian Gaming Hardware, Custom PC Builder & B2B Portal.",
+  "author": "VOLTRA Commerce",
   "keywords": [
-    "corewave-storefront",
-    "corewave-b2b-storefront"
+    "voltra-storefront",
+    "voltra-b2b-storefront"
   ],
   "scripts": {
     "dev": "next dev -p 8000",

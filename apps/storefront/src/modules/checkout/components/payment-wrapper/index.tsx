@@ -67,7 +67,7 @@ const Wrapper: React.FC<WrapperProps> = ({
     ? stripeKey!.trim()
     : undefined
 
-  // CoreWave connected card payments bind to the configured Stripe connected account,
+  // VOLTRA connected card payments bind to the configured Stripe connected account,
   // so Stripe.js is initialized with that account identifier when enabled.
   const key = isMedusaPayments(paymentSession?.provider_id)
     ? medusaPaymentsKey

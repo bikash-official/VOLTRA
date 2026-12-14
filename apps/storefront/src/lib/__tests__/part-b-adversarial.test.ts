@@ -30,7 +30,7 @@ test("B1: Promotion stacking rejects duplicate manual coupons and campaign+coupo
     incomingType: "percent",
     existingPromotions: [
       {
-        code: "CW_FLASH15",
+        code: "VT_FLASH15",
         is_automatic: true,
         application_method: { target_type: "items" },
       },
@@ -44,7 +44,7 @@ test("B1: Promotion stacking rejects duplicate manual coupons and campaign+coupo
     incomingType: "free_shipping",
     existingPromotions: [
       {
-        code: "CW_FLASH15",
+        code: "VT_FLASH15",
         is_automatic: true,
         application_method: { target_type: "items" },
       },
@@ -68,7 +68,7 @@ test("B3: Atomic reservation prevents competing cart from claiming last unit and
     locations: [
       {
         stock_location_id: "sloc_syd",
-        location_name: "CoreWave Sydney Hub",
+        location_name: "VOLTRA Sydney Hub",
         location_kind: "corewave_hub",
         stocked_quantity: 1,
         reserved_quantity: 0,
@@ -126,7 +126,7 @@ test("B3: Atomic reservation prevents competing cart from claiming last unit and
 test("B5: Input fuzzing rejects XSS newsletter emails, HTML/script review payloads, and normalizes SQLi coupons", () => {
   assert.equal(isValidEmailAddress("<script>alert(1)</script>@evil.com"), false);
   assert.equal(isValidEmailAddress("\"quoted\"@evil.com"), false);
-  assert.equal(isValidEmailAddress("valid.buyer+au@corewave.com.au"), true);
+  assert.equal(isValidEmailAddress("valid.buyer+au@voltra.com.au"), true);
 
   const xssReview = validateReviewPayload({
     rating: 5,

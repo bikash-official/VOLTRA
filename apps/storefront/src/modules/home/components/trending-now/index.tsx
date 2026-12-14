@@ -62,7 +62,7 @@ export default function TrendingNow({
       <div className="flex items-center justify-between mb-5">
         <h2
           id="trending-now-heading"
-          className="text-xl small:text-2xl font-bold text-corewave-graphite flex items-center gap-2"
+          className="text-xl small:text-2xl font-bold text-voltra-dark flex items-center gap-2"
         >
           <span>{section?.title || "Trending Now"}</span>
           <span
@@ -74,7 +74,7 @@ export default function TrendingNow({
         </h2>
         <LocalizedClientLink
           href={section?.cta_href || "/deals"}
-          className="text-xs font-semibold text-corewave-blue hover:text-corewave-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
+          className="text-xs font-semibold text-voltra-cyan-text hover:text-voltra-cyan-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
         >
           {section?.cta_label || "View Deals"} →
         </LocalizedClientLink>
@@ -85,7 +85,7 @@ export default function TrendingNow({
           <LocalizedClientLink
             key={tile.id}
             href={tile.href}
-            className="group relative aspect-square overflow-hidden rounded-card border border-border-subtle bg-corewave-navy shadow-card-rest hover:border-corewave-cyan hover:shadow-card-hover transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+            className="group relative aspect-square overflow-hidden rounded-card border border-border-subtle bg-voltra-black shadow-card-rest hover:border-voltra-cyan hover:shadow-card-hover transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
           >
             <SafeImage
               src={tile.image}
@@ -96,14 +96,14 @@ export default function TrendingNow({
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-corewave-cyan/0 group-hover:bg-corewave-cyan/15 transition-colors duration-300"
+              className="absolute inset-0 bg-voltra-cyan/0 group-hover:bg-voltra-cyan/15 transition-colors duration-300"
             />
             <div
               aria-hidden="true"
               className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/75 to-transparent"
             />
             <div className="absolute inset-x-2.5 bottom-2.5">
-              <span className="block w-full truncate rounded-control bg-white/95 px-2.5 py-1.5 text-center text-xs font-bold text-corewave-graphite shadow-sm group-hover:bg-corewave-cyan group-hover:text-corewave-navy transition-colors">
+              <span className="block w-full truncate rounded-control bg-white/95 px-2.5 py-1.5 text-center text-xs font-bold text-voltra-dark shadow-sm group-hover:bg-voltra-cyan group-hover:text-voltra-black transition-colors">
                 {tile.label}
               </span>
             </div>

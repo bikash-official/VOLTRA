@@ -9,16 +9,16 @@ export const revalidate = 60
 export const metadata: Metadata = {
   title: `Warranty & Australian Consumer Law | ${STORE_NAME}`,
   description:
-    "Australian Consumer Law guarantees, manufacturer component warranties, Sydney workshop serial tracking, and RMA procedures at CoreWave Commerce.",
+    "Australian Consumer Law guarantees, manufacturer component warranties, Sydney workshop serial tracking, and RMA procedures at VOLTRA.",
 }
 
 export default function WarrantyPage() {
   return (
     <PolicyPage
       title="Warranty & Australian Consumer Law"
-      eyebrow="CoreWave Commerce Australia · Consumer Guarantees"
+      eyebrow="VOLTRA Australia · Consumer Guarantees"
     >
-      <p className="text-corewave-graphite font-medium">
+      <p className="text-voltra-dark font-medium">
         Our goods come with guarantees that cannot be excluded under the{" "}
         <strong>Australian Consumer Law (ACL)</strong>. You are entitled to a
         replacement or refund for a major failure and compensation for any other
@@ -28,7 +28,7 @@ export default function WarrantyPage() {
       </p>
 
       <div className="rounded-control border border-border-subtle bg-surface-subtle p-4 flex flex-col gap-2">
-        <h2 className="text-sm font-semibold text-corewave-graphite">
+        <h2 className="text-sm font-semibold text-voltra-dark">
           Component &amp; Workshop System Coverage
         </h2>
         <ul className="list-disc pl-5 text-xs small:text-sm text-text-secondary space-y-1.5">
@@ -52,17 +52,17 @@ export default function WarrantyPage() {
       </div>
 
       <p className="text-xs small:text-sm text-text-secondary">
-        Keep your CoreWave tax invoice from{" "}
+        Keep your VOLTRA tax invoice from{" "}
         <LocalizedClientLink
           href="/account/orders"
-          className="font-semibold text-corewave-blue hover:text-corewave-blue-hover"
+          className="font-semibold text-voltra-cyan-text hover:text-voltra-cyan-hover"
         >
           Order History
         </LocalizedClientLink>{" "}
         and lodge claims directly via the{" "}
         <LocalizedClientLink
           href="/account/rma"
-          className="font-semibold text-corewave-blue hover:text-corewave-blue-hover"
+          className="font-semibold text-voltra-cyan-text hover:text-voltra-cyan-hover"
         >
           RMA Portal
         </LocalizedClientLink>

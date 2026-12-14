@@ -172,7 +172,7 @@ const AdminCouponsPage = () => {
             className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em]"
             style={{ color: "#22D3EE" }}
           >
-            CoreWave Marketing · Server-Enforced Promos
+            VOLTRA Marketing · Server-Enforced Promos
           </div>
           <Heading level="h1" className="text-white mt-1">
             Coupon &amp; Promo Code Manager
@@ -390,7 +390,7 @@ const AdminCouponsPage = () => {
               <Input
                 value={targetsInput}
                 onChange={(e) => setTargetsInput(e.target.value)}
-                placeholder="pcol_... or corewave-graphics"
+                placeholder="pcol_... or voltra-graphics"
               />
               {scope === "collection" && (data?.collections?.length ?? 0) > 0 && (
                 <div className="mt-1 flex flex-wrap gap-1">
@@ -414,7 +414,7 @@ const AdminCouponsPage = () => {
             <Input
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Save 10% across CoreWave AU hardware"
+              placeholder="Save 10% across VOLTRA AU hardware"
             />
           </div>
 

@@ -64,7 +64,7 @@ export async function seedInitialPhase104e(
       cta_href: "/categories/gpus",
       excerpt:
         "Compare VRAM capacities, display outputs, power connectors, and thermal footprint for 1080p, 1440p, and 4K Australian gaming rigs.",
-      body: "## Choosing the Right GPU\n\nBalance VRAM capacity, physical chassis clearance, and PSU power headroom before selecting your graphics card.\n\n## CoreWave Sydney Workshop Standards\n\nEvery GPU installed in a CoreWave custom or prebuilt system is POST-verified and stress-tested under 15-minute thermal loads before dispatch.",
+      body: "## Choosing the Right GPU\n\nBalance VRAM capacity, physical chassis clearance, and PSU power headroom before selecting your graphics card.\n\n## VOLTRA Sydney Workshop Standards\n\nEvery GPU installed in a VOLTRA custom or prebuilt system is POST-verified and stress-tested under 15-minute thermal loads before dispatch.",
       highlights: [
         {
           label: "1080p High Refresh",
@@ -95,7 +95,7 @@ export async function seedInitialPhase104e(
         },
         {
           label: "EXPO / XMP Validation",
-          detail: "CoreWave Workshop technicians verify rated memory profiles in BIOS during every assembly build.",
+          detail: "VOLTRA Workshop technicians verify rated memory profiles in BIOS during every assembly build.",
         },
       ],
     },
@@ -110,7 +110,7 @@ export async function seedInitialPhase104e(
         slug: g.slug,
         excerpt: g.excerpt,
         body: g.body,
-        author: "CoreWave Hardware Engineering",
+        author: "VOLTRA Hardware Engineering",
         category_label: g.category_label,
         read_time: "4 min read",
         status: ContentPageStatus.PUBLISHED,
@@ -120,7 +120,7 @@ export async function seedInitialPhase104e(
         tags: [g.category_label] as any,
         featured: true,
         seo: {
-          title: `${g.title} | CoreWave Commerce Australia`,
+          title: `${g.title} | VOLTRA Australia`,
           description: g.excerpt,
         },
       });
@@ -136,7 +136,7 @@ export async function seedInitialPhase104e(
       cta_href: "/pc-builder",
       excerpt:
         "How to measure front-mounted 360 mm radiator thickness, 12V-2x6 cable bend radius, and GPU length in millimetres before ordering.",
-      body: "## Account for Front Radiator Stack Depth\n\nA standard 360 mm radiator plus 25 mm fans consumes roughly 52 mm–58 mm of internal front clearance. Subtract that figure from your chassis's published maximum GPU length before selecting a 325 mm+ graphics card.\n\n## Optimise Cable Routing & Static Pressure\n\nLeave at least 30 mm between the GPU power header and tempered glass side panel so 12V-2x6 connectors seat cleanly without lateral strain. CoreWave's Custom PC Builder checks physical clearance automatically prior to checkout.",
+      body: "## Account for Front Radiator Stack Depth\n\nA standard 360 mm radiator plus 25 mm fans consumes roughly 52 mm–58 mm of internal front clearance. Subtract that figure from your chassis's published maximum GPU length before selecting a 325 mm+ graphics card.\n\n## Optimise Cable Routing & Static Pressure\n\nLeave at least 30 mm between the GPU power header and tempered glass side panel so 12V-2x6 connectors seat cleanly without lateral strain. VOLTRA's Custom PC Builder checks physical clearance automatically prior to checkout.",
       read_time: "4 min read",
     },
     {
@@ -160,7 +160,7 @@ export async function seedInitialPhase104e(
         slug: post.slug,
         excerpt: post.excerpt,
         body: post.body,
-        author: "CoreWave Hardware Engineering",
+        author: "VOLTRA Hardware Engineering",
         category_label: post.category_label,
         read_time: post.read_time,
         status: ContentPageStatus.PUBLISHED,
@@ -170,7 +170,7 @@ export async function seedInitialPhase104e(
         tags: [post.category_label, "en-AU"] as any,
         featured: true,
         seo: {
-          title: `${post.title} | CoreWave Commerce Australia`,
+          title: `${post.title} | VOLTRA Australia`,
           description: post.excerpt,
         },
       });
@@ -230,8 +230,8 @@ export async function seedInitialPhase104e(
 
     if (bomCandidates.length >= 2) {
       const recipe = await prebuilt.createPrebuiltRecipes({
-        name: "CoreWave Horizon R7 Gaming System",
-        handle: "corewave-horizon-r7-gaming-system",
+        name: "VOLTRA Horizon R7 Gaming System",
+        handle: "voltra-horizon-r7-gaming-system",
         category: PrebuiltCategory.GAMING,
         description:
           "Workshop-built gaming desktop combining AM5 silicon, DDR5 memory, and Sydney QC stress testing.",

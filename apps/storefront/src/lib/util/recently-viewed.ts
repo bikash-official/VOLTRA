@@ -1,3 +1,5 @@
+import { migrateLegacyStorageKey } from "./storage-migration"
+
 export interface RecentlyViewedItem {
   id: string
   handle: string
@@ -9,7 +11,7 @@ export interface RecentlyViewedItem {
   viewedAt: number
 }
 
-export const RECENTLY_VIEWED_STORAGE_KEY = "corewave_recently_viewed_v1"
+export const RECENTLY_VIEWED_STORAGE_KEY = "voltra_recently_viewed_v1"
 export const MAX_RECENTLY_VIEWED = 8
 
 export function parseRecentlyViewed(raw: string | null): RecentlyViewedItem[] {
@@ -43,9 +45,12 @@ export function upsertRecentlyViewed(
 export function readRecentlyViewedFromStorage(): RecentlyViewedItem[] {
   if (typeof window === "undefined") return []
   try {
-    return parseRecentlyViewed(
-      window.localStorage.getItem(RECENTLY_VIEWED_STORAGE_KEY)
-    )
+    const raw =
+      migrateLegacyStorageKey(
+        RECENTLY_VIEWED_STORAGE_KEY,
+        "_recently_viewed_v1"
+      ) ?? window.localStorage.getItem(RECENTLY_VIEWED_STORAGE_KEY)
+    return parseRecentlyViewed(raw)
   } catch {
     return []
   }

@@ -62,7 +62,7 @@ export const GET = async (
     res.setHeader("Content-Type", "text/csv; charset=utf-8");
     res.setHeader(
       "Content-Disposition",
-      `attachment; filename="corewave-bi-${allowedSection}-${period}.csv"`
+      `attachment; filename="voltra-bi-${allowedSection}-${period}.csv"`
     );
     res.send(csv);
     return;

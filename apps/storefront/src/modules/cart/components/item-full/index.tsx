@@ -1,7 +1,7 @@
 "use client"
 
 import { useCart } from "@/lib/context/cart-context"
-import { CW_EASE_OUT, MotionScaleButton } from "@/lib/motion"
+import { VT_EASE_EXPO, MotionScaleButton } from "@/lib/motion"
 import AddNoteButton from "@/modules/cart/components/add-note-button"
 import LineItemPrice from "@/modules/common/components/line-item-price"
 import LocalizedClientLink from "@/modules/common/components/localized-client-link"
@@ -81,7 +81,7 @@ const ItemFull = ({
       initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       exit={shouldReduceMotion ? undefined : { opacity: 0, y: -12 }}
-      transition={{ duration: 0.2, ease: CW_EASE_OUT }}
+      transition={{ duration: 0.2, ease: VT_EASE_EXPO }}
       className={clx(
         "flex gap-3.5 w-full items-start justify-between rounded-card bg-surface-page p-3.5 transition-colors",
         showBorders
@@ -116,7 +116,7 @@ const ItemFull = ({
             )}
             <LocalizedClientLink
               href={`/products/${item.product_handle}`}
-              className="text-sm font-semibold text-corewave-graphite hover:text-corewave-blue line-clamp-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
+              className="text-sm font-semibold text-voltra-dark hover:text-voltra-cyan-text line-clamp-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
             >
               {item.product?.title || item.title}
             </LocalizedClientLink>
@@ -143,13 +143,13 @@ const ItemFull = ({
                 aria-label="Decrease quantity"
                 disabled={item.quantity <= 1 || disabled || isBusy}
                 onClick={() => stepQuantity("dec", item.quantity - 1)}
-                className="inline-flex h-7 w-7 items-center justify-center rounded text-sm font-semibold text-corewave-graphite hover:bg-white disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                className="inline-flex h-7 w-7 items-center justify-center rounded text-sm font-semibold text-voltra-dark hover:bg-white disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
               >
                 {pendingAction === "dec" ? <Spinner size="12" /> : "−"}
               </MotionScaleButton>
 
               <span
-                className="w-8 text-center font-mono text-xs font-semibold text-corewave-graphite tabular-nums"
+                className="w-8 text-center font-mono text-xs font-semibold text-voltra-dark tabular-nums"
                 data-testid="line-item-quantity"
               >
                 {item.quantity}
@@ -160,7 +160,7 @@ const ItemFull = ({
                 aria-label="Increase quantity"
                 disabled={item.quantity >= maxQuantity || disabled || isBusy}
                 onClick={() => stepQuantity("inc", item.quantity + 1)}
-                className="inline-flex h-7 w-7 items-center justify-center rounded text-sm font-semibold text-corewave-graphite hover:bg-white disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                className="inline-flex h-7 w-7 items-center justify-center rounded text-sm font-semibold text-voltra-dark hover:bg-white disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
               >
                 {pendingAction === "inc" ? <Spinner size="12" /> : "+"}
               </MotionScaleButton>

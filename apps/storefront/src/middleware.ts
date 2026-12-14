@@ -26,7 +26,7 @@ async function getRegionMap(cacheId: string) {
     let regions: HttpTypes.StoreRegion[] | undefined
 
     try {
-      // Fetch regions from CoreWave backend. Edge middleware uses native fetch instead of the Node JS SDK.
+      // Fetch regions from VOLTRA backend. Edge middleware uses native fetch instead of the Node JS SDK.
       ;({ regions } = await fetch(`${BACKEND_URL}/store/regions`, {
         headers: {
           "x-publishable-api-key": PUBLISHABLE_API_KEY!,
@@ -55,7 +55,7 @@ async function getRegionMap(cacheId: string) {
 
     if (!regions?.length) {
       throw new Error(
-        "No regions found. Please configure regions in CoreWave Operations Admin."
+        "No regions found. Please configure regions in VOLTRA Operations Admin."
       )
     }
 
@@ -99,7 +99,7 @@ async function getCountryCode(
   } catch (error) {
     if (process.env.NODE_ENV === "development") {
       console.error(
-        "Middleware.ts: Error resolving country code. Ensure regions are seeded in CoreWave Operations Admin and backend URL env vars are set."
+        "Middleware.ts: Error resolving country code. Ensure regions are seeded in VOLTRA Operations Admin and backend URL env vars are set."
       )
     }
   }

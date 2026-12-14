@@ -3,7 +3,7 @@
 import { m, useReducedMotion, type HTMLMotionProps } from "motion/react"
 import type { ReactNode } from "react"
 import { useEffect } from "react"
-import { CW_EASE_OUT, pageTransitionVariants } from "./variants"
+import { VT_EASE_EXPO, pageTransitionVariants } from "./variants"
 
 // Defer fade/slide entry until after initial client hydration so SSR first paint
 // and mobile LCP elements render immediately at opacity: 1.
@@ -60,7 +60,7 @@ export function MotionSection({
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.4, ease: CW_EASE_OUT, delay }}
+      transition={{ duration: 0.4, ease: VT_EASE_EXPO, delay }}
       className={className}
       {...rest}
     >

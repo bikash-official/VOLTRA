@@ -17,7 +17,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   }
 
   return {
-    title: `Order #${order.display_id} | CoreWave Commerce`,
+    title: `Order #${order.display_id} | VOLTRA`,
     description: `View your order, tax invoice, and refund status`,
   }
 }

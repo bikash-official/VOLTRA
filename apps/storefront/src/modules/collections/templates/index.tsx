@@ -53,10 +53,10 @@ export default function CollectionTemplate({
         </div>
 
         {/* Campaign Banner */}
-        <section className="rounded-card border border-border-subtle bg-gradient-to-r from-corewave-navy via-corewave-graphite to-corewave-slate p-6 text-white shadow-card-rest">
+        <section className="rounded-card border border-border-subtle bg-gradient-to-r from-voltra-black via-voltra-dark to-voltra-elevated p-6 text-white shadow-card-rest">
           <div className="flex flex-col small:flex-row small:items-end justify-between gap-4">
             <div className="flex flex-col gap-2 max-w-2xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-corewave-cyan/35 bg-corewave-cyan/10 px-3 py-0.5 w-fit font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-corewave-cyan">
+              <div className="inline-flex items-center gap-2 rounded-full border border-voltra-cyan/35 bg-voltra-cyan/10 px-3 py-0.5 w-fit font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-voltra-cyan">
                 <Tag className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{campaign.badge}</span>
               </div>
@@ -72,7 +72,7 @@ export default function CollectionTemplate({
               {campaign.hasCountdown && <DealCountdown />}
               {dynamicPromoBanner && (
                 <div
-                  className="rounded-control border border-corewave-cyan/50 bg-corewave-cyan/15 px-4 py-2 font-mono text-xs font-bold uppercase tracking-wide text-corewave-cyan"
+                  className="rounded-control border border-voltra-cyan/50 bg-voltra-cyan/15 px-4 py-2 font-mono text-xs font-bold uppercase tracking-wide text-voltra-cyan"
                   data-testid="combo-promo-banner"
                 >
                   {dynamicPromoBanner}
@@ -80,7 +80,7 @@ export default function CollectionTemplate({
               )}
               <LocalizedClientLink
                 href="/deals"
-                className="text-xs font-medium text-slate-300 hover:text-white underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-corewave-cyan rounded"
+                className="text-xs font-medium text-slate-300 hover:text-white underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan rounded"
               >
                 All Deals &amp; Promotions →
               </LocalizedClientLink>
@@ -114,7 +114,7 @@ export default function CollectionTemplate({
           </Suspense>
         ) : (
           <div className="rounded-card border border-border-subtle bg-surface-page p-10 text-center shadow-card-rest">
-            <p className="text-sm font-semibold text-corewave-graphite">
+            <p className="text-sm font-semibold text-voltra-dark">
               No active hardware listings in {campaign.title} yet.
             </p>
             <p className="mt-1 text-xs text-text-secondary">
@@ -123,13 +123,13 @@ export default function CollectionTemplate({
             <div className="mt-4 flex items-center justify-center gap-3">
               <LocalizedClientLink
                 href="/deals"
-                className="inline-flex h-9 items-center rounded-control bg-corewave-blue px-4 text-xs font-semibold text-white hover:bg-corewave-blue-hover transition-colors"
+                className="inline-flex h-9 items-center rounded-control bg-voltra-cyan px-4 text-xs font-semibold text-voltra-black hover:bg-voltra-cyan-hover transition-colors"
               >
                 Back to Deals
               </LocalizedClientLink>
               <LocalizedClientLink
                 href="/store"
-                className="inline-flex h-9 items-center rounded-control border border-border-subtle px-4 text-xs font-semibold text-corewave-graphite hover:bg-surface-subtle transition-colors"
+                className="inline-flex h-9 items-center rounded-control border border-border-subtle px-4 text-xs font-semibold text-voltra-dark hover:bg-surface-subtle transition-colors"
               >
                 Browse All Hardware
               </LocalizedClientLink>

@@ -13,7 +13,7 @@ export const revalidate = 60
 export const metadata: Metadata = {
   title: "Shipping, Dispatch & Click & Collect",
   description:
-    "Australian metro, regional, express courier rates, Sydney warehouse dispatch cut-offs, and Click & Collect eligibility at CoreWave Commerce.",
+    "Australian metro, regional, express courier rates, Sydney warehouse dispatch cut-offs, and Click & Collect eligibility at VOLTRA.",
 }
 
 export default async function ShippingPage(props: {
@@ -25,11 +25,11 @@ export default async function ShippingPage(props: {
   return (
     <PolicyPage
       title="Shipping, Dispatch & Click & Collect"
-      eyebrow="CoreWave Commerce Australia · Fulfilment & Logistics"
+      eyebrow="VOLTRA Australia · Fulfilment & Logistics"
     >
       {current ? (
         <>
-          <p className="text-corewave-graphite font-medium">
+          <p className="text-voltra-dark font-medium">
             In-stock components are picked and packed at our Sydney hub for
             tracked Australia-wide delivery or Greater Sydney Click &amp;
             Collect.
@@ -39,7 +39,7 @@ export default async function ShippingPage(props: {
 
           <div className="grid grid-cols-1 mobile:grid-cols-2 gap-4">
             <div className="rounded-control border border-border-subtle bg-surface-subtle p-4 flex flex-col gap-1.5">
-              <h2 className="text-sm font-semibold text-corewave-graphite">
+              <h2 className="text-sm font-semibold text-voltra-dark">
                 Standard Metro &amp; Regional Couriers
               </h2>
               <p className="text-xs small:text-sm text-text-secondary">
@@ -51,7 +51,7 @@ export default async function ShippingPage(props: {
             </div>
 
             <div className="rounded-control border border-border-subtle bg-surface-subtle p-4 flex flex-col gap-1.5">
-              <h2 className="text-sm font-semibold text-corewave-graphite">
+              <h2 className="text-sm font-semibold text-voltra-dark">
                 Express Air &amp; Click &amp; Collect
               </h2>
               <p className="text-xs small:text-sm text-text-secondary">
@@ -64,7 +64,7 @@ export default async function ShippingPage(props: {
           </div>
 
           <div className="rounded-control border border-border-subtle bg-surface-subtle p-4 flex flex-col gap-2">
-            <h2 className="text-sm font-semibold text-corewave-graphite">
+            <h2 className="text-sm font-semibold text-voltra-dark">
               Supplier Stock &amp; Custom PC Assembly Timelines
             </h2>
             <ul className="list-disc pl-5 text-xs small:text-sm text-text-secondary space-y-1.5">
@@ -90,7 +90,7 @@ export default async function ShippingPage(props: {
             drop?{" "}
             <LocalizedClientLink
               href="/contact"
-              className="font-semibold text-corewave-blue hover:text-corewave-blue-hover"
+              className="font-semibold text-voltra-cyan-text hover:text-voltra-cyan-hover"
             >
               Contact our Sydney dispatch desk
             </LocalizedClientLink>

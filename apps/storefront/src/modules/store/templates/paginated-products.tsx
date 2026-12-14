@@ -138,7 +138,7 @@ export default async function PaginatedProducts({
           </ul>
         ) : (
           <div className="rounded-card border border-border-subtle bg-surface-page p-10 text-center shadow-card-rest">
-            <p className="text-sm font-semibold text-corewave-graphite">
+            <p className="text-sm font-semibold text-voltra-dark">
               No hardware matches the active filters.
             </p>
             <p className="mt-1 text-xs text-neutral-500">
@@ -151,7 +151,7 @@ export default async function PaginatedProducts({
                   ? `/categories/${currentCategory.handle}`
                   : "/store"
               }
-              className="mt-4 inline-flex h-9 items-center rounded-control bg-corewave-blue px-4 text-xs font-semibold text-white hover:bg-corewave-blue-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+              className="mt-4 inline-flex h-9 items-center rounded-control bg-voltra-cyan px-4 text-xs font-semibold text-voltra-black hover:bg-voltra-cyan-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
             >
               Reset Filters
             </LocalizedClientLink>

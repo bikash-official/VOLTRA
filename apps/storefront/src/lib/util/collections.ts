@@ -11,7 +11,7 @@ export interface CollectionCampaignMeta {
   metaDescription: string
 }
 
-export const COREWAVE_COLLECTION_CAMPAIGNS: Record<
+export const VOLTRA_COLLECTION_CAMPAIGNS: Record<
   string,
   CollectionCampaignMeta
 > = {
@@ -26,7 +26,7 @@ export const COREWAVE_COLLECTION_CAMPAIGNS: Record<
     tone: "amber",
     metaTitle: "Flash Deals | Australia",
     metaDescription:
-      "Shop daily CoreWave Flash Deals on graphics cards, networking hardware, and components in AUD (Incl. 10% GST).",
+      "Shop daily VOLTRA Flash Deals on graphics cards, networking hardware, and components in AUD (Incl. 10% GST).",
   },
   "combo-deals": {
     handle: "combo-deals",
@@ -38,7 +38,7 @@ export const COREWAVE_COLLECTION_CAMPAIGNS: Record<
     tone: "cyan",
     metaTitle: "Combo Deals | Australia",
     metaDescription:
-      "Save on CoreWave hardware combo deals across eligible components and peripherals in AUD.",
+      "Save on VOLTRA hardware combo deals across eligible components and peripherals in AUD.",
   },
   "open-box": {
     handle: "open-box",
@@ -50,7 +50,7 @@ export const COREWAVE_COLLECTION_CAMPAIGNS: Record<
     tone: "navy",
     metaTitle: "Open Box Hardware Deals | Australia",
     metaDescription:
-      "Shop inspected Open Box computer parts, cooling, and hardware shipped from CoreWave Sydney Warehouse.",
+      "Shop inspected Open Box computer parts, cooling, and hardware shipped from VOLTRA Sydney Warehouse.",
   },
   refurbished: {
     handle: "refurbished",
@@ -62,7 +62,7 @@ export const COREWAVE_COLLECTION_CAMPAIGNS: Record<
     tone: "navy",
     metaTitle: "Refurbished Hardware & Systems | Australia",
     metaDescription:
-      "Shop tested refurbished PC hardware and chassis in AUD Incl. 10% GST at CoreWave Commerce Australia.",
+      "Shop tested refurbished PC hardware and chassis in AUD Incl. 10% GST at VOLTRA Australia.",
   },
   bundles: {
     handle: "bundles",
@@ -74,7 +74,7 @@ export const COREWAVE_COLLECTION_CAMPAIGNS: Record<
     tone: "cyan",
     metaTitle: "Hardware Bundle Deals | Australia",
     metaDescription:
-      "Explore CoreWave hardware bundle deals across storage drives, components, and workstation essentials.",
+      "Explore VOLTRA hardware bundle deals across storage drives, components, and workstation essentials.",
   },
   "new-arrivals": {
     handle: "new-arrivals",
@@ -82,7 +82,7 @@ export const COREWAVE_COLLECTION_CAMPAIGNS: Record<
     badge: "Just Landed in Sydney",
     headline: "Latest Hardware Releases & Flagship Silicon",
     description:
-      "Newest GPUs, processors, and high-throughput desktop components stocked at CoreWave Commerce Australia.",
+      "Newest GPUs, processors, and high-throughput desktop components stocked at VOLTRA Australia.",
     tone: "cyan",
     metaTitle: "New Hardware Arrivals | Australia",
     metaDescription:
@@ -98,7 +98,7 @@ export const COREWAVE_COLLECTION_CAMPAIGNS: Record<
     tone: "amber",
     metaTitle: "Products on Special | Australia",
     metaDescription:
-      "Save on weekly CoreWave Commerce hardware specials in AUD (Incl. 10% GST).",
+      "Save on weekly VOLTRA hardware specials in AUD (Incl. 10% GST).",
   },
   clearance: {
     handle: "clearance",
@@ -110,19 +110,19 @@ export const COREWAVE_COLLECTION_CAMPAIGNS: Record<
     tone: "amber",
     metaTitle: "Hardware Clearance Deals | Australia",
     metaDescription:
-      "Final-stock CoreWave hardware clearance offers priced in AUD Incl. 10% GST.",
+      "Final-stock VOLTRA hardware clearance offers priced in AUD Incl. 10% GST.",
   },
   featured: {
     handle: "featured",
     title: "Featured Hardware",
-    badge: "CoreWave Picks",
+    badge: "VOLTRA Picks",
     headline: "Featured CPUs, GPUs, Gaming PCs & Displays",
     description:
       "Top-rated components, QD-OLED monitors, and preconfigured systems stocked at our Sydney warehouse.",
     tone: "navy",
     metaTitle: "Featured Hardware | Australia",
     metaDescription:
-      "Browse featured CPUs, graphics cards, gaming PCs, laptops, and monitors at CoreWave Commerce Australia.",
+      "Browse featured CPUs, graphics cards, gaming PCs, laptops, and monitors at VOLTRA Australia.",
   },
   "build-essentials": {
     handle: "build-essentials",
@@ -165,7 +165,7 @@ export function getCollectionCampaignMeta(
   handle: string,
   fallbackTitle?: string
 ): CollectionCampaignMeta {
-  const known = COREWAVE_COLLECTION_CAMPAIGNS[handle]
+  const known = VOLTRA_COLLECTION_CAMPAIGNS[handle]
   if (known) {
     return fallbackTitle ? { ...known, title: fallbackTitle } : known
   }
@@ -174,11 +174,11 @@ export function getCollectionCampaignMeta(
   return {
     handle,
     title: label,
-    badge: "CoreWave Collection",
+    badge: "VOLTRA Collection",
     headline: label,
     description: `${label} hardware range priced in AUD Incl. 10% GST with Sydney warehouse dispatch.`,
     tone: "navy",
     metaTitle: `${label} | Australia`,
-    metaDescription: `${label} hardware collection at CoreWave Commerce Australia.`,
+    metaDescription: `${label} hardware collection at VOLTRA Australia.`,
   }
 }

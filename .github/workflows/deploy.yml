@@ -1,4 +1,4 @@
-name: CoreWave Commerce CI/CD
+name: VOLTRA Commerce CI/CD
 
 on:
   push:
@@ -20,9 +20,9 @@ env:
   PNPM_VERSION: "9.15.0"
   TERRAFORM_VERSION: "1.9.8"
   TF_WORKING_DIR: infrastructure
-  ECS_CLUSTER: corewave-prod-cluster
-  BACKEND_SERVICE: corewave-backend
-  STOREFRONT_SERVICE: corewave-storefront
+  ECS_CLUSTER: voltra-prod-cluster
+  BACKEND_SERVICE: voltra-backend
+  STOREFRONT_SERVICE: voltra-storefront
 
 jobs:
   quality-and-tests:
@@ -51,8 +51,8 @@ jobs:
 
       - name: Typecheck Backend and Storefront
         run: |
-          pnpm --filter @corewave/backend exec tsc --noEmit
-          pnpm --filter @corewave/storefront exec tsc --noEmit
+          pnpm --filter @voltra/backend exec tsc --noEmit
+          pnpm --filter @voltra/storefront exec tsc --noEmit
 
       - name: Run All Storefront Unit & Adversarial Suites (jiti)
         run: |
@@ -63,13 +63,13 @@ jobs:
 
       - name: Build Backend and Storefront Production Artifacts
         run: |
-          pnpm --filter @corewave/backend build
-          NEXT_PUBLIC_MEDUSA_BACKEND_URL=https://api.corewave.com.au \
-          MEDUSA_BACKEND_URL=https://api.corewave.com.au \
-          NEXT_PUBLIC_BASE_URL=https://corewave.com.au \
+          pnpm --filter @voltra/backend build
+          NEXT_PUBLIC_MEDUSA_BACKEND_URL=https://api.voltra.com.au \
+          MEDUSA_BACKEND_URL=https://api.voltra.com.au \
+          NEXT_PUBLIC_BASE_URL=https://voltra.com.au \
           NEXT_PUBLIC_DEFAULT_REGION=au \
           NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY=pk_ci_build_placeholder \
-          pnpm --filter @corewave/storefront build
+          pnpm --filter @voltra/storefront build
 
   terraform-plan:
     name: Terraform Validate & Plan (Dry Run)
@@ -133,7 +133,7 @@ jobs:
               issue_number: context.issue.number,
               owner: context.repo.owner,
               repo: context.repo.repo,
-              body: `### CoreWave Terraform Plan (\`${process.env.AWS_REGION}\`)\n\`\`\`hcl\n${truncated}\n\`\`\``
+              body: `### VOLTRA Terraform Plan (\`${process.env.AWS_REGION}\`)\n\`\`\`hcl\n${truncated}\n\`\`\``
             });
 
   build-and-push-images:
@@ -165,8 +165,8 @@ jobs:
           file: apps/backend/Dockerfile
           push: true
           tags: |
-            ${{ steps.login-ecr.outputs.registry }}/corewave-backend:${{ github.sha }}
-            ${{ steps.login-ecr.outputs.registry }}/corewave-backend:latest
+            ${{ steps.login-ecr.outputs.registry }}/voltra-backend:${{ github.sha }}
+            ${{ steps.login-ecr.outputs.registry }}/voltra-backend:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -177,12 +177,12 @@ jobs:
           file: apps/storefront/Dockerfile
           push: true
           build-args: |
-            NEXT_PUBLIC_MEDUSA_BACKEND_URL=https://api.corewave.com.au
-            NEXT_PUBLIC_BASE_URL=https://corewave.com.au
+            NEXT_PUBLIC_MEDUSA_BACKEND_URL=https://api.voltra.com.au
+            NEXT_PUBLIC_BASE_URL=https://voltra.com.au
             NEXT_PUBLIC_DEFAULT_REGION=au
           tags: |
-            ${{ steps.login-ecr.outputs.registry }}/corewave-storefront:${{ github.sha }}
-            ${{ steps.login-ecr.outputs.registry }}/corewave-storefront:latest
+            ${{ steps.login-ecr.outputs.registry }}/voltra-storefront:${{ github.sha }}
+            ${{ steps.login-ecr.outputs.registry }}/voltra-storefront:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -192,7 +192,7 @@ jobs:
     needs: build-and-push-images
     environment:
       name: production
-      url: https://corewave.com.au
+      url: https://voltra.com.au
     steps:
       - name: Configure AWS Credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4

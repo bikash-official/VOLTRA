@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 64" fill="none" role="img" aria-label="VOLTRA">
+  <rect width="360" height="64" rx="8" fill="#000000"/>
+  <path d="M8 10H29L38 40L58 10H75L42 56H24L13 18L4 10H8Z" fill="#00E5FF"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M80 10H126L117 56H71L80 10ZM91 22L87 44H106L110 22H91Z" fill="#FFFFFF"/>
+  <path d="M135 10H150L143 44H173L170 56H126L135 10Z" fill="#FFFFFF"/>
+  <path d="M179 10H231L229 21H210L203 56H188L195 21H177L179 10Z" fill="#FFFFFF"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M237 10H278C287 10 291 15 289 24C288 31 283 36 276 38L285 56H268L260 39H246L242 56H228L237 10ZM249 21L247 30H268C272 30 274 28 275 25C275 22 273 21 269 21H249Z" fill="#FFFFFF"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M312 10H330L346 56H331L327 45H305L296 56H282L312 10ZM319 22L310 35H324L319 22Z" fill="#00E5FF"/>
+</svg>

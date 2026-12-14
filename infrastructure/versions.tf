@@ -18,7 +18,7 @@ provider "aws" {
 
   default_tags {
     tags = {
-      Project     = "CoreWave Commerce"
+      Project     = "VOLTRA"
       Environment = var.environment
       ManagedBy   = "Terraform"
       DataRegion  = "AU"
@@ -33,7 +33,7 @@ provider "aws" {
 
   default_tags {
     tags = {
-      Project     = "CoreWave Commerce"
+      Project     = "VOLTRA"
       Environment = var.environment
       ManagedBy   = "Terraform"
       DataRegion  = "AU"

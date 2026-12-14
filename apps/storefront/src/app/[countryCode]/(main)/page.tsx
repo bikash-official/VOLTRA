@@ -64,7 +64,7 @@ export async function generateMetadata(props: {
   ])
 
   return {
-    title: "CoreWave Commerce | Computer Hardware & Custom PCs Australia",
+    title: "VOLTRA | Computer Hardware & Custom PCs Australia",
     description:
       "Australian computer hardware, compatibility-checked Custom PC Builder, 6-point Sydney workshop QC, and corporate B2B procurement in AUD incl. 10% GST.",
     alternates: {

@@ -31,7 +31,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
   const questions = rows.map((q: any) => ({
     id: q.id,
     product_id: q.product_id,
-    author_name: q.author_name || "CoreWave Customer",
+    author_name: q.author_name || "VOLTRA Customer",
     question: q.question,
     answer: q.answer ?? null,
     answered_by: q.answered_by ?? null,

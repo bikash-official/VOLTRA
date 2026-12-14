@@ -30,7 +30,7 @@ const PCBuilderTemplate = dynamicImport(
 export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
-  title: "Custom PC Builder | CoreWave Commerce Australia",
+  title: "Custom PC Builder | VOLTRA Australia",
   description:
     "Configure your custom desktop PC with live compatibility checking for CPU sockets, DDR4/DDR5 RAM, GPU chassis clearance, cooling, and PSU wattage headroom.",
 }
@@ -170,23 +170,23 @@ export default async function PCBuilderPage(props: {
       />
       <div className="content-container flex flex-col gap-6">
         {/* Server-rendered Page Intro Banner for instant FCP/LCP on mobile */}
-        <div className="rounded-card border border-border-subtle bg-gradient-to-r from-corewave-navy via-corewave-graphite to-corewave-slate p-6 text-white shadow-card-rest">
+        <div className="rounded-card border border-border-subtle bg-gradient-to-r from-voltra-black via-voltra-dark to-voltra-elevated p-6 text-white shadow-card-rest">
           <div className="flex flex-col small:flex-row small:items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-corewave-cyan font-semibold">
-                CoreWave Custom PC Configurator
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-voltra-cyan font-semibold">
+                VOLTRA Custom PC Configurator
               </p>
               <h1 className="text-2xl small:text-3xl font-bold mt-1">
                 Build Your Custom PC
               </h1>
               <p className="text-sm text-slate-300 mt-1.5 max-w-2xl">
-                Select components step by step against live local CoreWave
+                Select components step by step against live local VOLTRA
                 inventory. Real-time rules verify socket, RAM generation,
                 chassis clearance, and 20% PSU wattage headroom.
               </p>
             </div>
             <div className="flex items-center gap-2 shrink-0 text-xs font-mono text-slate-300">
-              <span className="h-2 w-2 rounded-full bg-corewave-cyan" />
+              <span className="h-2 w-2 rounded-full bg-voltra-cyan" />
               <span>
                 AU Catalogue · {(region?.currency_code ?? "aud").toUpperCase()}
               </span>

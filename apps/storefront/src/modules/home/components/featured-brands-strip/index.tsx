@@ -12,7 +12,7 @@ function BrandTextTileFallback({ brand }: { brand: BrandSummary }) {
       data-testid="brand-text-tile"
       className="flex h-full w-full flex-col items-center justify-center rounded-control bg-white px-2.5 py-2 text-center"
     >
-      <span className="font-mono text-xs font-bold tracking-tight text-corewave-graphite line-clamp-2">
+      <span className="font-mono text-xs font-bold tracking-tight text-voltra-dark line-clamp-2">
         {brand.name}
       </span>
       <span className="mt-1 font-mono text-[10px] text-text-muted tabular-nums">
@@ -25,7 +25,7 @@ function BrandTextTileFallback({ brand }: { brand: BrandSummary }) {
 export default function FeaturedBrandsStrip({
   brands,
   title = "Featured Brand Store",
-  subtitle = "Genuine hardware ranges curated in CoreWave Brand Manager",
+  subtitle = "Genuine hardware ranges curated in VOLTRA Brand Manager",
 }: {
   brands: BrandSummary[]
   title?: string
@@ -46,7 +46,7 @@ export default function FeaturedBrandsStrip({
           <div>
             <h2
               id="featured-brands-heading"
-              className="text-xl small:text-2xl font-bold text-corewave-graphite"
+              className="text-xl small:text-2xl font-bold text-voltra-dark"
             >
               {title}
             </h2>
@@ -56,7 +56,7 @@ export default function FeaturedBrandsStrip({
           </div>
           <LocalizedClientLink
             href="/brands"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-corewave-blue hover:text-corewave-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-voltra-cyan-text hover:text-voltra-cyan-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
           >
             <span>View All</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -71,7 +71,7 @@ export default function FeaturedBrandsStrip({
                 key={brand.handle}
                 href={`/brands/${brand.handle}`}
                 data-testid="featured-brand-tile"
-                className="group snap-start shrink-0 w-[164px] h-[86px] rounded-card border border-border-subtle bg-white p-2 shadow-card-rest hover:-translate-y-0.5 hover:border-corewave-cyan hover:ring-2 hover:ring-corewave-cyan/30 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                className="group snap-start shrink-0 w-[164px] h-[86px] rounded-card border border-border-subtle bg-white p-2 shadow-card-rest hover:-translate-y-0.5 hover:border-voltra-cyan hover:ring-2 hover:ring-voltra-cyan/30 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
               >
                 {logoUrl ? (
                   <div className="relative flex h-full w-full items-center justify-center">

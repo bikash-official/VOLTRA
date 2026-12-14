@@ -1,9 +1,9 @@
 import { Button, Section, Text } from "@react-email/components";
 import * as React from "react";
 import {
-  COREWAVE_EMAIL_COLORS,
-  CoreWaveEmailLayout,
-} from "./corewave-email-layout";
+  VOLTRA_EMAIL_COLORS,
+  VoltraEmailLayout,
+} from "./voltra-email-layout";
 
 export interface ShippingNoticeEmailProps {
   customerName: string;
@@ -24,13 +24,13 @@ export function ShippingNoticeEmail({
   trackingNumber,
   trackingUrl,
   estimatedDeliveryWindow,
-  dispatchWarehouse = "CoreWave Sydney Hub (Lidcombe NSW)",
+  dispatchWarehouse = "VOLTRA Sydney Hub (Lidcombe NSW)",
   destinationPostcode,
   orderUrl,
 }: ShippingNoticeEmailProps) {
   return (
-    <CoreWaveEmailLayout
-      preview={`CoreWave order #${orderNumber} dispatched via ${carrierName} — Tracking ${trackingNumber}`}
+    <VoltraEmailLayout
+      preview={`VOLTRA order #${orderNumber} dispatched via ${carrierName} — Tracking ${trackingNumber}`}
       eyebrow={`Dispatched · Order #${orderNumber}`}
       heading={`Your hardware is on its way, ${customerName}.`}
     >
@@ -39,7 +39,7 @@ export function ShippingNoticeEmail({
           margin: "0 0 16px 0",
           fontSize: "14px",
           lineHeight: "22px",
-          color: COREWAVE_EMAIL_COLORS.textSecondary,
+          color: VOLTRA_EMAIL_COLORS.textSecondary,
         }}
       >
         Your order has left <strong>{dispatchWarehouse}</strong> and been handed
@@ -49,8 +49,8 @@ export function ShippingNoticeEmail({
 
       <Section
         style={{
-          backgroundColor: COREWAVE_EMAIL_COLORS.subtleBg,
-          border: `1px solid ${COREWAVE_EMAIL_COLORS.border}`,
+          backgroundColor: VOLTRA_EMAIL_COLORS.subtleBg,
+          border: `1px solid ${VOLTRA_EMAIL_COLORS.border}`,
           borderRadius: "8px",
           padding: "16px",
           marginBottom: "20px",
@@ -63,7 +63,7 @@ export function ShippingNoticeEmail({
             fontWeight: 700,
             textTransform: "uppercase",
             letterSpacing: "0.12em",
-            color: COREWAVE_EMAIL_COLORS.textMuted,
+            color: VOLTRA_EMAIL_COLORS.textMuted,
           }}
         >
           Consignment / Tracking Reference
@@ -74,7 +74,7 @@ export function ShippingNoticeEmail({
             fontSize: "16px",
             fontWeight: 700,
             fontFamily: "monospace",
-            color: COREWAVE_EMAIL_COLORS.graphite,
+            color: VOLTRA_EMAIL_COLORS.graphite,
           }}
         >
           {trackingNumber}
@@ -83,7 +83,7 @@ export function ShippingNoticeEmail({
           style={{
             margin: 0,
             fontSize: "13px",
-            color: COREWAVE_EMAIL_COLORS.textSecondary,
+            color: VOLTRA_EMAIL_COLORS.textSecondary,
           }}
         >
           <strong>Estimated AU Delivery:</strong> {estimatedDeliveryWindow}
@@ -94,7 +94,7 @@ export function ShippingNoticeEmail({
         <Button
           href={trackingUrl}
           style={{
-            backgroundColor: COREWAVE_EMAIL_COLORS.blue,
+            backgroundColor: VOLTRA_EMAIL_COLORS.blue,
             color: "#FFFFFF",
             fontSize: "13px",
             fontWeight: 700,
@@ -110,7 +110,7 @@ export function ShippingNoticeEmail({
         <Button
           href={orderUrl}
           style={{
-            backgroundColor: COREWAVE_EMAIL_COLORS.navy,
+            backgroundColor: VOLTRA_EMAIL_COLORS.navy,
             color: "#FFFFFF",
             fontSize: "13px",
             fontWeight: 700,
@@ -123,6 +123,6 @@ export function ShippingNoticeEmail({
           View Order Details
         </Button>
       </Section>
-    </CoreWaveEmailLayout>
+    </VoltraEmailLayout>
   );
 }

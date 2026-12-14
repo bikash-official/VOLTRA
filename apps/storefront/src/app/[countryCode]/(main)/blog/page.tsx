@@ -8,9 +8,9 @@ import { Metadata } from "next"
 export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
-  title: "CoreWave Tech Blog & Hardware Insights | Australia",
+  title: "VOLTRA Tech Blog & Hardware Insights | Australia",
   description:
-    "Engineering articles, hardware compatibility benchmarks, and PC building guides from CoreWave Commerce Australia.",
+    "Engineering articles, hardware compatibility benchmarks, and PC building guides from VOLTRA Australia.",
 }
 
 export default async function BlogIndexPage() {
@@ -19,12 +19,12 @@ export default async function BlogIndexPage() {
   return (
     <PageTransition className="bg-surface-subtle min-h-[75vh] py-10 small:py-14">
       <div className="content-container flex flex-col gap-8 max-w-5xl">
-        <div className="rounded-card border border-corewave-cyan/40 bg-corewave-navy p-6 small:p-8 text-white">
-          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-corewave-cyan">
-            CoreWave Editorial Hub · Australia
+        <div className="rounded-card border border-voltra-cyan/40 bg-voltra-black p-6 small:p-8 text-white">
+          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-voltra-cyan">
+            VOLTRA Editorial Hub · Australia
           </span>
           <h1 className="mt-2 text-2xl small:text-3xl font-bold">
-            CoreWave Tech Blog
+            VOLTRA Tech Blog
           </h1>
           <p className="mt-2 text-sm text-slate-300 max-w-2xl">
             Engineering benchmarks, thermal analysis, and component deep dives
@@ -33,7 +33,7 @@ export default async function BlogIndexPage() {
           <div className="mt-4 flex flex-wrap gap-3">
             <LocalizedClientLink
               href="/guides"
-              className="inline-flex items-center gap-1.5 rounded-control bg-corewave-cyan px-4 py-2 text-xs font-bold text-corewave-graphite hover:bg-cyan-300 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-control bg-voltra-cyan px-4 py-2 text-xs font-bold text-voltra-dark hover:bg-cyan-300 transition-colors"
             >
               <span>Explore Buying Guides</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -52,7 +52,7 @@ export default async function BlogIndexPage() {
             className="rounded-card border border-border-subtle bg-surface-page p-10 text-center"
             data-testid="blog-empty-state"
           >
-            <h2 className="text-base font-bold text-corewave-graphite">
+            <h2 className="text-base font-bold text-voltra-dark">
               No articles published yet
             </h2>
             <p className="mt-1.5 text-xs text-text-secondary max-w-md mx-auto">
@@ -63,7 +63,7 @@ export default async function BlogIndexPage() {
             <div className="mt-4 flex justify-center gap-3">
               <LocalizedClientLink
                 href="/guides"
-                className="inline-flex items-center gap-1.5 rounded-control bg-corewave-blue px-4 py-2 text-xs font-semibold text-white hover:bg-corewave-blue-hover transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-control bg-voltra-cyan px-4 py-2 text-xs font-semibold text-voltra-black hover:bg-voltra-cyan-hover transition-colors"
               >
                 <span>View Buying Guides</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -79,7 +79,7 @@ export default async function BlogIndexPage() {
               <article
                 key={post.id}
                 data-testid={`blog-card-${post.slug}`}
-                className="rounded-card border border-border-subtle bg-surface-page overflow-hidden flex flex-col justify-between hover:border-corewave-cyan transition-colors"
+                className="rounded-card border border-border-subtle bg-surface-page overflow-hidden flex flex-col justify-between hover:border-voltra-cyan transition-colors"
               >
                 <div>
                   {post.hero_image_url && (
@@ -94,16 +94,16 @@ export default async function BlogIndexPage() {
                     </div>
                   )}
                   <div className="p-6">
-                    <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-corewave-blue font-semibold">
+                    <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-voltra-cyan-text font-semibold">
                       <span>{post.category_label || "Hardware"}</span>
                       <span className="text-text-muted">
                         {post.read_time || "3 min read"}
                       </span>
                     </div>
-                    <h2 className="mt-2 text-lg font-bold text-corewave-graphite">
+                    <h2 className="mt-2 text-lg font-bold text-voltra-dark">
                       <LocalizedClientLink
                         href={`/blog/${post.slug}`}
-                        className="hover:text-corewave-blue transition-colors"
+                        className="hover:text-voltra-cyan-text transition-colors"
                       >
                         {post.title}
                       </LocalizedClientLink>
@@ -118,7 +118,7 @@ export default async function BlogIndexPage() {
                 <div className="px-6 pb-5">
                   <LocalizedClientLink
                     href={`/blog/${post.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-corewave-blue hover:text-corewave-blue-hover"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-voltra-cyan-text hover:text-voltra-cyan-hover"
                   >
                     <span>Read article</span>
                     <ArrowRight className="w-3.5 h-3.5" />

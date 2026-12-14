@@ -1,6 +1,6 @@
-# CoreWave Commerce — Operations & Admin Reference
+# VOLTRA — Operations & Admin Reference
 
-This guide documents all active CoreWave Commerce operational modules, the 12-role RBAC governance matrix, the immutable audit ledger (`corewave_audit`), administrative interfaces, and local development credentials.
+This guide documents all active VOLTRA operational modules, the 12-role RBAC governance matrix, the immutable audit ledger (`voltra_audit`), administrative interfaces, and local development credentials.
 
 ---
 
@@ -10,19 +10,19 @@ All local accounts are seeded idempotently by `apps/backend/src/migration-script
 
 | Scope | Portal URL | Email / Identifier | Password | Role / Account Type |
 | --- | --- | --- | --- | --- |
-| **1. Operations Admin Console (Full)** | `http://localhost:9000/app` | `admin@corewave.com.au` | `CoreWaveAdmin123!` | Staff User (`super_admin`): unrestricted access across all admin, finance, roles, audit, merchandising, and workshop portals |
-| **2. Merchandising Studio Staff** | `http://localhost:9000/app/merchandising` | `merch@corewave.com.au` | `CoreWaveMerch123!` | Staff User (`merchandiser`): access to `/app/merchandising` & `/admin/merchandising/*`; blocked (`403`) on finance, inventory, roles, and audit |
-| **3. Workshop Assembly & QC Dashboard** | `http://localhost:8000/admin/assembly` | `tech@corewave.com.au` | `CoreWaveTech123!` | Staff User (`fulfillment_technician`): access to `/admin/assembly` & inventory; blocked (`403`) on quotes, finance, and roles |
-| **4. Supplier Manager Staff** | `http://localhost:9000/app/suppliers` | `supplier@corewave.com.au` | `CoreWaveSup123!` | Staff User (`supplier_manager`): access to `/app/suppliers` & `/admin/suppliers*`; blocked (`403`) on `/admin/finance*` |
-| **5. Purchasing Manager Staff** | `http://localhost:9000/app/purchase-orders` | `purchasing@corewave.com.au` | `CoreWavePurch123!` | Staff User (`purchasing_manager`): creates/receives POs & goods receipts (`inventory` increment) |
-| **6. Inventory Manager Staff** | `http://localhost:9000/app/inventory-ops` | `inventory@corewave.com.au` | `CoreWaveInv123!` | Staff User (`inventory_manager`): multi-warehouse stock, reservations, warehouses, and dispatch rules |
-| **7. Finance Manager Staff** | `http://localhost:9000/app/finance` | `finance@corewave.com.au` | `CoreWaveFinance123!` | Staff User (`finance_manager`): Finance/GST ledger, Refunds, Invoices, B2B approvals/quotes, read-only `/app/audit` |
-| **8. Support Agent Staff** | `http://localhost:9000/app/rmas` | `support@corewave.com.au` | `CoreWaveSupport123!` | Staff User (`support_agent`): `/app/rmas`, `/app/support`, orders & customers; blocked (`403`) on `/app/finance*` |
-| **9. Marketing Manager Staff** | `http://localhost:9000/app/content` | `marketing@corewave.com.au` | `CoreWaveMarketing123!` | Staff User (`marketing_manager`): `/app/content`, `/app/coupons`, `/app/newsletter`, `/app/brands`, `/app/prebuilts`, `/app/comparison`; blocked (`403`) on `/app/reports` |
-| **10. QC Manager Staff** | `http://localhost:8000/admin/assembly` | `qc@corewave.com.au` | `CoreWaveQc123!` | Staff User (`qc_manager`): `/admin/assembly`, `/app/assembly`, `/app/rmas`, `/app/inventory-ops`; blocked (`403`) on finance, quotes, and roles |
-| **11. Sales Manager Staff** | `http://localhost:9000/app/quotes` | `sales@corewave.com.au` | `CoreWaveSales123!` | Staff User (`sales_manager`): `/app/quotes`, `/app/approvals`, `/app/companies`, orders, customers, and `/app/reports` (revenue only, margin hidden) |
-| **12. Catalogue Manager Staff** | `http://localhost:9000/app/products` | `catalogue@corewave.com.au` | `CoreWaveCatalogue123!` | Staff User (`catalogue_manager`): products, categories, collections, `/app/brands`, `/app/prebuilts`, `/app/comparison`, `/app/reviews` |
-| **13. B2B Corporate Storefront Portal** | `http://localhost:8000/au/account` | `buyer@corewave.com.au` | `CoreWaveBuyer123!` | Storefront Customer (`Alex Chen`, NOT staff; `company_admin` under **CoreWave Partner IT Pty Ltd**) |
+| **1. Operations Admin Console (Full)** | `http://localhost:9000/app` | `admin@voltra.com.au` | `VoltraAdmin123!` | Staff User (`super_admin`): unrestricted access across all admin, finance, roles, audit, merchandising, and workshop portals |
+| **2. Merchandising Studio Staff** | `http://localhost:9000/app/merchandising` | `merch@voltra.com.au` | `VOLTRAMerch123!` | Staff User (`merchandiser`): access to `/app/merchandising` & `/admin/merchandising/*`; blocked (`403`) on finance, inventory, roles, and audit |
+| **3. Workshop Assembly & QC Dashboard** | `http://localhost:8000/admin/assembly` | `tech@voltra.com.au` | `VOLTRATech123!` | Staff User (`fulfillment_technician`): access to `/admin/assembly` & inventory; blocked (`403`) on quotes, finance, and roles |
+| **4. Supplier Manager Staff** | `http://localhost:9000/app/suppliers` | `supplier@voltra.com.au` | `VOLTRASup123!` | Staff User (`supplier_manager`): access to `/app/suppliers` & `/admin/suppliers*`; blocked (`403`) on `/admin/finance*` |
+| **5. Purchasing Manager Staff** | `http://localhost:9000/app/purchase-orders` | `purchasing@voltra.com.au` | `VOLTRAPurch123!` | Staff User (`purchasing_manager`): creates/receives POs & goods receipts (`inventory` increment) |
+| **6. Inventory Manager Staff** | `http://localhost:9000/app/inventory-ops` | `inventory@voltra.com.au` | `VOLTRAInv123!` | Staff User (`inventory_manager`): multi-warehouse stock, reservations, warehouses, and dispatch rules |
+| **7. Finance Manager Staff** | `http://localhost:9000/app/finance` | `finance@voltra.com.au` | `VOLTRAFinance123!` | Staff User (`finance_manager`): Finance/GST ledger, Refunds, Invoices, B2B approvals/quotes, read-only `/app/audit` |
+| **8. Support Agent Staff** | `http://localhost:9000/app/rmas` | `support@voltra.com.au` | `VOLTRASupport123!` | Staff User (`support_agent`): `/app/rmas`, `/app/support`, orders & customers; blocked (`403`) on `/app/finance*` |
+| **9. Marketing Manager Staff** | `http://localhost:9000/app/content` | `marketing@voltra.com.au` | `VOLTRAMarketing123!` | Staff User (`marketing_manager`): `/app/content`, `/app/coupons`, `/app/newsletter`, `/app/brands`, `/app/prebuilts`, `/app/comparison`; blocked (`403`) on `/app/reports` |
+| **10. QC Manager Staff** | `http://localhost:8000/admin/assembly` | `qc@voltra.com.au` | `VOLTRAQc123!` | Staff User (`qc_manager`): `/admin/assembly`, `/app/assembly`, `/app/rmas`, `/app/inventory-ops`; blocked (`403`) on finance, quotes, and roles |
+| **11. Sales Manager Staff** | `http://localhost:9000/app/quotes` | `sales@voltra.com.au` | `VOLTRASales123!` | Staff User (`sales_manager`): `/app/quotes`, `/app/approvals`, `/app/companies`, orders, customers, and `/app/reports` (revenue only, margin hidden) |
+| **12. Catalogue Manager Staff** | `http://localhost:9000/app/products` | `catalogue@voltra.com.au` | `VOLTRACatalogue123!` | Staff User (`catalogue_manager`): products, categories, collections, `/app/brands`, `/app/prebuilts`, `/app/comparison`, `/app/reviews` |
+| **13. B2B Corporate Storefront Portal** | `http://localhost:8000/au/account` | `buyer@voltra.com.au` | `VoltraBuyer123!` | Storefront Customer (`Alex Chen`, NOT staff; `company_admin` under **VOLTRA Partner IT Pty Ltd**) |
 
 ---
 
@@ -47,14 +47,14 @@ Every admin endpoint is protected via `authenticateAndAuthorizeRoles(...)` / `au
 
 ---
 
-## 3. Immutable Audit Log (`corewave_audit` / `audit_entry`)
+## 3. Immutable Audit Log (`voltra_audit` / `audit_entry`)
 
-Registered as `AUDIT_MODULE = "corewave_audit"` (`apps/backend/src/modules/audit/`).
+Registered as `AUDIT_MODULE = "voltra_audit"` (`apps/backend/src/modules/audit/`).
 
 - **Table Schema (`audit_entry`)**: `id` (`aud_*`), `actor_id`, `actor_email`, `actor_role`, `action`, `resource_type`, `resource_id`, `before` (`jsonb`), `after` (`jsonb`), `ip`, `user_agent`, `request_id`, `created_at`, `updated_at`, `deleted_at`.
 - **Indexes**: `(actor_id, created_at)`, `(resource_type, resource_id)`, `(action)`, and unique partial index on `(request_id) WHERE request_id IS NOT NULL AND deleted_at IS NULL`.
 - **Service Contract**: `AuditModuleService` exposes only `record(input)` (idempotent per `request_id`) and read queries; `updateAuditEntries`, `deleteAuditEntries`, `softDeleteAuditEntries`, and `restoreAuditEntries` throw `MedusaError.Types.NOT_ALLOWED`.
-- **DB-Level Immutability**: `Migration20261213095600.ts` installs `corewave_prevent_audit_mutation()` and row-level trigger `trg_audit_entry_immutable` (`BEFORE UPDATE OR DELETE`), and `Migration20261213103000.ts` installs statement-level trigger `trg_audit_entry_no_truncate` (`BEFORE TRUNCATE`). Any `UPDATE`, `DELETE`, or `TRUNCATE` raises a PostgreSQL exception.
+- **DB-Level Immutability**: `Migration20261213095600.ts` installs `voltra_prevent_audit_mutation()` and row-level trigger `trg_audit_entry_immutable` (`BEFORE UPDATE OR DELETE`), and `Migration20261213103000.ts` installs statement-level trigger `trg_audit_entry_no_truncate` (`BEFORE TRUNCATE`). Any `UPDATE`, `DELETE`, or `TRUNCATE` raises a PostgreSQL exception.
 - **Two-Layer Population & Single-Source `request_id` Rule**:
   - **Layer B (`apps/backend/src/api/middlewares/admin-audit.ts`)** owns all HTTP-triggered mutations under `/admin/*` (capturing `before`/`after` snapshots, actor, role, IP, UA, and `request_id`), registering short-lived correlation IDs across `product`, `product_variant`, `inventory_item`, and target entities.
   - **Layer A (`apps/backend/src/subscribers/audit-domain-events.ts`)** owns non-HTTP domain events (`order.placed`, scheduled jobs, webhooks, direct workflows) and carries `request_id` across queued workflows; when an HTTP-correlated `request_id` matches, `AuditModuleService.record()` deduplicates cleanly to a single row.
@@ -73,7 +73,7 @@ Registered as `AUDIT_MODULE = "corewave_audit"` (`apps/backend/src/modules/audit
 | **Review** (`review`) | `REVIEW_MODULE` | `product_review` | Moderation-gated product reviews (`pending` -> `approved` / `rejected`) linked to `ProductModule`, with `order_id` Verified Purchase detection |
 | **Wishlist** (`wishlist`) | `WISHLIST_MODULE` | `customer_wishlist` | Server-synced per-customer product ID wishlist linked to `CustomerModule` with merge-on-login support |
 | **Merchandising** (`merchandising`) | `MERCHANDISING_MODULE` | `merchandising_campaign`, `merchandising_homepage_section`, `merchandising_bundle`, `merchandising_bundle_item`, `merchandising_condition_grading`, `merchandising_announcement_slide` | Admin-managed homepage section ordering & toggles, hero slides, rotating announcements, timed Flash/Combo campaigns synced with Medusa Promotions, bundles, and Open Box/Refurbished variant grading |
-| **Audit** (`corewave_audit`) | `AUDIT_MODULE` | `audit_entry` | Append-only, DB-trigger-locked (`UPDATE`/`DELETE`/`TRUNCATE` blocked) operational audit ledger |
+| **Audit** (`voltra_audit`) | `AUDIT_MODULE` | `audit_entry` | Append-only, DB-trigger-locked (`UPDATE`/`DELETE`/`TRUNCATE` blocked) operational audit ledger |
 | **Supplier** (`supplier`) | `SUPPLIER_MODULE` | `supplier`, `supplier_product` | Supplier directory, SKU cost/availability/ETA mapping, CSV import/export, and clearly-labelled `dev_stub` feed adapter |
 | **Procurement** (`procurement`) | `PROCUREMENT_MODULE` | `purchase_order`, `purchase_order_line`, `goods_receipt` | PO lifecycle (`draft -> sent -> supplier_confirmed -> partially_received -> received -> closed`), assembly WO links, and goods receipts incrementing hub inventory |
 | **Inventory Ops** (`inventory_ops`) | `INVENTORY_OPS_MODULE` | `warehouse_rule`, `stock_reservation`, `variant_inventory_profile` | Multi-warehouse config (Sydney Hub + Melbourne Partner Hub), TTL cart/checkout reservations (expanding bundles & prebuilts), 8-state availability state machine, server Dispatch-ETA, and indexed condition/warranty columns |
@@ -90,7 +90,7 @@ Registered as `AUDIT_MODULE = "corewave_audit"` (`apps/backend/src/modules/audit
 
 ## 5. Admin Routes & UI Extensions
 
-### A. CoreWave Operations Admin (`http://localhost:9000/app`)
+### A. VOLTRA Operations Admin (`http://localhost:9000/app`)
 
 | Route | Source File | Role Access / Description |
 | --- | --- | --- |
@@ -118,7 +118,7 @@ Registered as `AUDIT_MODULE = "corewave_audit"` (`apps/backend/src/modules/audit
 | `/app/reviews` | `apps/backend/src/admin/routes/reviews/page.tsx` | `super_admin`, `catalogue_manager`, `support_agent`: Product reviews & Product Q&A moderation queue (`pending`, `approved`, `rejected`, staff answers) |
 | `/app/assembly` | `apps/backend/src/admin/routes/assembly/page.tsx` | `super_admin`, `fulfillment_technician`, `qc_manager`: Operations overview of Custom PC Assembly Work Orders |
 | `/app/quotes`, `/app/approvals`, `/app/companies` | `apps/backend/src/admin/routes/{quotes,approvals,companies}/` | `super_admin`, `sales_manager`, `finance_manager`: B2B quotes, cart/order approvals, and company controls |
-| Login & Shell Branding Widgets | `apps/backend/src/admin/widgets/` | CoreWave Commerce Graphite/Cyan visual identity and role-aware sidebar visibility |
+| Login & Shell Branding Widgets | `apps/backend/src/admin/widgets/` | VOLTRA Graphite/Cyan visual identity and role-aware sidebar visibility |
 
 ### B. Storefront Workshop & Internal APIs (`http://localhost:8000`)
 
@@ -126,7 +126,7 @@ Registered as `AUDIT_MODULE = "corewave_audit"` (`apps/backend/src/modules/audit
 | --- | --- | --- |
 | `/admin/assembly` | `apps/storefront/src/app/admin/assembly/page.tsx` | `verifyWorkshopSession()` (`super_admin`, `fulfillment_technician`, `qc_manager`) |
 | `POST /api/admin/auth/login` | `apps/storefront/src/app/api/admin/auth/login/route.ts` | Authenticates via backend `/auth/user/emailpass` + checks `extractAllowedRole()` |
-| `POST /api/admin/auth/logout` | `apps/storefront/src/app/api/admin/auth/logout/route.ts` | Clears `corewave_admin_jwt` HTTP-only cookie |
+| `POST /api/admin/auth/logout` | `apps/storefront/src/app/api/admin/auth/logout/route.ts` | Clears `voltra_admin_jwt` HTTP-only cookie |
 | `GET /api/admin/assembly` & `PATCH /api/admin/assembly/[id]` | `apps/storefront/src/app/api/admin/assembly/` | Forwards technician auth to backend `/admin/assembly` endpoints |
 
 ---

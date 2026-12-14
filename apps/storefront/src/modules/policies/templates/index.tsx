@@ -10,7 +10,7 @@ export const formatShippingRate = (rate: number, currencyCode: string) =>
 
 export const PolicyPage = ({
   title,
-  eyebrow = "CoreWave Commerce Australia · Store Policy",
+  eyebrow = "VOLTRA Australia · Store Policy",
   children,
 }: {
   title: string
@@ -19,8 +19,8 @@ export const PolicyPage = ({
 }) => (
   <PageTransition className="bg-surface-subtle min-h-[65vh] py-10 small:py-14">
     <div className="content-container max-w-4xl" data-testid="policy-page">
-      <div className="rounded-card border border-border-subtle bg-corewave-navy text-white p-6 small:p-8 mb-6 shadow-sm">
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-corewave-cyan font-semibold mb-2">
+      <div className="rounded-card border border-border-subtle bg-voltra-black text-white p-6 small:p-8 mb-6 shadow-sm">
+        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-voltra-cyan font-semibold mb-2">
           {eyebrow}
         </p>
         <h1 className="text-2xl small:text-3xl font-bold tracking-tight">
@@ -39,7 +39,7 @@ export const PolicyPage = ({
         <div className="mt-8 pt-6 border-t border-border-subtle flex flex-wrap gap-3 text-xs font-semibold">
           <LocalizedClientLink
             href="/shipping"
-            className="text-corewave-blue hover:text-corewave-blue-hover"
+            className="text-voltra-cyan-text hover:text-voltra-cyan-hover"
           >
             Shipping &amp; Dispatch
           </LocalizedClientLink>
@@ -48,7 +48,7 @@ export const PolicyPage = ({
           </span>
           <LocalizedClientLink
             href="/warranty"
-            className="text-corewave-blue hover:text-corewave-blue-hover"
+            className="text-voltra-cyan-text hover:text-voltra-cyan-hover"
           >
             Warranty &amp; ACL
           </LocalizedClientLink>
@@ -57,7 +57,7 @@ export const PolicyPage = ({
           </span>
           <LocalizedClientLink
             href="/returns"
-            className="text-corewave-blue hover:text-corewave-blue-hover"
+            className="text-voltra-cyan-text hover:text-voltra-cyan-hover"
           >
             Returns Policy
           </LocalizedClientLink>
@@ -66,7 +66,7 @@ export const PolicyPage = ({
           </span>
           <LocalizedClientLink
             href="/contact"
-            className="text-corewave-blue hover:text-corewave-blue-hover"
+            className="text-voltra-cyan-text hover:text-voltra-cyan-hover"
           >
             Contact Support
           </LocalizedClientLink>
@@ -78,7 +78,7 @@ export const PolicyPage = ({
 
 export const PoliciesUnavailable = () => (
   <p className="text-text-secondary">
-    Regional policy details for this market are configured in the CoreWave
+    Regional policy details for this market are configured in the VOLTRA
     administration backend and will appear here once published.
   </p>
 )
@@ -95,7 +95,7 @@ export const ShippingSummary = ({
       <dt className="text-xs font-medium text-text-muted uppercase tracking-wide">
         Standard Rate
       </dt>
-      <dd className="text-base font-bold text-corewave-graphite tabular-nums">
+      <dd className="text-base font-bold text-voltra-dark tabular-nums">
         {formatShippingRate(policies.shippingRate, currencyCode)}
       </dd>
     </div>
@@ -103,7 +103,7 @@ export const ShippingSummary = ({
       <dt className="text-xs font-medium text-text-muted uppercase tracking-wide">
         Warehouse Processing
       </dt>
-      <dd className="text-base font-bold text-corewave-graphite tabular-nums">
+      <dd className="text-base font-bold text-voltra-dark tabular-nums">
         {formatDayRange(policies.handlingDays)} business days
       </dd>
     </div>
@@ -111,7 +111,7 @@ export const ShippingSummary = ({
       <dt className="text-xs font-medium text-text-muted uppercase tracking-wide">
         Transit Window
       </dt>
-      <dd className="text-base font-bold text-corewave-graphite tabular-nums">
+      <dd className="text-base font-bold text-voltra-dark tabular-nums">
         {formatDayRange(policies.transitDays)} business days
       </dd>
     </div>
@@ -120,14 +120,14 @@ export const ShippingSummary = ({
 
 export const PlaceholderNotice = () => (
   <div
-    className="rounded-control border border-amber-500/40 bg-status-supplier-bg px-4 py-3 text-xs text-corewave-graphite"
+    className="rounded-control border border-amber-500/40 bg-status-supplier-bg px-4 py-3 text-xs text-voltra-dark"
     data-testid="policy-placeholder"
   >
     <p className="font-mono font-bold uppercase tracking-wider text-status-supplier mb-1">
       REVIEW WITH AUSTRALIAN LEGAL BEFORE GO-LIVE
     </p>
     <p>
-      CoreWave Commerce operates this storefront in localhost sandbox mode.
+      VOLTRA operates this storefront in localhost sandbox mode.
       Confirm final ABN, Australian Consumer Law (ACL) warranty wording,
       privacy disclosures, and Greater Sydney dispatch terms with qualified
       Australian legal counsel prior to public cutover.

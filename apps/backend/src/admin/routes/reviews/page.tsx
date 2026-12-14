@@ -158,7 +158,7 @@ const ReviewsAdminPage = () => {
               className="font-mono text-[11px] uppercase tracking-[0.16em] font-semibold mb-1"
               style={{ color: "#22D3EE" }}
             >
-              CoreWave Trust &amp; Moderation
+              VOLTRA Trust &amp; Moderation
             </p>
             <Heading className="font-sans font-bold text-white h1-core">
               Customer Reviews &amp; Product Q&amp;A
@@ -326,7 +326,7 @@ const ReviewsAdminPage = () => {
                 <Table.Row>
                   <Table.HeaderCell>Product</Table.HeaderCell>
                   <Table.HeaderCell>Customer Question</Table.HeaderCell>
-                  <Table.HeaderCell>CoreWave Staff Answer</Table.HeaderCell>
+                  <Table.HeaderCell>VOLTRA Staff Answer</Table.HeaderCell>
                   <Table.HeaderCell>Status</Table.HeaderCell>
                   <Table.HeaderCell className="text-right">
                     Actions

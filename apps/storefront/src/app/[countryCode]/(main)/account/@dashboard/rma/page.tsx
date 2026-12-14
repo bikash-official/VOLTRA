@@ -4,8 +4,8 @@ import RmaPortalClient from "@/modules/account/components/rma-portal"
 import { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Returns & RMAs | CoreWave Commerce",
-  description: "Submit returns, repairs, and warranty claims for your CoreWave Commerce orders.",
+  title: "Returns & RMAs | VOLTRA",
+  description: "Submit returns, repairs, and warranty claims for your VOLTRA orders.",
 }
 
 export default async function CustomerRmaPage() {

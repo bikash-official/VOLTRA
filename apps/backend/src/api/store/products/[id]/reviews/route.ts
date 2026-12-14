@@ -33,7 +33,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
     product_id: r.product_id,
     customer_id: r.customer_id ?? null,
     order_id: r.order_id ?? null,
-    author_name: r.author_name || "CoreWave Customer",
+    author_name: r.author_name || "VOLTRA Customer",
     rating: Number(r.rating),
     title: r.title,
     body: r.body,

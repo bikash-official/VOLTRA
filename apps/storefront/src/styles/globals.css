@@ -4,20 +4,38 @@
 
 @layer base {
   :root {
-    --cw-graphite: #111827;
-    --cw-navy: #0f172a;
-    --cw-slate: #1e293b;
-    --cw-cyan: #06b6d4;
-    --cw-cyan-hover: #0e7490;
-    --cw-cyan-soft: #ecfeff;
-    --cw-blue: #2563eb;
-    --cw-blue-hover: #1d4ed8;
-    --cw-blue-soft: #eff6ff;
-    --cw-bg-page: #ffffff;
-    --cw-bg-subtle: #f9fafb;
-    --cw-bg-muted: #f3f4f6;
-    --cw-border-subtle: #e5e7eb;
-    --cw-border-strong: #d1d5db;
+    /* VOLTRA Design System Tokens (hex + RGB channels for Tailwind opacity modifiers) */
+    --vt-black: #000000;
+    --vt-black-rgb: 0 0 0;
+    --vt-near-black: #0a0a0a;
+    --vt-near-black-rgb: 10 10 10;
+    --vt-elevated: #121212;
+    --vt-elevated-rgb: 18 18 18;
+    --vt-card-dark: #111416;
+    --vt-card-dark-rgb: 17 20 22;
+    --vt-text-dark: #ffffff;
+    --vt-muted-dark: #9ca3af;
+    --vt-muted-dark-rgb: 156 163 175;
+    --vt-cyan: #00e5ff;
+    --vt-cyan-rgb: 0 229 255;
+    --vt-cyan-hover: #33e8ff;
+    --vt-cyan-hover-rgb: 51 232 255;
+    --vt-cyan-soft-dark: #002b30;
+    --vt-cyan-soft-dark-rgb: 0 43 48;
+    --vt-cyan-soft-light: #e6fbff;
+    --vt-cyan-soft-light-rgb: 230 251 255;
+    --vt-cyan-text: #00778a;
+    --vt-cyan-text-rgb: 0 119 138;
+    --vt-bg-page: #ffffff;
+    --vt-bg-page-rgb: 255 255 255;
+    --vt-bg-subtle: #f8fafc;
+    --vt-bg-subtle-rgb: 248 250 252;
+    --vt-bg-muted: #f1f5f9;
+    --vt-bg-muted-rgb: 241 245 249;
+    --vt-border-subtle: #e5e7eb;
+    --vt-border-subtle-rgb: 229 231 235;
+    --vt-border-strong: #d1d5db;
+    --vt-border-strong-rgb: 209 213 219;
   }
 
   html {
@@ -25,8 +43,8 @@
   }
 
   body {
-    background-color: var(--cw-bg-page);
-    color: var(--cw-graphite);
+    background-color: var(--vt-bg-page);
+    color: var(--vt-near-black);
   }
 }
 

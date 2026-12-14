@@ -134,7 +134,7 @@ export function isClickAndCollectPostcodeEligible(
   }
 
   const ranges = parsePostcodeRangesFromEnv(
-    process.env.COREWAVE_PICKUP_POSTCODES,
+    process.env.VOLTRA_PICKUP_POSTCODES,
     DEFAULT_SYDNEY_PICKUP_POSTCODE_RANGES
   );
 

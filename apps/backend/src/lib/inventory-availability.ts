@@ -37,7 +37,7 @@ import {
 
 const DEFAULT_RESERVATION_TTL_MINUTES = Math.max(
   1,
-  Number(process.env.COREWAVE_RESERVATION_TTL_MINUTES || 15)
+  Number(process.env.VOLTRA_RESERVATION_TTL_MINUTES || 15)
 );
 
 /**
@@ -71,7 +71,7 @@ export async function withVariantInventoryLocks<T>(
   return pg.transaction(async (trx: any) => {
     for (const vid of sortedIds) {
       await trx.raw("SELECT pg_advisory_xact_lock(hashtext(?))", [
-        `cw_inv:${vid}`,
+        `vt_inv:${vid}`,
       ]);
     }
     return fn();

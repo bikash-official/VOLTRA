@@ -1,4 +1,4 @@
-/* CoreWave Operations Admin shell branding (loaded via widget import, zero framework edits) */
+/* VOLTRA Operations Admin shell branding (loaded via widget import, zero framework edits) */
 
 /* Hide default built-in AvatarBox and default heading/subtitle block on /app/login */
 div[class*="max-w-[280px]"]:has(> div:first-child svg[class*="rounded-[10px]"]) > div:first-child,

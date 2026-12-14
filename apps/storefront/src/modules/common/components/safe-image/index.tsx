@@ -41,7 +41,7 @@ export default function SafeImage({
           <div
             role="img"
             aria-label={alt}
-            className="flex h-full w-full items-center justify-center bg-gradient-to-br from-corewave-navy to-corewave-slate text-xs font-mono text-corewave-cyan/80 p-3 text-center"
+            className="flex h-full w-full items-center justify-center bg-gradient-to-br from-voltra-black to-voltra-elevated text-xs font-mono text-voltra-cyan/80 p-3 text-center"
           >
             {alt}
           </div>

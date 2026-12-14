@@ -82,7 +82,7 @@ const VariantConditionGradingWidget = ({
     <Container className="divide-y p-0">
       <div className="flex items-center justify-between px-6 py-4">
         <div>
-          <Heading level="h2">CoreWave Condition Grading</Heading>
+          <Heading level="h2">VOLTRA Condition Grading</Heading>
           <Text size="small" className="text-ui-fg-subtle">
             Assign Open Box or Refurbished grade &amp; warranty coverage per
             variant.

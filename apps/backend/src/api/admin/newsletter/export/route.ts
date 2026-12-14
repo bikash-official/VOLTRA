@@ -14,7 +14,7 @@ export const GET = async (
   res.setHeader("Content-Type", "text/csv; charset=utf-8");
   res.setHeader(
     "Content-Disposition",
-    `attachment; filename="corewave-newsletter-subscribers-${new Date()
+    `attachment; filename="voltra-newsletter-subscribers-${new Date()
       .toISOString()
       .slice(0, 10)}.csv"`
   );

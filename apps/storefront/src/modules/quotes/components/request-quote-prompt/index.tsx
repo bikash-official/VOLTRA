@@ -17,14 +17,14 @@ export const RequestQuotePrompt = ({
       <Dialog.Content className="z-[100] fixed top-[50%] left-[50%] max-h-[85vh] w-[92vw] max-w-[460px] translate-x-[-50%] translate-y-[-50%] rounded-card border border-border-subtle bg-surface-page p-6 shadow-2xl focus:outline-none">
         <div className="flex items-start justify-between gap-3 border-b border-border-subtle pb-4 mb-4">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-control bg-corewave-cyan/15 text-corewave-cyan-hover">
+            <div className="flex h-9 w-9 items-center justify-center rounded-control bg-voltra-cyan/15 text-voltra-cyan-hover">
               <DocumentText className="w-5 h-5" />
             </div>
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-corewave-cyan-hover font-semibold">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-voltra-cyan-hover font-semibold">
                 B2B Corporate Purchasing
               </p>
-              <Dialog.Title className="text-lg font-bold text-corewave-graphite">
+              <Dialog.Title className="text-lg font-bold text-voltra-dark">
                 Sign in to Request a Quote
               </Dialog.Title>
             </div>
@@ -34,7 +34,7 @@ export const RequestQuotePrompt = ({
             <button
               type="button"
               aria-label="Close modal"
-              className="rounded-control p-1.5 text-text-muted hover:text-corewave-graphite hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+              className="rounded-control p-1.5 text-text-muted hover:text-voltra-dark hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
             >
               <XMark className="w-4 h-4" />
             </button>
@@ -45,7 +45,7 @@ export const RequestQuotePrompt = ({
           <li>
             <Dialog.Close asChild>
               <LocalizedClientLink
-                className="font-semibold text-corewave-blue hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
+                className="font-semibold text-voltra-cyan-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
                 href="/account"
               >
                 Log in
@@ -54,7 +54,7 @@ export const RequestQuotePrompt = ({
             {" or "}
             <Dialog.Close asChild>
               <LocalizedClientLink
-                className="font-semibold text-corewave-blue hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
+                className="font-semibold text-voltra-cyan-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
                 href="/account?view=register"
               >
                 register a business account
@@ -62,14 +62,14 @@ export const RequestQuotePrompt = ({
             </Dialog.Close>
           </li>
           <li>Keep your hardware items in your cart.</li>
-          <li>Click &quot;Request Quote&quot; to send directly to CoreWave Sales.</li>
+          <li>Click &quot;Request Quote&quot; to send directly to VOLTRA Sales.</li>
         </ol>
 
         <div className="mt-6 flex justify-end">
           <Dialog.Close asChild>
             <LocalizedClientLink
               href="/account"
-              className="h-10 px-5 rounded-control bg-corewave-blue hover:bg-corewave-blue-hover text-white text-sm font-semibold inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+              className="h-10 px-5 rounded-control bg-voltra-cyan hover:bg-voltra-cyan-hover text-voltra-black font-semibold text-sm font-semibold inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
             >
               Go to Account Sign-In
             </LocalizedClientLink>

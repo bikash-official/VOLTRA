@@ -75,7 +75,7 @@ export function createRateLimiter(options: RateLimiterOptions): RequestHandler {
 
     const ip = getClientIp(req);
     const actor = keyBy === "ip_user" ? getActorSegment(req) : "ip";
-    const key = `cw_rl:${name}:${ip}:${actor}`;
+    const key = `vt_rl:${name}:${ip}:${actor}`;
 
     let bucket = memoryBuckets.get(key);
     if (!bucket || bucket.resetAt <= now) {

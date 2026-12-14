@@ -146,14 +146,14 @@ const Payment = ({
           <Heading
             level="h2"
             className={clx(
-              "flex flex-row text-lg small:text-xl font-bold text-corewave-graphite gap-x-2.5 items-center",
+              "flex flex-row text-lg small:text-xl font-bold text-voltra-dark gap-x-2.5 items-center",
               {
                 "opacity-50 pointer-events-none select-none":
                   !isOpen && !paymentReady,
               }
             )}
           >
-            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-corewave-graphite text-white text-xs font-mono">
+            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-voltra-dark text-white text-xs font-mono">
               5
             </span>
             <span>Payment Method</span>
@@ -167,7 +167,7 @@ const Payment = ({
               <button
                 type="button"
                 onClick={handleEdit}
-                className="text-sm font-semibold text-corewave-blue hover:text-corewave-blue-hover rounded-control px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                className="text-sm font-semibold text-voltra-cyan-text hover:text-voltra-cyan-hover rounded-control px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
                 data-testid="edit-payment-button"
               >
                 Edit
@@ -320,7 +320,7 @@ const Payment = ({
                 !cardComplete) ||
               (!selectedPaymentMethod && !paidByGiftcard)
             }
-            className="h-10 px-6 rounded-control bg-corewave-blue hover:bg-corewave-blue-hover text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+            className="h-10 px-6 rounded-control bg-voltra-cyan hover:bg-voltra-cyan-hover text-voltra-black font-semibold font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
             data-testid="submit-payment-button"
           >
             {isLoading ? (

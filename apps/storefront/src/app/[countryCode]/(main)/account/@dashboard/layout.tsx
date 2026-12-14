@@ -12,7 +12,7 @@ export default async function AccountPageLayout({
   return (
     <div className="flex flex-col gap-4 bg-surface-subtle min-h-[75vh] pb-8">
       {customer && (
-        <div className="relative overflow-hidden bg-gradient-to-r from-corewave-navy via-corewave-graphite to-corewave-slate border-b border-white/10">
+        <div className="relative overflow-hidden bg-gradient-to-r from-voltra-black via-voltra-dark to-voltra-elevated border-b border-white/10">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 opacity-15"
@@ -26,8 +26,8 @@ export default async function AccountPageLayout({
             <div className="flex items-center gap-3">
               <LogoIcon className="w-9 h-9" />
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-corewave-cyan font-semibold">
-                  CoreWave Account &amp; Corporate Portal
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-voltra-cyan font-semibold">
+                  VOLTRA Account &amp; Corporate Portal
                 </p>
                 <h1 className="text-lg small:text-xl font-bold tracking-tight">
                   Welcome back, {customer.first_name || customer.email}
@@ -36,7 +36,7 @@ export default async function AccountPageLayout({
             </div>
             <div className="flex items-center gap-2 text-xs text-slate-300 font-mono">
               <span
-                className="h-2 w-2 rounded-full bg-corewave-cyan"
+                className="h-2 w-2 rounded-full bg-voltra-cyan"
                 aria-hidden="true"
               />
               <span>AU Region · B2B &amp; Retail Enabled</span>

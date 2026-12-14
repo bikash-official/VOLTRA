@@ -116,7 +116,7 @@ export const GET = async (
     res.setHeader("Content-Type", "text/csv; charset=utf-8");
     res.setHeader(
       "Content-Disposition",
-      'attachment; filename="corewave-audit-log.csv"'
+      'attachment; filename="voltra-audit-log.csv"'
     );
     res.status(200).send(csv);
     return;

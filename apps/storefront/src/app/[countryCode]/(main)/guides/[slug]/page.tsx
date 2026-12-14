@@ -17,10 +17,10 @@ export async function generateMetadata(props: {
     getSiteOrigin(),
   ])
   if (!guide || guide.type !== "guide") {
-    return { title: "Guide Not Found | CoreWave Commerce" }
+    return { title: "Guide Not Found | VOLTRA" }
   }
   return {
-    title: guide.seo?.title || `${guide.title} | CoreWave Commerce Australia`,
+    title: guide.seo?.title || `${guide.title} | VOLTRA Australia`,
     description: guide.seo?.description || guide.excerpt || guide.title,
     openGraph: {
       title: guide.seo?.title || guide.title,
@@ -51,7 +51,7 @@ export default async function BuyingGuideDetailPage(props: {
       <div className="content-container max-w-3xl flex flex-col gap-6">
         <LocalizedClientLink
           href="/guides"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-corewave-blue hover:text-corewave-blue-hover w-fit"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-voltra-cyan-text hover:text-voltra-cyan-hover w-fit"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Buying Guides</span>
@@ -59,10 +59,10 @@ export default async function BuyingGuideDetailPage(props: {
 
         <article className="rounded-card border border-border-subtle bg-surface-page p-7 small:p-10 flex flex-col gap-6">
           <div>
-            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-corewave-blue">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-voltra-cyan-text">
               {guide.category_label || "Hardware Buying Guide"}
             </span>
-            <h1 className="mt-2 text-2xl small:text-3xl font-bold text-corewave-graphite">
+            <h1 className="mt-2 text-2xl small:text-3xl font-bold text-voltra-dark">
               {guide.title}
             </h1>
             {guide.excerpt && (
@@ -81,7 +81,7 @@ export default async function BuyingGuideDetailPage(props: {
                 >
                   <CheckCircleSolid className="w-4 h-4 text-status-stock shrink-0 mt-0.5" />
                   <div>
-                    <h2 className="text-sm font-bold text-corewave-graphite">
+                    <h2 className="text-sm font-bold text-voltra-dark">
                       {item.label}
                     </h2>
                     <p className="mt-1 text-xs text-text-secondary leading-relaxed">
@@ -97,7 +97,7 @@ export default async function BuyingGuideDetailPage(props: {
             <div className="flex flex-col gap-3 border-t border-border-subtle pt-5">
               {bodyBlocks.map((block, idx) =>
                 block.startsWith("## ") ? (
-                  <h2 key={idx} className="text-base font-bold text-corewave-graphite">
+                  <h2 key={idx} className="text-base font-bold text-voltra-dark">
                     {block.replace(/^##\s+/, "")}
                   </h2>
                 ) : (
@@ -112,14 +112,14 @@ export default async function BuyingGuideDetailPage(props: {
           <div className="border-t border-border-subtle pt-5 flex flex-wrap items-center justify-between gap-3">
             <LocalizedClientLink
               href={guide.cta_href || "/store"}
-              className="inline-flex items-center gap-1.5 rounded-control bg-corewave-blue px-4 py-2 text-xs font-semibold text-white hover:bg-corewave-blue-hover transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-control bg-voltra-cyan px-4 py-2 text-xs font-semibold text-voltra-black hover:bg-voltra-cyan-hover transition-colors"
             >
               <span>Shop {guide.category_label || "Hardware"}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </LocalizedClientLink>
             <LocalizedClientLink
               href="/pc-builder"
-              className="text-xs font-semibold text-corewave-blue hover:text-corewave-blue-hover"
+              className="text-xs font-semibold text-voltra-cyan-text hover:text-voltra-cyan-hover"
             >
               Verify Compatibility in PC Builder
             </LocalizedClientLink>

@@ -113,7 +113,7 @@ export default function ProductQaTab({ productId }: { productId: string }) {
           className="rounded-control border border-border-subtle bg-surface-subtle p-6 text-center"
           data-testid="qa-empty-state"
         >
-          <p className="text-sm font-semibold text-corewave-graphite">
+          <p className="text-sm font-semibold text-voltra-dark">
             No answered questions yet — ask our Sydney hardware team
           </p>
           <p className="mt-1 text-xs text-text-secondary">
@@ -131,7 +131,7 @@ export default function ProductQaTab({ productId }: { productId: string }) {
             >
               <div>
                 <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-corewave-blue">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-voltra-cyan-text">
                     Question · {item.author_name}
                   </span>
                   {item.created_at && (
@@ -145,16 +145,16 @@ export default function ProductQaTab({ productId }: { productId: string }) {
                     </span>
                   )}
                 </div>
-                <p className="mt-1 text-sm font-semibold text-corewave-graphite">
+                <p className="mt-1 text-sm font-semibold text-voltra-dark">
                   {item.question}
                 </p>
               </div>
 
               {item.answer && (
-                <div className="rounded-control border border-corewave-cyan/30 bg-surface-subtle p-3">
+                <div className="rounded-control border border-voltra-cyan/30 bg-surface-subtle p-3">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="inline-flex items-center rounded-full bg-corewave-navy px-2 py-0.5 font-mono text-[10px] font-semibold text-corewave-cyan">
-                      CoreWave Staff Answer
+                    <span className="inline-flex items-center rounded-full bg-voltra-black px-2 py-0.5 font-mono text-[10px] font-semibold text-voltra-cyan">
+                      VOLTRA Staff Answer
                     </span>
                     {item.answered_by && (
                       <span className="text-[11px] text-neutral-500">
@@ -174,18 +174,18 @@ export default function ProductQaTab({ productId }: { productId: string }) {
 
       {/* Ask a Question Form */}
       <div className="rounded-control border border-border-subtle bg-surface-subtle p-5">
-        <h3 className="text-sm font-bold text-corewave-graphite">
+        <h3 className="text-sm font-bold text-voltra-dark">
           Ask a technical question
         </h3>
         {!customer ? (
           <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
             <p className="text-xs text-text-secondary">
-              Sign in with your CoreWave customer account to submit a product
+              Sign in with your VOLTRA customer account to submit a product
               question to our Sydney specialists.
             </p>
             <LocalizedClientLink
               href="/account"
-              className="inline-flex items-center rounded-control bg-corewave-blue px-4 py-2 text-xs font-semibold text-white hover:bg-corewave-blue-hover transition-colors"
+              className="inline-flex items-center rounded-control bg-voltra-cyan px-4 py-2 text-xs font-semibold text-voltra-black hover:bg-voltra-cyan-hover transition-colors"
             >
               Sign in to ask
             </LocalizedClientLink>
@@ -195,7 +195,7 @@ export default function ProductQaTab({ productId }: { productId: string }) {
             <div>
               <label
                 htmlFor="product-question-input"
-                className="block text-xs font-medium text-corewave-graphite mb-1"
+                className="block text-xs font-medium text-voltra-dark mb-1"
               >
                 Your question
               </label>
@@ -207,7 +207,7 @@ export default function ProductQaTab({ productId }: { productId: string }) {
                 rows={3}
                 maxLength={1000}
                 required
-                className="w-full rounded-control border border-border-subtle bg-white px-3 py-2 text-xs text-corewave-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                className="w-full rounded-control border border-border-subtle bg-white px-3 py-2 text-xs text-voltra-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
               />
             </div>
 
@@ -233,7 +233,7 @@ export default function ProductQaTab({ productId }: { productId: string }) {
                 type="submit"
                 disabled={submitting}
                 data-testid="submit-question-button"
-                className="inline-flex items-center gap-1.5 rounded-control bg-corewave-blue px-4 py-2 text-xs font-semibold text-white hover:bg-corewave-blue-hover disabled:opacity-60 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-control bg-voltra-cyan px-4 py-2 text-xs font-semibold text-voltra-black hover:bg-voltra-cyan-hover disabled:opacity-60 transition-colors"
               >
                 {submitting && <Spinner className="w-3.5 h-3.5 animate-spin" />}
                 <span>Submit question</span>

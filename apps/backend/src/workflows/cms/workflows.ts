@@ -105,7 +105,7 @@ const upsertContentPageStep = createStep(
       excerpt: input.excerpt?.trim() || null,
       body: input.body ?? "",
       hero_image_url: input.hero_image_url?.trim() || null,
-      author: input.author?.trim() || "CoreWave Editorial Team",
+      author: input.author?.trim() || "VOLTRA Editorial Team",
       category_label: input.category_label?.trim() || null,
       read_time: input.read_time?.trim() || estimateReadTimeLabel(input.body),
       status,

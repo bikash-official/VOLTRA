@@ -49,7 +49,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
       },
       {
         heading: "Optimise Airflow & Automatic Rule Checks",
-        body: "CoreWave's Custom PC Builder checks GPU length against chassis maximum clearance alongside motherboard socket, DDR4/DDR5 memory generation, and 20% PSU headroom before you place an order.",
+        body: "VOLTRA's Custom PC Builder checks GPU length against chassis maximum clearance alongside motherboard socket, DDR4/DDR5 memory generation, and 20% PSU headroom before you place an order.",
       },
     ],
   },
@@ -68,7 +68,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
       },
       {
         heading: "Workshop EXPO & XMP Validation",
-        body: "Use CoreWave's Compare Hardware view or PC Builder wizard to filter kits matched to your motherboard memory generation. Every workshop-assembled PC has its rated EXPO or XMP profile enabled and verified in BIOS prior to dispatch.",
+        body: "Use VOLTRA's Compare Hardware view or PC Builder wizard to filter kits matched to your motherboard memory generation. Every workshop-assembled PC has its rated EXPO or XMP profile enabled and verified in BIOS prior to dispatch.",
       },
     ],
   },
@@ -111,7 +111,7 @@ export const BUYING_GUIDES: BuyingGuideSummary[] = [
       },
       {
         label: "XMP & EXPO Verification",
-        detail: "CoreWave Workshop QC verifies total capacity and memory profile activation during assembly testing.",
+        detail: "VOLTRA Workshop QC verifies total capacity and memory profile activation during assembly testing.",
       },
     ],
   },
@@ -139,21 +139,21 @@ export const FAQ_ITEMS: FaqEntry[] = [
   {
     id: "pricing-gst",
     category: "Pricing & Tax",
-    question: "Do CoreWave AU prices include 10% GST?",
+    question: "Do VOLTRA AU prices include 10% GST?",
     answer:
-      "Yes. Prices displayed on the CoreWave Australia (/au) storefront include 10% Australian GST where applicable. Backend tax lines on carts, quotes, and orders show the exact GST breakdown.",
+      "Yes. Prices displayed on the VOLTRA Australia (/au) storefront include 10% Australian GST where applicable. Backend tax lines on carts, quotes, and orders show the exact GST breakdown.",
   },
   {
     id: "dispatch-sydney",
     category: "Shipping & Click & Collect",
-    question: "Where do CoreWave orders ship from and is Click & Collect available?",
+    question: "Where do VOLTRA orders ship from and is Click & Collect available?",
     answer:
       "All local development fulfilment is configured for our Sydney Development Warehouse (Lidcombe NSW placeholder). Eligible carts can choose Standard Metro, Regional, Express, or Click & Collect at checkout.",
   },
   {
     id: "custom-pc-qc",
     category: "Custom PC Builder & QC",
-    question: "How does CoreWave check Custom PC compatibility and quality?",
+    question: "How does VOLTRA check Custom PC compatibility and quality?",
     answer:
       "Our Custom PC Builder verifies CPU socket, RAM generation, case clearance, and PSU wattage headroom before checkout. Placed builds trigger an Assembly Work Order tracked through serial logging and our 6-point Workshop QC checklist.",
   },
@@ -167,7 +167,7 @@ export const FAQ_ITEMS: FaqEntry[] = [
   {
     id: "warranty-acl",
     category: "Warranty & Returns",
-    question: "Are CoreWave purchases covered under Australian Consumer Law?",
+    question: "Are VOLTRA purchases covered under Australian Consumer Law?",
     answer:
       "Yes. All retail purchases carry guarantees under the Australian Consumer Law alongside manufacturer hardware warranties. Visit Warranty & ACL Rights or Returns & RMA Policy for full procedures.",
   },
@@ -186,7 +186,7 @@ export const CAREER_OPENINGS: CareerOpening[] = [
   {
     id: "b2b-account-specialist",
     title: "B2B Hardware Procurement Specialist (Demo Posting)",
-    team: "CoreWave Business",
+    team: "VOLTRA Business",
     location: "Sydney NSW · Hybrid",
     type: "Full-time",
     summary:

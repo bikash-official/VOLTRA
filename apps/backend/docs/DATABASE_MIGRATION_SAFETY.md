@@ -1,4 +1,4 @@
-# CoreWave Commerce — Local Database Setup, Backup & Migration Safety Guide
+# VOLTRA — Local Database Setup, Backup & Migration Safety Guide
 
 ## Principles
 1. **Never edit or delete already-applied migrations** under `apps/backend/src/modules/*/migrations/`.
@@ -14,10 +14,10 @@
 
 ## 1. Clean Local Database Setup Sequence (PostgreSQL on `localhost:5432`)
 
-1. Ensure PostgreSQL 15+ is running on `localhost:5432` and `apps/backend/.env` has `DATABASE_URL` pointing to a dedicated database (e.g. `corewave_dev`).
+1. Ensure PostgreSQL 15+ is running on `localhost:5432` and `apps/backend/.env` has `DATABASE_URL` pointing to a dedicated database (e.g. `voltra_dev`).
 2. Create the empty database (using Docker Postgres or local `psql`):
    ```powershell
-   docker exec corewave-db psql -U corewave -d postgres -c "CREATE DATABASE corewave_dev;"
+   docker exec voltra-db psql -U voltra -d postgres -c "CREATE DATABASE voltra_dev;"
    ```
 3. Run schema migrations and the idempotent Australia-first seed (`initial-data-seed.ts` + `region-store-policies.ts`):
    ```powershell
@@ -27,7 +27,7 @@
 4. Create a local Medusa Admin user:
    ```powershell
    cd apps/backend
-   pnpm medusa user -e admin@corewave.local -p <your-local-password>
+   pnpm medusa user -e admin@voltra.local -p <your-local-password>
    ```
 5. Retrieve the seeded Publishable API Key token (`pk_...`) from `api_key` or Medusa Admin (`http://localhost:9000/app` → Settings → Publishable API Keys) and set `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` in `apps/storefront/.env.local`.
 
@@ -39,13 +39,13 @@ Always take a timestamped logical backup before generating/running new migration
 
 ```powershell
 $timestamp = Get-Date -Format "yyyyMMdd_HHmmss"
-docker exec corewave-db pg_dump -U corewave -Fc corewave_dev > "corewave_dev_$timestamp.dump"
+docker exec voltra-db pg_dump -U voltra -Fc voltra_dev > "voltra_dev_$timestamp.dump"
 ```
 
 To restore from backup:
 
 ```powershell
-docker exec -i corewave-db pg_restore -U corewave -d corewave_dev --clean --if-exists < "corewave_dev_<timestamp>.dump"
+docker exec -i voltra-db pg_restore -U voltra -d voltra_dev --clean --if-exists < "voltra_dev_<timestamp>.dump"
 ```
 
 ---
@@ -56,9 +56,9 @@ If `pnpm medusa db:migrate` fails on a fresh local environment (e.g., interrupte
 
 1. Drop and recreate the local development database (**never** run against production):
    ```powershell
-   docker exec corewave-db psql -U corewave -d postgres -c "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'corewave_dev' AND pid <> pg_backend_pid();"
-   docker exec corewave-db psql -U corewave -d postgres -c "DROP DATABASE IF EXISTS corewave_dev;"
-   docker exec corewave-db psql -U corewave -d postgres -c "CREATE DATABASE corewave_dev;"
+   docker exec voltra-db psql -U voltra -d postgres -c "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'voltra_dev' AND pid <> pg_backend_pid();"
+   docker exec voltra-db psql -U voltra -d postgres -c "DROP DATABASE IF EXISTS voltra_dev;"
+   docker exec voltra-db psql -U voltra -d postgres -c "CREATE DATABASE voltra_dev;"
    ```
 2. Re-run migrations cleanly:
    ```powershell

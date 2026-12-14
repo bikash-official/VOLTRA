@@ -35,9 +35,9 @@ export default async function OrderCompletedTemplate({
                 </p>
                 <Heading
                   level="h1"
-                  className="text-2xl small:text-3xl font-bold text-corewave-graphite mt-0.5"
+                  className="text-2xl small:text-3xl font-bold text-voltra-dark mt-0.5"
                 >
-                  Thank you for your CoreWave order
+                  Thank you for your VOLTRA order
                 </Heading>
                 <p className="text-sm text-text-secondary mt-1">
                   Your hardware order has been recorded and queued for
@@ -48,7 +48,7 @@ export default async function OrderCompletedTemplate({
 
             <LocalizedClientLink
               href="/store"
-              className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-control bg-corewave-blue hover:bg-corewave-blue-hover px-5 text-sm font-semibold text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+              className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-control bg-voltra-cyan hover:bg-voltra-cyan-hover px-5 text-sm font-semibold text-voltra-black transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
             >
               <span>Continue Shopping</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -60,7 +60,7 @@ export default async function OrderCompletedTemplate({
           <div className="flex flex-col gap-y-4">
             <Heading
               level="h2"
-              className="text-lg font-bold text-corewave-graphite"
+              className="text-lg font-bold text-voltra-dark"
             >
               Order Summary
             </Heading>

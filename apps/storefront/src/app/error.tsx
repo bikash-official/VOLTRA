@@ -1,6 +1,6 @@
 "use client"
 
-import CoreWaveStatusState from "@/modules/common/components/status-state"
+import VOLTRAStatusState from "@/modules/common/components/status-state"
 import { useEffect } from "react"
 
 export default function RootAppError({
@@ -11,14 +11,14 @@ export default function RootAppError({
   reset: () => void
 }) {
   useEffect(() => {
-    console.error("[CoreWave Storefront] Root error:", error)
+    console.error("[VOLTRA Storefront] Root error:", error)
   }, [error])
 
   return (
-    <CoreWaveStatusState
+    <VOLTRAStatusState
       codeLabel="System Recovery"
       title="Something went wrong"
-      description="An unexpected error interrupted your CoreWave Commerce session. Try reloading this page or return to the storefront."
+      description="An unexpected error interrupted your VOLTRA session. Try reloading this page or return to the storefront."
       digest={error.digest}
       onRetry={reset}
       primaryHref="/au"

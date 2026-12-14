@@ -10,7 +10,7 @@ type Props = {
 
 export const metadata: Metadata = {
   title: "Order Confirmed",
-  description: "Your CoreWave Commerce order has been confirmed.",
+  description: "Your VOLTRA order has been confirmed.",
 }
 
 export default async function OrderConfirmedPage(props: Props) {

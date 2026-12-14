@@ -182,7 +182,7 @@ export async function validateCouponForCartContext(
 }
 
 /**
- * Validates every promotion code on a cart that corresponds to a managed CoreWave CouponRule.
+ * Validates every promotion code on a cart that corresponds to a managed VOLTRA CouponRule.
  * Unmanaged native Medusa campaign promotions pass through cleanly unless expired/disabled by Medusa.
  */
 export async function enforceCouponRulesOnCart(

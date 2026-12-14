@@ -2,7 +2,7 @@
 
 import { isAdyen, isManual, isPaypal, isStripeLike } from "@/lib/constants"
 import { createCartApproval, placeOrder } from "@/lib/data/cart"
-import { CW_EASE_OUT, MotionScaleButton } from "@/lib/motion"
+import { VT_EASE_EXPO, MotionScaleButton } from "@/lib/motion"
 import { getPaymentErrorMessage } from "@/lib/util/payment-error"
 import ErrorMessage from "@/modules/checkout/components/error-message"
 import Button from "@/modules/common/components/button"
@@ -56,31 +56,31 @@ const SecuringOrderOverlay = ({ visible }: { visible: boolean }) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.2, ease: CW_EASE_OUT }}
+          transition={{ duration: 0.2, ease: VT_EASE_EXPO }}
           role="alertdialog"
           aria-modal="true"
           aria-labelledby="securing-order-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-corewave-graphite/70 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-voltra-dark/70 backdrop-blur-sm p-4"
           data-testid="placing-order-overlay"
         >
           <m.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.96 }}
-            transition={{ duration: 0.2, ease: CW_EASE_OUT }}
+            transition={{ duration: 0.2, ease: VT_EASE_EXPO }}
             className="w-full max-w-sm rounded-card border border-border-subtle bg-surface-page p-7 text-center shadow-2xl"
           >
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-corewave-blue/10 text-corewave-blue">
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-voltra-cyan-text/10 text-voltra-cyan-text">
               <Spinner size={28} />
             </div>
             <h2
               id="securing-order-title"
-              className="text-lg font-bold text-corewave-graphite"
+              className="text-lg font-bold text-voltra-dark"
             >
               Securing your hardware...
             </h2>
             <p className="mt-1.5 text-sm text-text-secondary">
-              Confirming inventory allocation and registering your CoreWave
+              Confirming inventory allocation and registering your VOLTRA
               order.
             </p>
             <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-status-stock">
@@ -199,8 +199,8 @@ const RequestApprovalButton = ({
 
   return (
     <Container className="flex flex-col gap-y-2.5 p-0 shadow-none bg-transparent">
-      <div className="rounded-control border border-corewave-cyan/30 bg-corewave-cyan/5 p-3 text-center">
-        <Text className="text-corewave-graphite text-xs leading-relaxed">
+      <div className="rounded-control border border-voltra-cyan/30 bg-voltra-cyan/5 p-3 text-center">
+        <Text className="text-voltra-dark text-xs leading-relaxed">
           {isPendingAdminApproval
             ? "An approval request has been sent to your company administrator for approval."
             : requires_admin_approval && requires_sales_manager_approval
@@ -212,7 +212,7 @@ const RequestApprovalButton = ({
       </div>
       <MotionScaleButton
         type="button"
-        className="w-full h-11 rounded-control bg-corewave-blue hover:bg-corewave-blue-hover text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+        className="w-full h-11 rounded-control bg-voltra-cyan hover:bg-voltra-cyan-hover text-voltra-black font-semibold font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
         disabled={notReady || isPendingAdminApproval || submitting}
         onClick={createApproval}
       >
@@ -341,7 +341,7 @@ const StripePaymentButton = ({
       <SecuringOrderOverlay visible={submitting} />
       <MotionScaleButton
         type="button"
-        className="w-full h-11 rounded-control bg-corewave-blue hover:bg-corewave-blue-hover text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+        className="w-full h-11 rounded-control bg-voltra-cyan hover:bg-voltra-cyan-hover text-voltra-black font-semibold font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
         disabled={disabled || notReady || submitting}
         onClick={handlePayment}
         data-testid={dataTestId}
@@ -484,7 +484,7 @@ const ManualTestPaymentButton = ({
       <SecuringOrderOverlay visible={submitting} />
       <MotionScaleButton
         type="button"
-        className="w-full h-11 rounded-control bg-corewave-blue hover:bg-corewave-blue-hover text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+        className="w-full h-11 rounded-control bg-voltra-cyan hover:bg-voltra-cyan-hover text-voltra-black font-semibold font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
         disabled={notReady || submitting}
         onClick={handlePayment}
         data-testid={dataTestId}

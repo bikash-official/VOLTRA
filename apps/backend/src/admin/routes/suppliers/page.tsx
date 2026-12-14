@@ -202,7 +202,7 @@ const SuppliersAdminPage = () => {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "corewave-supplier-catalog.csv";
+      a.download = "voltra-supplier-catalog.csv";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -261,7 +261,7 @@ const SuppliersAdminPage = () => {
               className="font-mono text-[11px] uppercase tracking-[0.16em] font-semibold mb-1"
               style={{ color: "#22D3EE" }}
             >
-              CoreWave Supplier &amp; Distributor Network
+              VOLTRA Supplier &amp; Distributor Network
             </p>
             <Heading className="font-sans font-bold text-white h1-core">
               Suppliers &amp; SKU Feed Mapping
@@ -302,7 +302,7 @@ const SuppliersAdminPage = () => {
               <div>
                 <Label size="xsmall">Code</Label>
                 <Input
-                  placeholder="CW-SUP-NEW"
+                  placeholder="VT-SUP-NEW"
                   value={newSupplier.code}
                   onChange={(e) =>
                     setNewSupplier((s) => ({ ...s, code: e.target.value }))
@@ -519,7 +519,7 @@ const SuppliersAdminPage = () => {
                   <Table.Header>
                     <Table.Row>
                       <Table.HeaderCell>Supplier SKU</Table.HeaderCell>
-                      <Table.HeaderCell>CoreWave Variant</Table.HeaderCell>
+                      <Table.HeaderCell>VOLTRA Variant</Table.HeaderCell>
                       <Table.HeaderCell>Cost (AUD)</Table.HeaderCell>
                       <Table.HeaderCell>Availability</Table.HeaderCell>
                       <Table.HeaderCell>ETA (Days)</Table.HeaderCell>

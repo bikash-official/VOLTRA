@@ -17,6 +17,7 @@ import {
   serializeBuildToParam,
   SerializedBuildItem,
 } from "@/lib/pc-builder/compatibility-engine"
+import { migrateLegacyStorageKey } from "@/lib/util/storage-migration"
 import { HttpTypes } from "@medusajs/types"
 import { toast } from "@medusajs/ui"
 import { useParams } from "next/navigation"
@@ -29,7 +30,7 @@ import React, {
   useSyncExternalStore,
 } from "react"
 
-const STORAGE_KEY = "corewave:pc-builder:v1"
+const STORAGE_KEY = "voltra:pc-builder:v1"
 type StoredBuildMap = Partial<Record<PCBuilderSlot, { handle: string; variantId?: string }>>
 
 const EMPTY_STORED_MAP: StoredBuildMap = {}
@@ -70,7 +71,9 @@ function readStoredMap(): StoredBuildMap {
   }
 
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY)
+    const raw =
+      migrateLegacyStorageKey(STORAGE_KEY, ":pc-builder:v1") ??
+      window.localStorage.getItem(STORAGE_KEY)
     if (raw === cachedRawStorage) {
       return cachedStoredMap
     }

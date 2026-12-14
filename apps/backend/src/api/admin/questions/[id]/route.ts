@@ -29,7 +29,7 @@ export async function POST(
   const staffLabel =
     (req.auth_context?.app_metadata as Record<string, unknown> | undefined)
       ?.email ||
-    "CoreWave Hardware Support";
+    "VOLTRA Hardware Support";
 
   const { result } = await moderateProductQuestion(req.scope).run({
     input: {
@@ -37,7 +37,7 @@ export async function POST(
       status: body.status,
       answer: typeof body.answer === "string" ? body.answer : undefined,
       answeredBy:
-        typeof staffLabel === "string" ? staffLabel : "CoreWave Hardware Support",
+        typeof staffLabel === "string" ? staffLabel : "VOLTRA Hardware Support",
     },
   });
 

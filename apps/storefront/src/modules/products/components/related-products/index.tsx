@@ -82,17 +82,17 @@ export default async function RelatedProducts({
     >
       <div className="flex items-center justify-between gap-4">
         <div>
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-corewave-blue">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-voltra-cyan-text">
             Build &amp; Expand
           </p>
-          <h2 className="text-heading-md font-semibold text-corewave-graphite">
+          <h2 className="text-heading-md font-semibold text-voltra-dark">
             Compatible Hardware &amp; Accessories
           </h2>
         </div>
 
         <LocalizedClientLink
           href="/store"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-corewave-blue hover:text-corewave-blue-hover shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-voltra-cyan-text hover:text-voltra-cyan-hover shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
         >
           <span>Explore all</span>
           <ArrowRight />

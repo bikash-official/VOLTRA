@@ -14,7 +14,7 @@ export function slugifyPrebuiltHandle(name: string): string {
     .trim()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
-  return cleaned || "corewave-prebuilt";
+  return cleaned || "voltra-prebuilt";
 }
 
 export function computePrebuiltTotalPriceAud(

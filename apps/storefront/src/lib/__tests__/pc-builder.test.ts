@@ -11,8 +11,8 @@ import {
 
 const am5Cpu: any = {
   id: "prod_cpu_am5",
-  title: "CoreWave Nova X8 AM5",
-  handle: "cw-test-cpu-nova-x8-am5",
+  title: "VOLTRA Nova X8 AM5",
+  handle: "vt-test-cpu-nova-x8-am5",
   metadata: { socket: "AM5", memory_type: "DDR5", tdp_watts: 120 },
   variants: [
     {
@@ -28,7 +28,7 @@ const am5Cpu: any = {
 const lga1700Cpu: any = {
   id: "prod_cpu_lga1700",
   title: "CoreLine i7-14K LGA1700",
-  handle: "cw-test-cpu-coreline-i7-lga1700",
+  handle: "vt-test-cpu-coreline-i7-lga1700",
   metadata: { socket: "LGA1700", memory_type: "DDR4,DDR5", tdp_watts: 180 },
   variants: [
     {
@@ -44,7 +44,7 @@ const lga1700Cpu: any = {
 const am5Mobo: any = {
   id: "prod_mobo_am5",
   title: "B650M Pro",
-  handle: "cw-test-mb-b650m-pro",
+  handle: "vt-test-mb-b650m-pro",
   metadata: {
     socket: "AM5",
     memory_type: "DDR5",
@@ -65,7 +65,7 @@ const am5Mobo: any = {
 const ddr4Ram: any = {
   id: "prod_ram_ddr4",
   title: "32GB DDR4-3600",
-  handle: "cw-test-ram-32gb-ddr4-3600",
+  handle: "vt-test-ram-32gb-ddr4-3600",
   metadata: { memory_type: "DDR4", wattage_draw: 12 },
   variants: [
     {
@@ -81,7 +81,7 @@ const ddr4Ram: any = {
 const ddr5Ram: any = {
   id: "prod_ram_ddr5",
   title: "32GB DDR5-6000",
-  handle: "cw-test-ram-32gb-ddr5-6000",
+  handle: "vt-test-ram-32gb-ddr5-6000",
   metadata: { memory_type: "DDR5", wattage_draw: 15 },
   variants: [
     {
@@ -97,7 +97,7 @@ const ddr5Ram: any = {
 const bigGpu: any = {
   id: "prod_gpu_titan",
   title: "Titan X24 358mm GPU",
-  handle: "cw-test-gpu-titan-24gb",
+  handle: "vt-test-gpu-titan-24gb",
   metadata: {
     gpu_length_mm: 358,
     tdp_watts: 450,
@@ -117,7 +117,7 @@ const bigGpu: any = {
 const compactCase: any = {
   id: "prod_case_compact",
   title: "Cube SFF mATX Chassis",
-  handle: "cw-test-case-compact-matx",
+  handle: "vt-test-case-compact-matx",
   metadata: {
     supported_form_factors: ["Micro-ATX", "Mini-ITX"],
     max_gpu_length_mm: 330,
@@ -138,7 +138,7 @@ const compactCase: any = {
 const tallCooler: any = {
   id: "prod_cooler_tall",
   title: "Alpine Pro 162mm Air Cooler",
-  handle: "cw-test-cooling-alpine-tower",
+  handle: "vt-test-cooling-alpine-tower",
   metadata: {
     cooler_type: "Air",
     cooler_height_mm: 162,
@@ -159,7 +159,7 @@ const tallCooler: any = {
 const smallPsu: any = {
   id: "prod_psu_550",
   title: "CorePower 550W PSU",
-  handle: "cw-test-psu-bronze-550w",
+  handle: "vt-test-psu-bronze-550w",
   metadata: { psu_wattage: 550 },
   variants: [
     {
@@ -242,12 +242,12 @@ test("serializeBuildToParam and parseBuildParam round-trip cleanly", () => {
   assert.equal(parsed.length, 2)
   assert.deepEqual(parsed[0], {
     slot: "cpu",
-    handle: "cw-test-cpu-nova-x8-am5",
+    handle: "vt-test-cpu-nova-x8-am5",
     variantId: "var_cpu_am5",
   })
   assert.deepEqual(parsed[1], {
     slot: "motherboard",
-    handle: "cw-test-mb-b650m-pro",
+    handle: "vt-test-mb-b650m-pro",
     variantId: "var_mobo_am5",
   })
 })

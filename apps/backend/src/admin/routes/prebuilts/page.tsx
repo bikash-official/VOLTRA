@@ -221,7 +221,7 @@ const AdminPrebuiltsPage = () => {
             className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em]"
             style={{ color: "#22D3EE" }}
           >
-            CoreWave BOM · Atomic Prebuilt Systems
+            VOLTRA BOM · Atomic Prebuilt Systems
           </div>
           <Heading level="h1" className="text-white mt-1">
             Prebuilt Recipe &amp; BOM Manager
@@ -325,7 +325,7 @@ const AdminPrebuiltsPage = () => {
               <Input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="CoreWave Titan RTX Gaming PC"
+                placeholder="VOLTRA Titan RTX Gaming PC"
                 data-testid="prebuilt-name-input"
               />
             </div>

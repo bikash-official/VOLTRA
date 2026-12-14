@@ -234,7 +234,7 @@ const AccountNav = ({
                 >
                   Approvals{" "}
                   {numPendingApprovals > 0 && (
-                    <span className="bg-corewave-blue text-white text-xs px-1.5 py-px rounded-full">
+                    <span className="bg-voltra-cyan text-voltra-black text-xs px-1.5 py-px rounded-full">
                       {numPendingApprovals}
                     </span>
                   )}

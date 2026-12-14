@@ -71,8 +71,8 @@ const QuoteCard = ({ quote }: QuoteCardProps) => {
           })}
         </div>
 
-        <div className="flex text-xs font-mono font-semibold text-corewave-graphite items-center tabular-nums">
-          <DocumentText className="inline-block mr-1 text-corewave-blue" />#
+        <div className="flex text-xs font-mono font-semibold text-voltra-dark items-center tabular-nums">
+          <DocumentText className="inline-block mr-1 text-voltra-cyan-text" />#
           <span>{order.display_id}</span>
         </div>
 
@@ -82,7 +82,7 @@ const QuoteCard = ({ quote }: QuoteCardProps) => {
       </div>
 
       <div className="flex items-center gap-x-4 small:divide-x divide-border-subtle small:justify-normal justify-between w-full small:w-auto">
-        <div className="flex items-center text-sm text-corewave-graphite">
+        <div className="flex items-center text-sm text-voltra-dark">
           <span className="px-2 font-mono font-bold tabular-nums">
             {convertToLocale({
               amount: order.total,
@@ -102,7 +102,7 @@ const QuoteCard = ({ quote }: QuoteCardProps) => {
           >
             <Button
               variant="secondary"
-              className="rounded-control text-xs font-semibold border border-border-subtle shadow-none hover:border-corewave-blue hover:text-corewave-blue"
+              className="rounded-control text-xs font-semibold border border-border-subtle shadow-none hover:border-voltra-cyan-text hover:text-voltra-cyan-text"
             >
               See details
             </Button>

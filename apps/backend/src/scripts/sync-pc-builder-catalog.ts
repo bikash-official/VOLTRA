@@ -2,13 +2,13 @@ import { ExecArgs } from "@medusajs/framework/types";
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils";
 import { updateProductsWorkflow } from "@medusajs/medusa/core-flows";
 import initial_data_seed from "../migration-scripts/initial-data-seed";
-import { COREWAVE_TEST_PRODUCTS } from "../seed/corewave-au-catalog";
+import { VOLTRA_TEST_PRODUCTS } from "../seed/voltra-au-catalog";
 
 export default async function syncPcBuilderCatalog({ container }: ExecArgs) {
   const logger = container.resolve(ContainerRegistrationKeys.LOGGER);
   const query = container.resolve(ContainerRegistrationKeys.QUERY);
 
-  // 1. Idempotently seed any newly added CoreWave test hardware & inventory
+  // 1. Idempotently seed any newly added VOLTRA test hardware & inventory
   await initial_data_seed({ container });
 
   // 2. Backfill structured PC Builder specs into metadata for already-seeded products
@@ -21,7 +21,7 @@ export default async function syncPcBuilderCatalog({ container }: ExecArgs) {
     existingProducts.map((p: any) => [p.handle, p])
   );
 
-  for (const seedProduct of COREWAVE_TEST_PRODUCTS) {
+  for (const seedProduct of VOLTRA_TEST_PRODUCTS) {
     const existing = productByHandle.get(seedProduct.handle);
     if (!existing) {
       continue;

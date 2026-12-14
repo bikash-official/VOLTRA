@@ -9,10 +9,11 @@ import {
 } from "@/lib/util/recently-viewed"
 import LocalizedClientLink from "@/modules/common/components/localized-client-link"
 import SafeImage from "@/modules/common/components/safe-image"
+import { migrateLegacyStorageKey } from "@/lib/util/storage-migration"
 import PlaceholderImage from "@/modules/common/icons/placeholder-image"
 import { useEffect, useMemo, useSyncExternalStore } from "react"
 
-const RECENTLY_VIEWED_EVENT = "corewave:recently-viewed-updated"
+const RECENTLY_VIEWED_EVENT = "voltra:recently-viewed-updated"
 
 function subscribeRecentlyViewed(callback: () => void) {
   if (typeof window === "undefined") return () => {}
@@ -28,7 +29,14 @@ function subscribeRecentlyViewed(callback: () => void) {
 function getRecentlyViewedSnapshot(): string {
   if (typeof window === "undefined") return "[]"
   try {
-    return window.localStorage.getItem(RECENTLY_VIEWED_STORAGE_KEY) || "[]"
+    return (
+      migrateLegacyStorageKey(
+        RECENTLY_VIEWED_STORAGE_KEY,
+        "_recently_viewed_v1"
+      ) ||
+      window.localStorage.getItem(RECENTLY_VIEWED_STORAGE_KEY) ||
+      "[]"
+    )
   } catch {
     return "[]"
   }
@@ -91,12 +99,12 @@ export default function RecentlyViewedProducts({
     >
       <div className="flex items-center justify-between gap-4">
         <div>
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-corewave-blue">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-voltra-cyan-text">
             Your History
           </p>
           <h2
             id="recently-viewed-heading"
-            className="text-lg small:text-xl font-bold text-corewave-graphite"
+            className="text-lg small:text-xl font-bold text-voltra-dark"
           >
             Recently Viewed Hardware
           </h2>
@@ -108,7 +116,7 @@ export default function RecentlyViewedProducts({
             clearRecentlyViewedStorage()
             window.dispatchEvent(new Event(RECENTLY_VIEWED_EVENT))
           }}
-          className="text-xs font-semibold text-text-muted hover:text-corewave-graphite transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
+          className="text-xs font-semibold text-text-muted hover:text-voltra-dark transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
         >
           Clear history
         </button>
@@ -119,7 +127,7 @@ export default function RecentlyViewedProducts({
           <li key={item.id}>
             <LocalizedClientLink
               href={`/products/${item.handle}`}
-              className="group flex h-full flex-col justify-between rounded-card border border-border-subtle bg-surface-page p-3 shadow-card-rest hover:border-corewave-cyan/60 hover:shadow-card-hover transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+              className="group flex h-full flex-col justify-between rounded-card border border-border-subtle bg-surface-page p-3 shadow-card-rest hover:border-voltra-cyan/60 hover:shadow-card-hover transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
             >
               <div>
                 <div className="relative mb-2.5 aspect-[4/3] w-full overflow-hidden rounded-control bg-surface-subtle">
@@ -146,12 +154,12 @@ export default function RecentlyViewedProducts({
                 <p className="truncate text-[10px] font-medium text-neutral-500">
                   {item.brand}
                 </p>
-                <p className="mt-0.5 text-xs font-semibold text-corewave-graphite line-clamp-2 min-h-[2rem] group-hover:text-corewave-blue transition-colors">
+                <p className="mt-0.5 text-xs font-semibold text-voltra-dark line-clamp-2 min-h-[2rem] group-hover:text-voltra-cyan-text transition-colors">
                   {item.title}
                 </p>
               </div>
               {item.formattedPrice && (
-                <p className="mt-2 font-mono text-xs font-bold text-corewave-graphite tabular-nums">
+                <p className="mt-2 font-mono text-xs font-bold text-voltra-dark tabular-nums">
                   {item.formattedPrice}
                 </p>
               )}

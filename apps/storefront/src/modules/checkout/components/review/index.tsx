@@ -33,10 +33,10 @@ const Review = ({
   return (
     <div className="flex flex-col gap-y-3">
       <Text className="text-xs leading-relaxed text-text-muted">
-        By completing this order, I agree to CoreWave Commerce&apos;s{" "}
+        By completing this order, I agree to VOLTRA&apos;s{" "}
         <LocalizedClientLink
           href="/terms"
-          className="font-medium text-text-secondary underline hover:text-corewave-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
+          className="font-medium text-text-secondary underline hover:text-voltra-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
           target="_blank"
         >
           Terms of Service
@@ -44,7 +44,7 @@ const Review = ({
         and{" "}
         <LocalizedClientLink
           href="/privacy"
-          className="font-medium text-text-secondary underline hover:text-corewave-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
+          className="font-medium text-text-secondary underline hover:text-voltra-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
           target="_blank"
         >
           Privacy Policy
@@ -56,7 +56,7 @@ const Review = ({
         <>
           <div className="flex items-start gap-x-2.5 bg-status-supplier-bg border border-status-supplier/40 p-3.5 rounded-control">
             <ExclamationCircle className="text-status-supplier w-4 h-4 mt-0.5 shrink-0" />
-            <p className="text-corewave-graphite text-xs leading-relaxed">
+            <p className="text-voltra-dark text-xs leading-relaxed">
               This order exceeds your spending limit
               {formattedLimit ? (
                 <span className="font-mono font-bold tabular-nums">
@@ -71,7 +71,7 @@ const Review = ({
           <RequestQuoteConfirmation>
             <MotionScaleButton
               type="button"
-              className="w-full h-11 rounded-control bg-corewave-cyan hover:bg-corewave-cyan-hover text-corewave-graphite font-bold text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+              className="w-full h-11 rounded-control bg-voltra-cyan hover:bg-voltra-cyan-hover text-voltra-dark font-bold text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
             >
               Send Quote Request for Approval
             </MotionScaleButton>

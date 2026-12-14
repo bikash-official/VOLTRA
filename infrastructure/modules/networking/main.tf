@@ -145,7 +145,7 @@ resource "aws_route_table_association" "private_data" {
 # Security Groups (RDS & ElastiCache SGs removed — replaced by Supabase Postgres & Upstash Redis over TLS)
 resource "aws_security_group" "alb" {
   name        = "${local.name_prefix}-alb-sg"
-  description = "Allow HTTP and HTTPS ingress into CoreWave ALB"
+  description = "Allow HTTP and HTTPS ingress into VOLTRA ALB"
   vpc_id      = aws_vpc.main.id
 
   ingress {

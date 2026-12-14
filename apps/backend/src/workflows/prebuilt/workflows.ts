@@ -237,7 +237,7 @@ const publishPrebuiltRecipeStep = createStep(
             {
               name: "Gaming PCs",
               handle: "gaming-pcs",
-              description: "Sydney workshop-built CoreWave prebuilt desktop systems.",
+              description: "Sydney workshop-built VOLTRA prebuilt desktop systems.",
               is_active: true,
             },
           ],
@@ -266,7 +266,7 @@ const publishPrebuiltRecipeStep = createStep(
         ? (shippingProfiles as any[]).find((s) => s.id === optionProfileId)
         : null) ??
       (shippingProfiles as any[]).find((s) =>
-        String(s?.name || "").toLowerCase().includes("corewave")
+        String(s?.name || "").toLowerCase().includes("voltra")
       ) ??
       (shippingProfiles as any[]).find((s) => s.type === "default") ??
       shippingProfiles[0];
@@ -294,7 +294,7 @@ const publishPrebuiltRecipeStep = createStep(
       recipe.hero_image ||
       "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=80";
 
-    const sku = `CW-PBR-${recipe.handle
+    const sku = `VT-PBR-${recipe.handle
       .toUpperCase()
       .replace(/[^A-Z0-9]+/g, "-")
       .slice(0, 18)}`;
@@ -323,14 +323,14 @@ const publishPrebuiltRecipeStep = createStep(
               title: recipe.name,
               description:
                 recipe.description ||
-                `Workshop-assembled ${recipe.category} PC built and QC-tested at CoreWave Sydney Hub.`,
+                `Workshop-assembled ${recipe.category} PC built and QC-tested at VOLTRA Sydney Hub.`,
               status: ProductStatus.PUBLISHED,
               ...(defaultProfile ? { shipping_profile_id: defaultProfile.id } : {}),
               collection_id: gamingCollection.id,
               ...(targetCategory ? { category_ids: [targetCategory.id] } : {}),
               thumbnail: imageUrl,
               metadata: {
-                brand: "CoreWave Workshop",
+                brand: "VOLTRA Workshop",
                 is_custom_pc_build: true,
                 is_prebuilt: true,
                 prebuilt_recipe_id: recipe.id,
@@ -354,7 +354,7 @@ const publishPrebuiltRecipeStep = createStep(
               handle: `prebuilt-${recipe.handle}`,
               description:
                 recipe.description ||
-                `Workshop-assembled ${recipe.category} PC built and QC-tested at CoreWave Sydney Hub.`,
+                `Workshop-assembled ${recipe.category} PC built and QC-tested at VOLTRA Sydney Hub.`,
               weight: 12000,
               status: ProductStatus.PUBLISHED,
               ...(defaultProfile ? { shipping_profile_id: defaultProfile.id } : {}),
@@ -364,7 +364,7 @@ const publishPrebuiltRecipeStep = createStep(
               thumbnail: imageUrl,
               images: [{ url: imageUrl }],
               metadata: {
-                brand: "CoreWave Workshop",
+                brand: "VOLTRA Workshop",
                 is_custom_pc_build: true,
                 is_prebuilt: true,
                 prebuilt_recipe_id: recipe.id,
@@ -382,7 +382,7 @@ const publishPrebuiltRecipeStep = createStep(
                   manage_inventory: false,
                   allow_backorder: false,
                   metadata: {
-                    brand: "CoreWave Workshop",
+                    brand: "VOLTRA Workshop",
                     is_prebuilt: true,
                     prebuilt_recipe_id: recipe.id,
                     warranty_months: recipe.warranty_months,

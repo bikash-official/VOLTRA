@@ -70,7 +70,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               "pt-4 pb-1 block w-full h-10 px-3.5 mt-0 bg-ui-bg-field rounded-control appearance-none border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-border-focus",
               error
                 ? "border-status-oos focus:border-status-oos"
-                : "border-border-subtle hover:border-border-strong focus:border-corewave-blue",
+                : "border-border-subtle hover:border-border-strong focus:border-voltra-cyan-text",
               className
             )}
             {...props}

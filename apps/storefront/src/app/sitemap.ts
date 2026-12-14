@@ -5,7 +5,7 @@ import {
 } from "@/lib/data/phase-10-4e"
 import { listRegions } from "@/lib/data/regions"
 import { toBrandHandle } from "@/lib/util/brands"
-import { COREWAVE_COLLECTION_CAMPAIGNS } from "@/lib/util/collections"
+import { VOLTRA_COLLECTION_CAMPAIGNS } from "@/lib/util/collections"
 import { getSiteOrigin, listCountryCodes } from "@/lib/util/site"
 import type { MetadataRoute } from "next"
 
@@ -90,7 +90,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const seenCollectionHandles = new Set(
     collections.map((c) => c.handle).filter(Boolean)
   )
-  for (const handle of Object.keys(COREWAVE_COLLECTION_CAMPAIGNS)) {
+  for (const handle of Object.keys(VOLTRA_COLLECTION_CAMPAIGNS)) {
     if (!seenCollectionHandles.has(handle)) {
       mergedCollections.push({ handle })
     }

@@ -107,11 +107,11 @@ const CartDrawer = ({
         onClick={open}
         aria-expanded={isOpen}
         data-testid="nav-cart-link"
-        className="relative inline-flex h-9 w-fit items-center justify-center gap-x-1.5 rounded-control bg-corewave-graphite px-2.5 small:px-3 text-sm font-medium text-white hover:bg-corewave-navy active:scale-[0.98] transition-[background-color,transform] duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-corewave-blue focus-visible:ring-offset-1"
+        className="relative inline-flex h-9 w-fit items-center justify-center gap-x-1.5 rounded-control border border-voltra-cyan/60 bg-voltra-card px-2.5 small:px-3 text-sm font-medium text-white shadow-[0_0_16px_rgba(0,229,255,0.22)] hover:border-voltra-cyan hover:shadow-cyan-glow active:scale-[0.98] transition-[background-color,border-color,box-shadow,transform] duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan focus-visible:ring-offset-1 focus-visible:ring-offset-voltra-black"
       >
-        <ShoppingBag fill="#ffffff" />
+        <ShoppingBag fill="#00E5FF" />
         <span className="sr-only">Shopping </span>
-        <span className="sr-only small:not-sr-only tabular-nums text-xs font-medium">
+        <span className="sr-only small:not-sr-only tabular-nums text-xs font-semibold">
           {cart && items.length > 0
             ? convertToLocale({
                 amount: subtotal,
@@ -119,7 +119,7 @@ const CartDrawer = ({
               })
             : "Cart"}
         </span>
-        <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-corewave-cyan px-1.5 font-mono text-[11px] font-semibold text-corewave-graphite tabular-nums">
+        <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-voltra-cyan px-1.5 font-mono text-[11px] font-bold text-voltra-black tabular-nums">
           {totalItems}
           <span className="sr-only"> items</span>
         </span>

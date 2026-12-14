@@ -57,8 +57,8 @@ resource "terraform_data" "acm_certificate_guard" {
     }
 
     precondition {
-      condition     = !(var.environment == "staging" && (var.storefront_domain == "corewave.com.au" || var.api_domain == "api.corewave.com.au"))
-      error_message = "Safety guard: staging environment must never target the public corewave.com.au domain."
+      condition     = !(var.environment == "staging" && (var.storefront_domain == "voltra.com.au" || var.api_domain == "api.voltra.com.au"))
+      error_message = "Safety guard: staging environment must never target the public voltra.com.au domain."
     }
   }
 }

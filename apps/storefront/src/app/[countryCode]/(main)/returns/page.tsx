@@ -9,7 +9,7 @@ export const revalidate = 60
 export const metadata: Metadata = {
   title: "Returns & RMA Policy",
   description:
-    "How to lodge a Dead-on-Arrival (DOA), faulty hardware RMA, or change-of-mind return at CoreWave Commerce Australia.",
+    "How to lodge a Dead-on-Arrival (DOA), faulty hardware RMA, or change-of-mind return at VOLTRA Australia.",
 }
 
 export default async function ReturnsPage(props: {
@@ -21,11 +21,11 @@ export default async function ReturnsPage(props: {
   return (
     <PolicyPage
       title="Returns & RMA Policy"
-      eyebrow="CoreWave Commerce Australia · After-Sales & RMA"
+      eyebrow="VOLTRA Australia · After-Sales & RMA"
     >
       {current ? (
         <>
-          <p className="text-corewave-graphite font-medium">
+          <p className="text-voltra-dark font-medium">
             Eligible unopened retail purchases may be returned within{" "}
             <strong className="font-mono">{current.returnWindowDays}</strong>{" "}
             days of delivery. Faulty or Dead-on-Arrival (DOA) hardware is
@@ -34,7 +34,7 @@ export default async function ReturnsPage(props: {
           </p>
 
           <div className="rounded-control border border-border-subtle bg-surface-subtle p-4 flex flex-col gap-2">
-            <h2 className="text-sm font-semibold text-corewave-graphite">
+            <h2 className="text-sm font-semibold text-voltra-dark">
               How to Lodge a Return Authorisation (RMA)
             </h2>
             <ol className="list-decimal pl-5 text-xs small:text-sm text-text-secondary space-y-1.5">
@@ -42,7 +42,7 @@ export default async function ReturnsPage(props: {
                 Sign in to your{" "}
                 <LocalizedClientLink
                   href="/account/rma"
-                  className="font-semibold text-corewave-blue hover:text-corewave-blue-hover"
+                  className="font-semibold text-voltra-cyan-text hover:text-voltra-cyan-hover"
                 >
                   Account RMA Portal
                 </LocalizedClientLink>{" "}
@@ -59,14 +59,14 @@ export default async function ReturnsPage(props: {
               </li>
               <li>
                 {current.freeReturns
-                  ? "Return postage for approved claims is covered by CoreWave Commerce."
-                  : "Change-of-mind return freight is payable by the customer; verified DOA and ACL fault return postage is reimbursed or prepaid by CoreWave Commerce."}
+                  ? "Return postage for approved claims is covered by VOLTRA."
+                  : "Change-of-mind return freight is payable by the customer; verified DOA and ACL fault return postage is reimbursed or prepaid by VOLTRA."}
               </li>
             </ol>
           </div>
 
           <div className="rounded-control border border-border-subtle bg-surface-subtle p-4 flex flex-col gap-2">
-            <h2 className="text-sm font-semibold text-corewave-graphite">
+            <h2 className="text-sm font-semibold text-voltra-dark">
               Assessment, Refunds &amp; Exclusions
             </h2>
             <ul className="list-disc pl-5 text-xs small:text-sm text-text-secondary space-y-1.5">

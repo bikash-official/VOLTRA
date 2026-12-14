@@ -80,10 +80,10 @@ export default function DealCountdown({
   if (!endsAtMs) {
     return (
       <div
-        className="inline-flex items-center gap-2 rounded-control border border-slate-700 bg-slate-900 px-4 py-2 text-xs text-slate-200"
+        className="inline-flex items-center gap-2 rounded-control border border-voltra-cyan/30 bg-voltra-black px-4 py-2 text-xs text-slate-200"
         data-testid="deal-countdown-inactive"
       >
-        <Clock className="w-4 h-4 text-corewave-cyan" aria-hidden="true" />
+        <Clock className="w-4 h-4 text-voltra-cyan" aria-hidden="true" />
         <span>No timed flash campaign currently active</span>
       </div>
     )
@@ -91,33 +91,33 @@ export default function DealCountdown({
 
   return (
     <div
-      className="inline-flex flex-wrap items-center gap-3 rounded-control border border-corewave-cyan/40 bg-slate-900 px-4 py-2.5 text-white shadow-sm"
+      className="inline-flex flex-wrap items-center gap-3 rounded-control border border-voltra-cyan/55 bg-voltra-black px-4 py-2.5 text-white shadow-cyan-glow"
       data-testid="deal-countdown-active"
       aria-live="off"
     >
-      <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-corewave-cyan">
+      <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-voltra-cyan">
         <Clock className="w-4 h-4" aria-hidden="true" />
         <span>{parts?.expired ? "Campaign ended" : label}</span>
       </span>
 
-      <div className="flex items-center gap-1.5 font-mono text-sm font-bold tabular-nums text-white">
+      <div className="flex items-center gap-1.5 font-mono text-sm font-bold tabular-nums text-voltra-cyan">
         {parts && parts.days > 0 && (
           <>
-            <span className="rounded bg-slate-800 px-2 py-0.5 min-w-[2.2rem] text-center text-white">
+            <span className="rounded border border-voltra-cyan/30 bg-voltra-elevated px-2 py-0.5 min-w-[2.2rem] text-center text-voltra-cyan">
               {parts.days}d
             </span>
-            <span className="text-slate-400">:</span>
+            <span className="text-voltra-cyan/60">:</span>
           </>
         )}
-        <span className="rounded bg-slate-800 px-2 py-0.5 min-w-[2.2rem] text-center text-white">
+        <span className="rounded border border-voltra-cyan/30 bg-voltra-elevated px-2 py-0.5 min-w-[2.2rem] text-center text-voltra-cyan">
           {parts?.hours ?? "--"}
         </span>
-        <span className="text-slate-400">:</span>
-        <span className="rounded bg-slate-800 px-2 py-0.5 min-w-[2.2rem] text-center text-white">
+        <span className="text-voltra-cyan/60">:</span>
+        <span className="rounded border border-voltra-cyan/30 bg-voltra-elevated px-2 py-0.5 min-w-[2.2rem] text-center text-voltra-cyan">
           {parts?.minutes ?? "--"}
         </span>
-        <span className="text-slate-400">:</span>
-        <span className="rounded bg-slate-800 px-2 py-0.5 min-w-[2.2rem] text-center text-white">
+        <span className="text-voltra-cyan/60">:</span>
+        <span className="rounded border border-voltra-cyan/30 bg-voltra-elevated px-2 py-0.5 min-w-[2.2rem] text-center text-voltra-cyan">
           {parts?.seconds ?? "--"}
         </span>
       </div>

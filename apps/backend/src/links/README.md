@@ -17,4 +17,4 @@ export default defineLink(
 
 This defines a link between the Product Module's `product` data model and the Hello Module (custom module)'s `myCustom` data model.
 
-See `apps/backend/src/links/` for CoreWave cross-module link definitions using `@medusajs/framework/utils`.
+See `apps/backend/src/links/` for VOLTRA cross-module link definitions using `@medusajs/framework/utils`.
