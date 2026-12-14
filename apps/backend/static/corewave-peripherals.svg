@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="none">
+  <rect width="640" height="640" rx="32" fill="#0F172A"/>
+  <rect x="90" y="220" width="330" height="160" rx="14" fill="#1E293B" stroke="#38BDF8" stroke-width="4"/>
+  <rect x="115" y="245" width="280" height="110" rx="6" fill="#0B1120"/>
+  <rect x="455" y="220" width="95" height="160" rx="45" fill="#1E293B" stroke="#38BDF8" stroke-width="4"/>
+  <line x1="502" y1="224" x2="502" y2="275" stroke="#38BDF8" stroke-width="3"/>
+  <text x="320" y="470" text-anchor="middle" fill="#E2E8F0" font-family="system-ui,sans-serif" font-size="22" font-weight="700">COREWAVE PERIPHERALS</text>
+</svg>

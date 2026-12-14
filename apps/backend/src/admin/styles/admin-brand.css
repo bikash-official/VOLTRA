@@ -1,0 +1,35 @@
+/* CoreWave Operations Admin shell branding (loaded via widget import, zero framework edits) */
+
+/* Hide default built-in AvatarBox and default heading/subtitle block on /app/login */
+div[class*="max-w-[280px]"]:has(> div:first-child svg[class*="rounded-[10px]"]) > div:first-child,
+div[class*="max-w-[280px]"]:has(> div:first-child svg[class*="rounded-[10px]"]) > div:nth-child(2) {
+  display: none !important;
+}
+
+/* Hide topbar Medusa Cloud changelog trigger & external vendor menu links */
+button[aria-label="What's new in Medusa Cloud"],
+a[role="menuitem"][href*="docs.medusajs.com"],
+a[role="menuitem"][href*="medusajs.com/changelog"] {
+  display: none !important;
+}
+
+/* WCAG 2.2 AA contrast enforcement for interactive Admin links (#2563eb -> 5.17:1 on white) */
+:root {
+  --fg-interactive: #2563eb;
+  --fg-interactive-hover: #1d4ed8;
+}
+
+.text-ui-fg-interactive {
+  color: #2563eb !important;
+}
+
+.text-ui-fg-interactive:hover {
+  color: #1d4ed8 !important;
+}
+
+/* WCAG 2.2 AA minimum target size for Admin sidebar navigation links */
+a.text-ui-fg-subtle.flex.items-center.rounded-md,
+nav a[class*="text-ui-fg-subtle"],
+aside nav a {
+  min-height: 26px !important;
+}

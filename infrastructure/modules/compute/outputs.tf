@@ -1,0 +1,11 @@
+output "alb_dns_name" { value = aws_lb.main.dns_name }
+output "alb_zone_id" { value = aws_lb.main.zone_id }
+output "alb_arn" { value = aws_lb.main.arn }
+output "waf_web_acl_arn" { value = aws_wafv2_web_acl.alb.arn }
+output "ecs_cluster_name" { value = aws_ecs_cluster.main.name }
+output "backend_service_name" { value = aws_ecs_service.backend.name }
+output "storefront_service_name" { value = aws_ecs_service.storefront.name }
+output "backend_task_definition_family" { value = aws_ecs_task_definition.backend.family }
+output "storefront_task_definition_family" { value = aws_ecs_task_definition.storefront.family }
+output "backend_ecr_url" { value = aws_ecr_repository.backend.repository_url }
+output "storefront_ecr_url" { value = aws_ecr_repository.storefront.repository_url }

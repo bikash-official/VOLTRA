@@ -1,0 +1,14 @@
+output "kms_key_arn" { value = aws_kms_key.corewave.arn }
+output "database_url_secret_arn" { value = aws_secretsmanager_secret.database_url.arn }
+output "database_url_secret_id" { value = aws_secretsmanager_secret.database_url.id }
+output "database_url_secret_name" { value = aws_secretsmanager_secret.database_url.name }
+output "redis_url_secret_arn" { value = aws_secretsmanager_secret.redis_url.arn }
+output "redis_url_secret_id" { value = aws_secretsmanager_secret.redis_url.id }
+output "redis_url_secret_name" { value = aws_secretsmanager_secret.redis_url.name }
+output "app_secrets_arn" { value = aws_secretsmanager_secret.app_secrets.arn }
+output "app_secrets_name" { value = aws_secretsmanager_secret.app_secrets.name }
+output "storefront_secrets_arn" { value = aws_secretsmanager_secret.storefront_secrets.arn }
+output "storefront_secrets_name" { value = aws_secretsmanager_secret.storefront_secrets.name }
+output "ecs_execution_role_arn" { value = aws_iam_role.ecs_execution.arn }
+output "backend_task_role_arn" { value = aws_iam_role.backend_task.arn }
+output "storefront_task_role_arn" { value = aws_iam_role.storefront_task.arn }

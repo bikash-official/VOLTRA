@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="none">
+  <rect width="640" height="640" rx="32" fill="#0F172A"/>
+  <rect x="160" y="100" width="320" height="440" rx="20" fill="#1E293B" stroke="#38BDF8" stroke-width="4"/>
+  <circle cx="320" cy="270" r="110" fill="#0B1120" stroke="#94A3B8" stroke-width="3"/>
+  <circle cx="320" cy="270" r="32" fill="#38BDF8"/>
+  <path d="M235 420L300 320L270 430Z" fill="#38BDF8"/>
+  <text x="320" y="500" text-anchor="middle" fill="#E2E8F0" font-family="system-ui,sans-serif" font-size="22" font-weight="700">COREWAVE ENTERPRISE HDD</text>
+</svg>

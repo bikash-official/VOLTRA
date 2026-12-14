@@ -1,0 +1,8 @@
+import { defineLink } from "@medusajs/framework/utils";
+import ProductModule from "@medusajs/medusa/product";
+import MerchandisingModule from "../modules/merchandising";
+
+export default defineLink(
+  MerchandisingModule.linkable.merchandisingConditionGrading,
+  ProductModule.linkable.productVariant
+);

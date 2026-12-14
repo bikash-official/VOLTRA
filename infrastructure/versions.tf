@@ -1,0 +1,42 @@
+terraform {
+  required_version = ">= 1.9.0"
+
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.80"
+    }
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.6"
+    }
+  }
+}
+
+provider "aws" {
+  region = var.aws_region
+
+  default_tags {
+    tags = {
+      Project     = "CoreWave Commerce"
+      Environment = var.environment
+      ManagedBy   = "Terraform"
+      DataRegion  = "AU"
+    }
+  }
+}
+
+# CloudFront custom-domain ACM certificates must reside in us-east-1 (N. Virginia).
+provider "aws" {
+  alias  = "us_east_1"
+  region = "us-east-1"
+
+  default_tags {
+    tags = {
+      Project     = "CoreWave Commerce"
+      Environment = var.environment
+      ManagedBy   = "Terraform"
+      DataRegion  = "AU"
+    }
+  }
+}

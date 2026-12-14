@@ -1,0 +1,220 @@
+name: CoreWave Commerce CI/CD
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+  pull-requests: write
+
+env:
+  AWS_REGION: ap-southeast-2
+  NODE_VERSION: "22.23.4"
+  PNPM_VERSION: "9.15.0"
+  TERRAFORM_VERSION: "1.9.8"
+  TF_WORKING_DIR: infrastructure
+  ECS_CLUSTER: corewave-prod-cluster
+  BACKEND_SERVICE: corewave-backend
+  STOREFRONT_SERVICE: corewave-storefront
+
+jobs:
+  quality-and-tests:
+    name: Lint, Typecheck & Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run ESLint across workspace
+        run: pnpm lint
+
+      - name: Typecheck Backend and Storefront
+        run: |
+          pnpm --filter @corewave/backend exec tsc --noEmit
+          pnpm --filter @corewave/storefront exec tsc --noEmit
+
+      - name: Run All Storefront Unit & Adversarial Suites (jiti)
+        run: |
+          for test_file in apps/storefront/src/lib/__tests__/*.test.ts; do
+            echo "Running $test_file"
+            pnpm exec jiti "$test_file"
+          done
+
+      - name: Build Backend and Storefront Production Artifacts
+        run: |
+          pnpm --filter @corewave/backend build
+          NEXT_PUBLIC_MEDUSA_BACKEND_URL=https://api.corewave.com.au \
+          MEDUSA_BACKEND_URL=https://api.corewave.com.au \
+          NEXT_PUBLIC_BASE_URL=https://corewave.com.au \
+          NEXT_PUBLIC_DEFAULT_REGION=au \
+          NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY=pk_ci_build_placeholder \
+          pnpm --filter @corewave/storefront build
+
+  terraform-plan:
+    name: Terraform Validate & Plan (Dry Run)
+    runs-on: ubuntu-latest
+    needs: quality-and-tests
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TERRAFORM_VERSION }}
+
+      - name: Configure AWS Credentials (OIDC)
+        if: ${{ vars.AWS_DEPLOY_ROLE_ARN != '' }}
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Terraform Format Check
+        working-directory: ${{ env.TF_WORKING_DIR }}
+        run: terraform fmt -check -recursive
+
+      - name: Terraform Init (No Backend Fallback when Unconfigured)
+        working-directory: ${{ env.TF_WORKING_DIR }}
+        run: |
+          if [ -f backend.tf ]; then
+            terraform init -input=false
+          else
+            terraform init -backend=false -input=false
+          fi
+
+      - name: Terraform Validate
+        working-directory: ${{ env.TF_WORKING_DIR }}
+        run: terraform validate -no-color
+
+      - name: Terraform Plan (Do Not Auto-Apply)
+        id: plan
+        if: ${{ vars.AWS_DEPLOY_ROLE_ARN != '' }}
+        working-directory: ${{ env.TF_WORKING_DIR }}
+        run: |
+          terraform plan -no-color -input=false \
+            -var="backend_image_tag=${{ github.sha }}" \
+            -var="storefront_image_tag=${{ github.sha }}" > tfplan.txt
+          cat tfplan.txt >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Comment Terraform Plan on PR
+        uses: actions/github-script@v7
+        if: github.event_name == 'pull_request' && vars.AWS_DEPLOY_ROLE_ARN != ''
+        env:
+          PLAN_OUTPUT: ${{ steps.plan.outputs.stdout }}
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const fs = require('fs');
+            const plan = fs.readFileSync('infrastructure/tfplan.txt', 'utf8');
+            const truncated = plan.length > 60000 ? plan.slice(0, 60000) + '\n... [truncated]' : plan;
+            await github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: `### CoreWave Terraform Plan (\`${process.env.AWS_REGION}\`)\n\`\`\`hcl\n${truncated}\n\`\`\``
+            });
+
+  build-and-push-images:
+    name: Build Multi-Stage Docker Images & Push to ECR
+    runs-on: ubuntu-latest
+    needs: [quality-and-tests, terraform-plan]
+    if: (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch') && vars.AWS_DEPLOY_ROLE_ARN != ''
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Configure AWS Credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and Push Backend Docker Image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/backend/Dockerfile
+          push: true
+          tags: |
+            ${{ steps.login-ecr.outputs.registry }}/corewave-backend:${{ github.sha }}
+            ${{ steps.login-ecr.outputs.registry }}/corewave-backend:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build and Push Storefront Docker Image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/storefront/Dockerfile
+          push: true
+          build-args: |
+            NEXT_PUBLIC_MEDUSA_BACKEND_URL=https://api.corewave.com.au
+            NEXT_PUBLIC_BASE_URL=https://corewave.com.au
+            NEXT_PUBLIC_DEFAULT_REGION=au
+          tags: |
+            ${{ steps.login-ecr.outputs.registry }}/corewave-storefront:${{ github.sha }}
+            ${{ steps.login-ecr.outputs.registry }}/corewave-storefront:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy-ecs-production:
+    name: Deploy to AWS ECS Fargate (Manual Approval)
+    runs-on: ubuntu-latest
+    needs: build-and-push-images
+    environment:
+      name: production
+      url: https://corewave.com.au
+    steps:
+      - name: Configure AWS Credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Zero-Downtime Rolling Deployment to ECS Fargate
+        run: |
+          aws ecs update-service \
+            --region "${{ env.AWS_REGION }}" \
+            --cluster "${{ env.ECS_CLUSTER }}" \
+            --service "${{ env.BACKEND_SERVICE }}" \
+            --force-new-deployment
+
+          aws ecs update-service \
+            --region "${{ env.AWS_REGION }}" \
+            --cluster "${{ env.ECS_CLUSTER }}" \
+            --service "${{ env.STOREFRONT_SERVICE }}" \
+            --force-new-deployment
+
+          aws ecs wait services-stable \
+            --region "${{ env.AWS_REGION }}" \
+            --cluster "${{ env.ECS_CLUSTER }}" \
+            --services "${{ env.BACKEND_SERVICE }}" "${{ env.STOREFRONT_SERVICE }}"

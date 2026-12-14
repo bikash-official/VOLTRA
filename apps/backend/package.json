@@ -1,0 +1,65 @@
+{
+  "name": "@corewave/backend",
+  "version": "0.0.1",
+  "private": true,
+  "description": "CoreWave Commerce backend API, workflows, and operations admin console.",
+  "author": "CoreWave Commerce",
+  "license": "MIT",
+  "keywords": [
+    "corewave",
+    "postgres",
+    "typescript",
+    "ecommerce",
+    "hardware",
+    "australia"
+  ],
+  "scripts": {
+    "build": "medusa build",
+    "start": "medusa start",
+    "dev": "medusa develop",
+    "lint": "medusa lint",
+    "clean": "rm -rf .medusa/server .medusa/admin node_modules",
+    "test:integration:http": "TEST_TYPE=integration:http NODE_OPTIONS=--experimental-vm-modules jest --silent=false --runInBand --forceExit",
+    "test:integration:modules": "TEST_TYPE=integration:modules NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit",
+    "test:unit": "TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "5.5.7",
+    "@medusajs/admin-sdk": "2.23.2",
+    "@medusajs/admin-shared": "2.23.2",
+    "@medusajs/cli": "2.23.2",
+    "@medusajs/dashboard": "2.23.2",
+    "@medusajs/framework": "2.23.2",
+    "@medusajs/icons": "2.23.2",
+    "@medusajs/js-sdk": "2.23.2",
+    "@medusajs/medusa": "2.23.2",
+    "@medusajs/ui": "4.3.0",
+    "@react-email/components": "^1.0.12",
+    "@tanstack/react-query": "5.107.1",
+    "react-hook-form": "7.92.0",
+    "react-i18next": "18.0.1",
+    "react-router-dom": "7.18.5",
+    "tailwindcss": "^4.3.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@medusajs/test-utils": "2.23.2",
+    "@medusajs/ui-preset": "2.23.2",
+    "@swc/core": "^1.5.7",
+    "@swc/jest": "^0.2.36",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^20.0.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "jest": "^29.7.0",
+    "prop-types": "^15.8.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.8"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

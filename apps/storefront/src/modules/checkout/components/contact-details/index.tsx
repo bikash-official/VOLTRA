@@ -1,0 +1,192 @@
+"use client"
+
+import { setContactDetails } from "@/lib/data/cart"
+import { MotionScaleButton } from "@/lib/motion"
+import Divider from "@/modules/common/components/divider"
+import Spinner from "@/modules/common/icons/spinner"
+import { ApprovalStatusType, B2BCart, B2BCustomer } from "@/types"
+import { CheckCircleSolid } from "@medusajs/icons"
+import { clx, Container, Heading, Text } from "@medusajs/ui"
+import { usePathname, useRouter, useSearchParams } from "next/navigation"
+import { useCallback, useState } from "react"
+import ContactDetailsForm from "../contact-details-form"
+import ErrorMessage from "../error-message"
+
+const ContactDetails = ({
+  cart,
+  customer,
+}: {
+  cart: B2BCart | null
+  customer: B2BCustomer | null
+}) => {
+  const searchParams = useSearchParams()
+  const router = useRouter()
+  const pathname = usePathname()
+  const [error, setError] = useState<string | null>(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  const createQueryString = useCallback(
+    (name: string, value: string) => {
+      const params = new URLSearchParams(searchParams)
+      params.set(name, value)
+      return params.toString()
+    },
+    [searchParams]
+  )
+
+  if (!cart) return null
+
+  const isOpen = searchParams.get("step") === "contact-details"
+  const isCompleted = Boolean(
+    cart.shipping_address?.address_1 &&
+      cart.shipping_methods &&
+      cart.shipping_methods.length > 0 &&
+      cart.billing_address?.address_1 &&
+      cart.email
+  )
+
+  const requiresApproval =
+    cart.company?.approval_settings?.requires_admin_approval ||
+    cart.company?.approval_settings?.requires_sales_manager_approval
+
+  const cartApprovalStatus = cart?.approval_status?.status
+  const customerIsAdmin = customer?.employee?.is_admin || false
+
+  const handleEdit = () => {
+    setError(null)
+    router.push(pathname + "?" + createQueryString("step", "contact-details"), {
+      scroll: false,
+    })
+  }
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setError(null)
+
+    const formData = new FormData(e.currentTarget)
+    const email = (formData.get("email")?.toString() || "").trim()
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setError("Please enter a valid contact email address.")
+      return
+    }
+
+    setIsSubmitting(true)
+    try {
+      const errMsg = await setContactDetails(null, formData)
+      if (typeof errMsg === "string" && errMsg.trim()) {
+        setError(errMsg)
+        return
+      }
+
+      const step =
+        requiresApproval &&
+        (!customerIsAdmin || cartApprovalStatus !== ApprovalStatusType.APPROVED)
+          ? "review"
+          : "payment"
+
+      router.push(pathname + "?" + createQueryString("step", step), {
+        scroll: false,
+      })
+    } catch (err: any) {
+      setError(err?.message || "Failed to save contact details.")
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  return (
+    <Container className="rounded-card border border-border-subtle bg-surface-page p-5 small:p-6 shadow-card-rest">
+      <div className="flex flex-col gap-y-3">
+        <div className="flex flex-row items-center justify-between w-full">
+          <Heading
+            level="h2"
+            className={clx(
+              "flex flex-row text-lg small:text-xl font-bold text-corewave-graphite gap-x-2.5 items-center",
+              {
+                "opacity-50 pointer-events-none select-none":
+                  !isOpen && !isCompleted,
+              }
+            )}
+          >
+            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-corewave-graphite text-white text-xs font-mono">
+              4
+            </span>
+            <span>Contact Details</span>
+            {!isOpen && isCompleted && (
+              <CheckCircleSolid className="text-status-stock" />
+            )}
+          </Heading>
+
+          {!isOpen &&
+            isCompleted &&
+            cartApprovalStatus !== ApprovalStatusType.PENDING && (
+              <button
+                type="button"
+                onClick={handleEdit}
+                className="text-sm font-semibold text-corewave-blue hover:text-corewave-blue-hover rounded-control px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                data-testid="edit-contact-details-button"
+              >
+                Edit
+              </button>
+            )}
+        </div>
+
+        {(isOpen || isCompleted) && <Divider />}
+
+        {isOpen ? (
+          <form onSubmit={handleSubmit} noValidate>
+            <div className="pt-1 pb-2">
+              <ContactDetailsForm customer={customer} cart={cart} />
+              <div className="flex flex-col gap-y-2 items-end mt-6">
+                <MotionScaleButton
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="h-10 px-6 rounded-control bg-corewave-blue hover:bg-corewave-blue-hover text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                  data-testid="submit-address-button"
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Spinner />
+                      <span>Saving details...</span>
+                    </>
+                  ) : requiresApproval &&
+                    cartApprovalStatus !== ApprovalStatusType.APPROVED &&
+                    !customerIsAdmin ? (
+                    "Review order"
+                  ) : (
+                    "Continue to Payment"
+                  )}
+                </MotionScaleButton>
+                <ErrorMessage
+                  error={error}
+                  data-testid="address-error-message"
+                />
+              </div>
+            </div>
+          </form>
+        ) : (
+          cart &&
+          isCompleted && (
+            <div className="text-sm pt-1">
+              <div
+                className="flex flex-col w-full gap-y-1.5"
+                data-testid="contact-details-summary"
+              >
+                <Text className="font-medium text-corewave-graphite">
+                  {cart.email}
+                </Text>
+                {cart.metadata?.notes ? (
+                  <Text className="text-xs text-text-secondary bg-surface-subtle rounded-control px-3 py-2 border border-border-subtle">
+                    Delivery / order note: {cart.metadata?.notes as string}
+                  </Text>
+                ) : null}
+              </div>
+            </div>
+          )
+        )}
+      </div>
+    </Container>
+  )
+}
+
+export default ContactDetails

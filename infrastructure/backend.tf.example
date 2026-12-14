@@ -1,0 +1,17 @@
+# Copy to `backend.tf` after bootstrapping the S3 state bucket and DynamoDB lock table
+# described in DEPLOYMENT_RUNBOOK.md.
+#
+# Use separate Terraform workspaces so staging and prod state remain strictly isolated:
+#   terraform workspace select -or-create staging
+#   terraform workspace select -or-create prod
+
+# terraform {
+#   backend "s3" {
+#     bucket               = "corewave-terraform-state-ap-southeast-2"
+#     key                  = "corewave/terraform.tfstate"
+#     workspace_key_prefix = "env"
+#     region               = "ap-southeast-2"
+#     dynamodb_table       = "corewave-terraform-locks"
+#     encrypt              = true
+#   }
+# }

@@ -1,0 +1,39 @@
+# CoreWave Commerce — Production Infrastructure Variables Example (ap-southeast-2)
+# Copy to `infrastructure/production.tfvars` (or `terraform.tfvars`) once domain ownership,
+# dual-ACM certificates, reviewed legal pages, and Secrets Manager keys are ready.
+# HYBRID STACK: AWS ECS/ALB/WAF/CloudFront/S3-fallback + Supabase Pro Postgres/Storage + Upstash Redis.
+# Contains ZERO secrets — populate sensitive values directly in AWS Secrets Manager.
+
+aws_region  = "ap-southeast-2"
+environment = "prod"
+vpc_cidr    = "10.0.0.0/16"
+
+# Production Multi-AZ compute & network sizing
+single_nat_gateway          = false
+ecs_desired_count           = 2
+ecs_min_tasks               = 2
+ecs_max_tasks               = 10
+ecs_backend_cpu             = "1024"
+ecs_backend_memory          = "2048"
+ecs_storefront_cpu          = "512"
+ecs_storefront_memory       = "1024"
+waf_mode                    = "full"
+media_bucket_name           = "corewave-media-prod"
+media_bucket_force_destroy  = false
+secret_recovery_window_days = 30
+
+# Supabase Storage (S3-compatible endpoint). Leave blank to use AWS S3 fallback bucket.
+supabase_storage_bucket     = "media"
+supabase_storage_endpoint   = ""
+supabase_storage_public_url = ""
+
+# Independent CoreWave production domain (replace placeholders after ACM validation)
+storefront_domain            = "corewave.com.au"
+api_domain                   = "api.corewave.com.au"
+alb_origin_domain            = "origin.corewave.com.au"
+include_www_alias            = true
+manage_acm_certificates      = false
+manage_dns_records           = false
+route53_zone_id              = ""
+acm_certificate_arn          = "" # ap-southeast-2 ACM ARN for ALB
+cloudfront_acm_certificate_arn = "" # us-east-1 ACM ARN for CloudFront
