@@ -62,10 +62,24 @@ variable "waf_mode" {
   type    = string
   default = "full"
 }
+variable "additional_cors_origins" {
+  type    = list(string)
+  default = []
+}
+variable "api_base_url_override" {
+  type    = string
+  default = ""
+}
 
 locals {
-  name_prefix = "${var.project_name}-${var.environment}"
-  store_cors  = var.include_www_alias ? "https://${var.storefront_domain},https://www.${var.storefront_domain}" : "https://${var.storefront_domain}"
+  name_prefix          = "${var.project_name}-${var.environment}"
+  effective_api_origin = var.api_base_url_override != "" ? var.api_base_url_override : "https://${var.api_domain}"
+  effective_sf_origin  = "https://${var.storefront_domain}"
+  base_store_origins   = var.include_www_alias ? [local.effective_sf_origin, "https://www.${var.storefront_domain}"] : [local.effective_sf_origin]
+  store_cors           = join(",", distinct(concat(local.base_store_origins, var.additional_cors_origins)))
+  admin_cors           = join(",", distinct(concat([local.effective_api_origin, local.effective_sf_origin], var.additional_cors_origins)))
+  auth_cors            = join(",", distinct(concat([local.effective_api_origin, local.effective_sf_origin], var.additional_cors_origins)))
+  active_listener_arn  = var.acm_certificate_arn != "" ? aws_lb_listener.https[0].arn : aws_lb_listener.http.arn
 }
 
 # ECR Repositories (environment-scoped so staging and prod never collide)
@@ -178,18 +192,31 @@ resource "aws_lb_listener" "http" {
   port              = 80
   protocol          = "HTTP"
 
-  default_action {
-    type = "redirect"
+  dynamic "default_action" {
+    for_each = var.acm_certificate_arn != "" ? [1] : []
+    content {
+      type = "redirect"
 
-    redirect {
-      port        = "443"
-      protocol    = "HTTPS"
-      status_code = "HTTP_301"
+      redirect {
+        port        = "443"
+        protocol    = "HTTPS"
+        status_code = "HTTP_301"
+      }
+    }
+  }
+
+  dynamic "default_action" {
+    for_each = var.acm_certificate_arn == "" ? [1] : []
+    content {
+      type             = "forward"
+      target_group_arn = aws_lb_target_group.storefront.arn
     }
   }
 }
 
 resource "aws_lb_listener" "https" {
+  count = var.acm_certificate_arn != "" ? 1 : 0
+
   load_balancer_arn = aws_lb.main.arn
   port              = 443
   protocol          = "HTTPS"
@@ -203,7 +230,9 @@ resource "aws_lb_listener" "https" {
 }
 
 resource "aws_lb_listener_rule" "backend_api_host" {
-  listener_arn = aws_lb_listener.https.arn
+  count = var.acm_certificate_arn != "" ? 1 : 0
+
+  listener_arn = aws_lb_listener.https[0].arn
   priority     = 10
 
   action {
@@ -218,8 +247,24 @@ resource "aws_lb_listener_rule" "backend_api_host" {
   }
 }
 
+resource "aws_lb_listener_rule" "workshop_storefront_path" {
+  listener_arn = local.active_listener_arn
+  priority     = 15
+
+  action {
+    type             = "forward"
+    target_group_arn = aws_lb_target_group.storefront.arn
+  }
+
+  condition {
+    path_pattern {
+      values = ["/admin/assembly", "/admin/assembly/*"]
+    }
+  }
+}
+
 resource "aws_lb_listener_rule" "backend_api_paths" {
-  listener_arn = aws_lb_listener.https.arn
+  listener_arn = local.active_listener_arn
   priority     = 20
 
   action {
@@ -234,8 +279,24 @@ resource "aws_lb_listener_rule" "backend_api_paths" {
   }
 }
 
+resource "aws_lb_listener_rule" "backend_admin_api_paths" {
+  listener_arn = local.active_listener_arn
+  priority     = 22
+
+  action {
+    type             = "forward"
+    target_group_arn = aws_lb_target_group.backend.arn
+  }
+
+  condition {
+    path_pattern {
+      values = ["/admin", "/admin/*"]
+    }
+  }
+}
+
 resource "aws_lb_listener_rule" "backend_webhook_paths" {
-  listener_arn = aws_lb_listener.https.arn
+  listener_arn = local.active_listener_arn
   priority     = 25
 
   action {
@@ -382,13 +443,13 @@ resource "aws_ecs_task_definition" "backend" {
       ]
       environment = [
         { name = "NODE_ENV", value = "production" },
-        { name = "MEDUSA_BACKEND_URL", value = "https://${var.api_domain}" },
+        { name = "MEDUSA_BACKEND_URL", value = local.effective_api_origin },
         { name = "STORE_CORS", value = local.store_cors },
-        { name = "ADMIN_CORS", value = "https://${var.api_domain},https://${var.storefront_domain}" },
-        { name = "AUTH_CORS", value = "https://${var.api_domain},https://${var.storefront_domain}" },
+        { name = "ADMIN_CORS", value = local.admin_cors },
+        { name = "AUTH_CORS", value = local.auth_cors },
         { name = "S3_BUCKET_NAME", value = var.media_bucket_name },
         { name = "S3_REGION", value = var.aws_region },
-        { name = "S3_FILE_URL", value = "https://${var.storefront_domain}" },
+        { name = "S3_FILE_URL", value = var.api_base_url_override != "" ? var.api_base_url_override : local.effective_sf_origin },
         { name = "SUPABASE_STORAGE_BUCKET", value = var.supabase_storage_bucket },
         { name = "SUPABASE_STORAGE_REGION", value = var.aws_region },
         { name = "SUPABASE_STORAGE_ENDPOINT", value = var.supabase_storage_endpoint },
@@ -443,9 +504,9 @@ resource "aws_ecs_task_definition" "storefront" {
       environment = [
         { name = "NODE_ENV", value = "production" },
         { name = "PORT", value = "8000" },
-        { name = "NEXT_PUBLIC_MEDUSA_BACKEND_URL", value = "https://${var.api_domain}" },
-        { name = "MEDUSA_BACKEND_URL", value = "https://${var.api_domain}" },
-        { name = "NEXT_PUBLIC_BASE_URL", value = "https://${var.storefront_domain}" },
+        { name = "NEXT_PUBLIC_MEDUSA_BACKEND_URL", value = local.effective_api_origin },
+        { name = "MEDUSA_BACKEND_URL", value = local.effective_api_origin },
+        { name = "NEXT_PUBLIC_BASE_URL", value = local.effective_sf_origin },
         { name = "NEXT_PUBLIC_DEFAULT_REGION", value = "au" }
       ]
       secrets = [

@@ -14,6 +14,8 @@ locals {
   effective_alb_acm_arn = var.manage_acm_certificates ? aws_acm_certificate_validation.alb[0].certificate_arn : var.acm_certificate_arn
 
   effective_cloudfront_acm_arn = var.manage_acm_certificates ? aws_acm_certificate_validation.cloudfront[0].certificate_arn : var.cloudfront_acm_certificate_arn
+
+  allow_default_tls = var.use_cloudfront_default_tls && var.environment != "prod"
 }
 
 # Plan-time hard guard: fail immediately if dual-ACM requirements (ap-southeast-2 for ALB
@@ -22,6 +24,7 @@ resource "terraform_data" "acm_certificate_guard" {
   input = {
     environment                    = var.environment
     manage_acm_certificates        = var.manage_acm_certificates
+    use_cloudfront_default_tls     = var.use_cloudfront_default_tls
     acm_certificate_arn            = var.acm_certificate_arn
     cloudfront_acm_certificate_arn = var.cloudfront_acm_certificate_arn
     route53_zone_id                = var.route53_zone_id
@@ -29,22 +32,27 @@ resource "terraform_data" "acm_certificate_guard" {
 
   lifecycle {
     precondition {
-      condition = var.manage_acm_certificates ? (var.route53_zone_id != "") : (
+      condition     = !(var.use_cloudfront_default_tls && var.environment == "prod")
+      error_message = "Safety guard: use_cloudfront_default_tls cannot be enabled in prod. Provision real dual-ACM certificates."
+    }
+
+    precondition {
+      condition = local.allow_default_tls ? true : (var.manage_acm_certificates ? (var.route53_zone_id != "") : (
         var.acm_certificate_arn != "" &&
         !strcontains(var.acm_certificate_arn, "00000000") &&
         !strcontains(var.acm_certificate_arn, ":123456789012:") &&
         startswith(var.acm_certificate_arn, "arn:aws:acm:${var.aws_region}:")
-      )
+      ))
       error_message = "ALB TLS check failed: provide a valid ${var.aws_region} acm_certificate_arn (not empty or 00000000 placeholder), or set manage_acm_certificates = true with a valid route53_zone_id."
     }
 
     precondition {
-      condition = var.manage_acm_certificates ? (var.route53_zone_id != "") : (
+      condition = local.allow_default_tls ? true : (var.manage_acm_certificates ? (var.route53_zone_id != "") : (
         var.cloudfront_acm_certificate_arn != "" &&
         !strcontains(var.cloudfront_acm_certificate_arn, "00000000") &&
         !strcontains(var.cloudfront_acm_certificate_arn, ":123456789012:") &&
         startswith(var.cloudfront_acm_certificate_arn, "arn:aws:acm:us-east-1:")
-      )
+      ))
       error_message = "CloudFront TLS check failed: provide a valid us-east-1 cloudfront_acm_certificate_arn (not empty or 00000000 placeholder), or set manage_acm_certificates = true with a valid route53_zone_id."
     }
 

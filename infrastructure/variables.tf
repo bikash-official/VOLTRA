@@ -198,3 +198,21 @@ variable "waf_mode" {
     error_message = "waf_mode must be either 'basic' or 'full'."
   }
 }
+
+variable "use_cloudfront_default_tls" {
+  description = "Staging-only fallback: use CloudFront default *.cloudfront.net TLS without custom Route 53/ACM domain (blocked in prod)."
+  type        = bool
+  default     = false
+}
+
+variable "additional_cors_origins" {
+  description = "Additional explicit HTTPS origins appended to STORE_CORS, ADMIN_CORS, and AUTH_CORS (e.g. Vercel frontend URLs)."
+  type        = list(string)
+  default     = []
+}
+
+variable "api_base_url_override" {
+  description = "Optional explicit HTTPS base URL for MEDUSA_BACKEND_URL / storefront API calls (e.g. CloudFront distribution URL when using default TLS)."
+  type        = string
+  default     = ""
+}

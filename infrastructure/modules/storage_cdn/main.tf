@@ -23,7 +23,7 @@ locals {
   cloudfront_aliases = var.cloudfront_acm_certificate_arn != "" ? (
     var.include_www_alias ? [var.storefront_domain, "www.${var.storefront_domain}"] : [var.storefront_domain]
   ) : []
-  alb_origin_host = var.alb_origin_domain != "" ? var.alb_origin_domain : var.alb_dns_name
+  alb_origin_host = (var.cloudfront_acm_certificate_arn != "" && var.alb_origin_domain != "") ? var.alb_origin_domain : var.alb_dns_name
   # AWS Managed CloudFront Cache & Origin Request Policy IDs
   caching_optimized_policy_id      = "658327ea-f89d-4fab-a63d-7e88639e58f6"
   caching_disabled_policy_id       = "4135ea2d-6df8-44a3-9df3-4b5a84be39ad"
@@ -100,7 +100,7 @@ resource "aws_cloudfront_distribution" "cdn" {
     custom_origin_config {
       http_port              = 80
       https_port             = 443
-      origin_protocol_policy = "https-only"
+      origin_protocol_policy = var.cloudfront_acm_certificate_arn != "" ? "https-only" : "http-only"
       origin_ssl_protocols   = ["TLSv1.2"]
     }
   }
@@ -140,7 +140,7 @@ resource "aws_cloudfront_distribution" "cdn" {
 
   # Never cache Next.js API handlers, Medusa Storefront API, webhooks, or Workshop Admin routes
   dynamic "ordered_cache_behavior" {
-    for_each = ["/api/*", "/store/*", "/admin/*", "/auth/*", "/webhooks/*", "/hooks/*"]
+    for_each = ["/api/*", "/store/*", "/admin/*", "/app", "/app/*", "/auth/*", "/webhooks/*", "/hooks/*"]
     content {
       path_pattern             = ordered_cache_behavior.value
       target_origin_id         = "alb-corewave-origin"

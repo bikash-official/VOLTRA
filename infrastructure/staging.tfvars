@@ -28,13 +28,21 @@ supabase_storage_bucket     = "media"
 supabase_storage_endpoint   = ""
 supabase_storage_public_url = ""
 
-# Clean CoreWave staging domain (Option A: dedicated corewave.com.au Route 53 hosted zone;
-# Option B: neutral staging domain owned by CoreWave; zero external project domains).
-# Populate route53_zone_id with the new CoreWave Route 53 Hosted Zone ID before `terraform apply`.
-storefront_domain       = "staging.corewave.com.au"
-api_domain              = "api-staging.corewave.com.au"
-alb_origin_domain       = "origin-staging.corewave.com.au"
-include_www_alias       = false
-manage_acm_certificates = true
-manage_dns_records      = true
-route53_zone_id         = ""
+# Clean CoreWave staging configuration.
+# Uses CloudFront default HTTPS (*.cloudfront.net) + Supabase Postgres/Storage
+# until a custom CoreWave domain + Route 53 Hosted Zone ID is provided.
+storefront_domain          = "staging.corewave.com.au"
+api_domain                 = "api-staging.corewave.com.au"
+alb_origin_domain          = ""
+include_www_alias          = false
+manage_acm_certificates    = false
+manage_dns_records         = false
+use_cloudfront_default_tls = true
+route53_zone_id            = ""
+api_base_url_override      = "https://d24snzp7x5wine.cloudfront.net"
+additional_cors_origins = [
+  "https://d24snzp7x5wine.cloudfront.net",
+  "https://voltra-new-bikash-yadav-s-projects.vercel.app",
+  "https://voltra-new.vercel.app",
+  "https://voltra-bikash-yadav-s-projects.vercel.app",
+]

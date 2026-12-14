@@ -17,6 +17,12 @@ const nextConfig = {
             "localhost:8000",
             "staging.corewave.com.au",
             "origin-staging.corewave.com.au",
+            "voltra-new-bikash-yadav-s-projects.vercel.app",
+            "voltra-new.vercel.app",
+            "*.vercel.app",
+            process.env.VERCEL_URL || "",
+            process.env.VERCEL_BRANCH_URL || "",
+            process.env.VERCEL_PROJECT_PRODUCTION_URL || "",
             "corewave.com.au",
             "www.corewave.com.au",
             "origin.corewave.com.au",
@@ -52,6 +58,7 @@ const nextConfig = {
         "'self'",
         backendOrigin,
         "https://api.corewave.com.au",
+        "https://*.cloudfront.net",
         "https://*.supabase.co",
       ])
     ).join(" ")

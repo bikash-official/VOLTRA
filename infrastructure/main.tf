@@ -58,6 +58,8 @@ module "compute" {
   ecs_storefront_cpu          = var.ecs_storefront_cpu
   ecs_storefront_memory       = var.ecs_storefront_memory
   waf_mode                    = var.waf_mode
+  additional_cors_origins     = var.additional_cors_origins
+  api_base_url_override       = var.api_base_url_override
 
   depends_on = [terraform_data.acm_certificate_guard]
 }
