@@ -295,6 +295,22 @@ resource "aws_lb_listener_rule" "backend_admin_api_paths" {
   }
 }
 
+resource "aws_lb_listener_rule" "backend_static_paths" {
+  listener_arn = local.active_listener_arn
+  priority     = 24
+
+  action {
+    type             = "forward"
+    target_group_arn = aws_lb_target_group.backend.arn
+  }
+
+  condition {
+    path_pattern {
+      values = ["/static/*"]
+    }
+  }
+}
+
 resource "aws_lb_listener_rule" "backend_webhook_paths" {
   listener_arn = local.active_listener_arn
   priority     = 25
