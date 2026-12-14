@@ -126,6 +126,16 @@ if (isHttpsProd) {
   }
 }
 
+const explicitAdminCookieSecure = normalizeOptionalEnv(
+  process.env.ADMIN_SESSION_COOKIE_SECURE
+).toLowerCase();
+const adminSessionCookieSecure =
+  explicitAdminCookieSecure === "false"
+    ? false
+    : explicitAdminCookieSecure === "true"
+    ? true
+    : !isLocalHttpBackend;
+
 const adminBackendUrl =
   normalizeOptionalEnv(process.env.MEDUSA_ADMIN_BACKEND_URL) ||
   normalizeOptionalEnv(process.env.MEDUSA_BACKEND_URL);
@@ -150,9 +160,9 @@ module.exports = defineConfig({
           },
         }
       : {}),
-    cookieOptions: isLocalHttpBackend
-      ? { secure: false, sameSite: "lax" }
-      : { secure: true, sameSite: "lax", httpOnly: true },
+    cookieOptions: adminSessionCookieSecure
+      ? { secure: true, sameSite: "lax", httpOnly: true }
+      : { secure: false, sameSite: "lax", httpOnly: true },
     http: {
       storeCors: process.env.STORE_CORS!,
       adminCors: process.env.ADMIN_CORS!,

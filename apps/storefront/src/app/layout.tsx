@@ -48,9 +48,15 @@ export default function RootLayout(props: { children: React.ReactNode }) {
       className={`${GeistSans.variable} ${GeistMono.variable} ${spaceGrotesk.variable}`}
     >
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
         <link rel="ucp" href="/.well-known/ucp" />
       </head>
-      <body className="font-sans bg-surface-page text-voltra-dark antialiased">
+      <body className="font-sans bg-surface-page text-voltra-dark leading-[1.6] antialiased">
         <MotionProvider>
           <main className="relative min-h-screen">{props.children}</main>
           <Toaster className="z-[99999]" position="bottom-left" />

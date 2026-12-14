@@ -328,12 +328,12 @@ export default function ProductActions({
     <div className="flex flex-col gap-5 rounded-card border border-border-subtle bg-surface-page p-5 tablet:p-6 shadow-card-rest w-full">
       {/* Header Hierarchy: Brand -> H1 Title -> SKU / MPN */}
       <div id="product-info" className="flex flex-col gap-2">
-        <span className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+        <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500">
           {brandName}
         </span>
 
         <h1
-          className="text-2xl tablet:text-display-lg font-bold text-voltra-dark leading-tight"
+          className="font-display text-2xl tablet:text-[2rem] font-semibold tracking-[-0.02em] leading-[1.18] text-voltra-dark"
           data-testid="product-title"
         >
           {pricedProduct.title}

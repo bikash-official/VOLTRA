@@ -5,9 +5,10 @@ import LocalizedClientLink from "@/modules/common/components/localized-client-li
 import LogoIcon from "@/modules/common/icons/logo"
 import {
   PAYMENT_BADGES,
+  PaymentBrandMark,
   SimpleSocialIcon,
 } from "@/modules/common/icons/simple-brand-icons"
-import { Clock, MapPin } from "@medusajs/icons"
+import { Clock, MapPin, Phone } from "@medusajs/icons"
 
 const SOCIAL_CHANNELS: Array<{
   network: "facebook" | "instagram" | "youtube" | "x" | "linkedin"
@@ -91,14 +92,25 @@ export default async function Footer() {
                   </div>
                 </div>
               </div>
+              <div className="flex items-start gap-2.5">
+                <Phone className="w-4 h-4 text-voltra-cyan shrink-0 mt-0.5" />
+                <div>
+                  <div className="font-semibold text-white">
+                    Sales &amp; Workshop Desk
+                  </div>
+                  <div className="text-slate-400 font-mono">
+                    +61 2 8000 0000 (Dev Placeholder)
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
           {/* 5 Columns */}
-          <div className="large:col-span-9 grid grid-cols-2 sm:grid-cols-3 large:grid-cols-5 gap-8">
+          <div className="large:col-span-9 grid grid-cols-2 tablet:grid-cols-3 large:grid-cols-5 gap-8 items-start">
             {/* Col 1: Help */}
             <div className="flex flex-col gap-3">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-white">
+              <h3 className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-white">
                 Help
               </h3>
               <ul className="flex flex-col gap-2 text-xs text-slate-300">
@@ -155,7 +167,7 @@ export default async function Footer() {
 
             {/* Col 2: My Account */}
             <div className="flex flex-col gap-3">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-white">
+              <h3 className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-white">
                 My Account
               </h3>
               <ul className="flex flex-col gap-2 text-xs text-slate-300">
@@ -212,7 +224,7 @@ export default async function Footer() {
 
             {/* Col 3: About VOLTRA */}
             <div className="flex flex-col gap-3">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-white">
+              <h3 className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-white">
                 About VOLTRA
               </h3>
               <ul className="flex flex-col gap-2 text-xs text-slate-300">
@@ -269,7 +281,7 @@ export default async function Footer() {
 
             {/* Col 4: Products */}
             <div className="flex flex-col gap-3">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-white">
+              <h3 className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-white">
                 Products
               </h3>
               <ul className="flex flex-col gap-2 text-xs text-slate-300">
@@ -320,7 +332,7 @@ export default async function Footer() {
 
             {/* Col 5: Deal Alerts & Socials */}
             <div className="col-span-2 sm:col-span-3 large:col-span-1 flex flex-col gap-3">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-white">
+              <h3 className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-white">
                 Deal Alerts
               </h3>
               <p className="text-xs text-slate-400">
@@ -351,28 +363,32 @@ export default async function Footer() {
 
         {/* Payment Badges Row */}
         <div
-          className="flex flex-col small:flex-row items-start small:items-center justify-between gap-4 py-6 border-b border-slate-800/80"
+          className="flex flex-col small:flex-row items-start small:items-center justify-between gap-4 py-6 border-b border-white/10"
           data-testid="footer-payment-badges"
         >
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-slate-300 mr-1">
               Supported Checkout Options
             </span>
-            {PAYMENT_BADGES.map((badge) => (
-              <span
-                key={badge.id}
-                title={`${badge.label} (Placeholder badge — Local Dev uses Pay by Invoice)`}
-                className="inline-flex items-center rounded-control border border-voltra-cyan/30 bg-voltra-elevated px-2.5 py-1 font-mono text-[10px] font-bold tracking-wider text-voltra-cyan"
-              >
-                {badge.short}
-              </span>
-            ))}
+            <ul className="flex flex-wrap items-center gap-2" aria-label="Supported payment methods">
+              {PAYMENT_BADGES.map((badge) => (
+                <li key={badge.id}>
+                  <span
+                    aria-label={badge.label}
+                    title={`${badge.label} (Supported once Stripe keys are configured)`}
+                    className="inline-flex h-8 min-w-[54px] items-center justify-center rounded-control border border-white/15 bg-voltra-elevated px-2.5"
+                  >
+                    <PaymentBrandMark id={badge.id} className="h-4 w-auto" />
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <span className="text-[11px] text-slate-400">
+          <p className="text-xs text-slate-400 max-w-md small:text-right leading-relaxed">
             Pay by Invoice active for sandbox &amp; B2B checkout · Stripe card
             payments activate automatically once keys are loaded in Secrets
             Manager
-          </span>
+          </p>
         </div>
 
         {/* Legal & Bottom Copyright Row */}
@@ -387,6 +403,10 @@ export default async function Footer() {
             <span className="font-mono text-[11px]">
               ABN 00 000 000 000 (Dev Placeholder)
             </span>
+            <span aria-hidden="true" className="text-slate-600">
+              ·
+            </span>
+            <span>All prices include 10% GST where applicable</span>
             <span aria-hidden="true" className="text-slate-600">
               ·
             </span>
@@ -407,34 +427,6 @@ export default async function Footer() {
             <VoltraFooterBadge />
           </div>
         </div>
-      </div>
-
-      {/* Giant Cyan VOLTRA Watermark */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none select-none w-full overflow-hidden pt-2 pb-1 text-center"
-        data-testid="footer-voltra-watermark"
-      >
-        <svg
-          role="presentation"
-          aria-hidden="true"
-          viewBox="0 0 1200 170"
-          className="mx-auto block w-full max-w-[1440px] h-auto max-h-[140px]"
-        >
-          <text
-            x="50%"
-            y="80%"
-            textAnchor="middle"
-            fill="rgba(0, 229, 255, 0.09)"
-            fontFamily="var(--font-voltra-display), var(--font-geist-sans), system-ui, sans-serif"
-            fontStyle="italic"
-            fontWeight="900"
-            fontSize="148"
-            letterSpacing="24"
-          >
-            VOLTRA
-          </text>
-        </svg>
       </div>
     </footer>
   )

@@ -62,7 +62,7 @@ export default function TrendingNow({
       <div className="flex items-center justify-between mb-5">
         <h2
           id="trending-now-heading"
-          className="text-xl small:text-2xl font-bold text-voltra-dark flex items-center gap-2"
+          className="font-display text-xl small:text-2xl font-semibold tracking-[-0.015em] text-voltra-dark flex items-center gap-2"
         >
           <span>{section?.title || "Trending Now"}</span>
           <span

@@ -67,7 +67,7 @@ export default function NewArrivalsCarousel({
         <div>
           <h2
             id="new-arrivals-heading"
-            className="text-xl small:text-2xl font-bold text-voltra-dark"
+            className="font-display text-xl small:text-2xl font-semibold tracking-[-0.015em] text-voltra-dark"
           >
             {title}
           </h2>

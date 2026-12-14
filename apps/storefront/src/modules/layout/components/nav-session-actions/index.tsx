@@ -8,30 +8,53 @@ import LocalizedClientLink from "@/modules/common/components/localized-client-li
 import FilePlus from "@/modules/common/icons/file-plus"
 import { RequestQuoteConfirmation } from "@/modules/quotes/components/request-quote-confirmation"
 import { RequestQuotePrompt } from "@/modules/quotes/components/request-quote-prompt"
+import { forwardRef, type ButtonHTMLAttributes } from "react"
 
-const QuoteButton = () => (
-  <button
-    type="button"
-    aria-label="Request a business quote"
-    className="inline-flex h-9 items-center gap-1.5 rounded-control px-2.5 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-voltra-cyan active:scale-[0.98] transition-[background-color,color,transform] duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan"
-  >
-    <FilePlus />
-    <span className="hidden small:inline-block">Quote</span>
-  </button>
-)
+const quotePillClasses =
+  "inline-flex h-9 items-center gap-1.5 rounded-control border border-voltra-cyan/55 bg-voltra-elevated px-3 text-sm font-medium text-white hover:border-voltra-cyan hover:text-voltra-cyan active:scale-[0.98] transition-[background-color,border-color,color,transform] duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan"
+
+const QuoteButton = forwardRef<
+  HTMLButtonElement,
+  ButtonHTMLAttributes<HTMLButtonElement>
+>(function QuoteButton({ className, ...props }, ref) {
+  return (
+    <button
+      ref={ref}
+      type="button"
+      aria-label="Request a quote"
+      data-testid="nav-quote-button"
+      className={className ? `${quotePillClasses} ${className}` : quotePillClasses}
+      {...props}
+    >
+      <FilePlus className="text-voltra-cyan shrink-0" />
+      <span className="hidden small:inline-block">Quote</span>
+    </button>
+  )
+})
 
 export default function NavSessionActions() {
   const { customer, cart } = useSession()
   const { wishlistIds } = useWishlist()
+  const hasCartItems = Boolean(cart?.items && cart.items.length > 0)
 
   return (
     <>
-      {customer && cart?.items && cart.items.length > 0 ? (
+      {!customer ? (
+        <LocalizedClientLink
+          href="/account?reason=quote"
+          aria-label="Request a quote"
+          data-testid="nav-quote-button"
+          className={quotePillClasses}
+        >
+          <FilePlus className="text-voltra-cyan shrink-0" />
+          <span className="hidden small:inline-block">Quote</span>
+        </LocalizedClientLink>
+      ) : hasCartItems ? (
         <RequestQuoteConfirmation>
           <QuoteButton />
         </RequestQuoteConfirmation>
       ) : (
-        <RequestQuotePrompt>
+        <RequestQuotePrompt isSignedInEmptyCart>
           <QuoteButton />
         </RequestQuotePrompt>
       )}

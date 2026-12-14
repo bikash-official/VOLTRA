@@ -27,9 +27,16 @@ const CartDrawer = ({
     undefined
   )
   const [isOpen, setIsOpen] = useState(false)
+  const [hasOpened, setHasOpened] = useState(false)
 
-  const open = () => setIsOpen(true)
-  const close = () => setIsOpen(false)
+  const open = () => {
+    setHasOpened(true)
+    setIsOpen(true)
+  }
+  const close = () => {
+    cancelTimer()
+    setIsOpen(false)
+  }
 
   const { cart } = useCart()
 
@@ -125,7 +132,7 @@ const CartDrawer = ({
         </span>
       </button>
 
-      {isOpen && (
+      {hasOpened && (
         <CartDrawerPanel
           isOpen={isOpen}
           close={close}

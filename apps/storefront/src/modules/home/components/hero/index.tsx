@@ -291,7 +291,7 @@ export default function Hero({
             </div>
 
             <div className="relative z-10 p-5 pt-0 flex flex-col gap-3">
-              <h2 className="font-display italic text-xl small:text-2xl font-bold uppercase tracking-tight leading-tight text-white">
+              <h2 className="font-display italic text-xl small:text-2xl font-semibold uppercase tracking-[-0.015em] leading-[1.18] text-white">
                 {spotlightTitle}
               </h2>
               <p className="text-xs text-slate-200 leading-relaxed">
@@ -375,7 +375,7 @@ export default function Hero({
                   variants={disableMotion ? undefined : logoReveal}
                   initial={disableMotion ? false : "visible"}
                   animate="visible"
-                  className="inline-flex w-fit items-center gap-2 rounded-control border border-voltra-cyan/50 bg-voltra-cyan-soft-dark/80 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-voltra-cyan"
+                  className="inline-flex w-fit items-center gap-2 rounded-control border border-voltra-cyan/50 bg-voltra-cyan-soft-dark/80 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-voltra-cyan"
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-voltra-cyan" aria-hidden="true" />
                   <span>{activeSlide.badge}</span>
@@ -385,7 +385,7 @@ export default function Hero({
                   variants={disableMotion ? undefined : logoReveal}
                   initial={disableMotion ? false : "visible"}
                   animate="visible"
-                  className="font-display italic text-2xl mobile:text-3xl small:text-display-lg font-bold uppercase tracking-tight text-white text-balance"
+                  className="font-display italic text-[1.65rem] mobile:text-[1.95rem] tablet:text-[2.25rem] small:text-display-lg font-bold uppercase tracking-[-0.02em] leading-[1.1] text-white text-balance"
                 >
                   {activeSlide.title}
                 </m.h1>

@@ -20,6 +20,8 @@ import {
 import { StoreCart } from "@medusajs/types"
 import { Text } from "@medusajs/ui"
 import { AnimatePresence, m, useReducedMotion } from "motion/react"
+import { useEffect, useState } from "react"
+import { createPortal } from "react-dom"
 
 export default function CartDrawerPanel({
   isOpen,
@@ -47,6 +49,7 @@ export default function CartDrawerPanel({
   spendLimitExceeded: boolean
 }) {
   const shouldReduceMotion = useReducedMotion()
+  const [isMounted, setIsMounted] = useState(false)
   const items = cart?.items || []
   const promotions = cart?.promotions || []
   const checkoutStep = cart ? getCheckoutStep(cart) : undefined
@@ -55,17 +58,41 @@ export default function CartDrawerPanel({
     : "/checkout"
   const isAud = cart?.currency_code?.toLowerCase() === "aud"
 
-  return (
+  useEffect(() => {
+    setIsMounted(true)
+  }, [])
+
+  useEffect(() => {
+    if (!isOpen || typeof document === "undefined") {
+      return
+    }
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    return () => {
+      document.body.style.overflow = previousOverflow
+    }
+  }, [isOpen])
+
+  if (!isMounted || typeof document === "undefined") {
+    return null
+  }
+
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50">
+        <div
+          className="fixed inset-0 z-[90]"
+          data-testid="cart-drawer-portal"
+        >
           <m.div
             initial={shouldReduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={shouldReduceMotion ? undefined : { opacity: 0 }}
             transition={{ duration: 0.2, ease: VT_EASE_EXPO }}
             onClick={close}
-            className="fixed inset-0 bg-surface-glass-dark backdrop-blur-sm"
+            aria-hidden="true"
+            data-testid="cart-drawer-backdrop"
+            className="fixed inset-0 z-[90] bg-voltra-black/75 backdrop-blur-sm"
           />
 
           <m.aside
@@ -77,15 +104,15 @@ export default function CartDrawerPanel({
             initial={shouldReduceMotion ? false : "hidden"}
             animate="visible"
             exit={shouldReduceMotion ? undefined : "exit"}
-            className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-surface-subtle shadow-drawer border-l border-border-subtle"
+            className="fixed inset-y-0 right-0 z-[100] flex h-dvh w-full max-w-md flex-col bg-white shadow-drawer border-l border-border-subtle"
             data-testid="cart-drawer"
           >
-            <div className="flex items-center justify-between border-b border-border-subtle bg-white px-5 h-[72px] shrink-0">
+            <div className="flex items-center justify-between border-b border-border-subtle bg-white px-6 h-[72px] shrink-0">
               <div>
-                <h2 className="text-base font-semibold text-voltra-dark">
+                <h2 className="font-display text-base font-semibold text-voltra-dark">
                   Shopping Cart
                 </h2>
-                <p className="text-xs text-neutral-500 tabular-nums">
+                <p className="text-xs text-text-muted tabular-nums">
                   {totalItems} {totalItems === 1 ? "item" : "items"}
                 </p>
               </div>
@@ -93,7 +120,7 @@ export default function CartDrawerPanel({
                 type="button"
                 onClick={close}
                 aria-label="Close cart drawer"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-control text-neutral-500 hover:bg-surface-muted hover:text-voltra-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-control border border-transparent text-text-secondary hover:bg-surface-muted hover:text-voltra-dark active:scale-[0.98] transition-[background-color,color,transform] duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan"
               >
                 <XMark />
               </button>
@@ -169,32 +196,32 @@ export default function CartDrawerPanel({
                     <LocalizedClientLink
                       href="/cart"
                       onClick={close}
-                      className="inline-flex h-10 w-full items-center justify-center rounded-control border border-border-subtle bg-surface-subtle text-sm font-semibold text-voltra-dark hover:border-border-strong hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                      className="inline-flex h-10 w-full items-center justify-center rounded-control border border-border-subtle bg-surface-subtle text-sm font-semibold text-voltra-dark hover:border-border-strong hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan"
                     >
-                      View Full Cart
+                      View Cart
                     </LocalizedClientLink>
 
                     <LocalizedClientLink
                       href={checkoutPath}
                       onClick={close}
-                      className={`inline-flex h-11 w-full items-center justify-center gap-2 rounded-control text-sm font-semibold text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus ${
+                      className={`inline-flex h-11 w-full items-center justify-center gap-2 rounded-control text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan ${
                         spendLimitExceeded
                           ? "pointer-events-none bg-neutral-300 text-neutral-600"
-                          : "bg-voltra-cyan-text hover:bg-voltra-cyan-text-hover"
+                          : "bg-voltra-cyan text-voltra-black hover:bg-voltra-cyan-hover"
                       }`}
                     >
                       <LockClosedSolidMini />
                       <span>
                         {spendLimitExceeded
                           ? "Spending Limit Exceeded"
-                          : "Secure Checkout"}
+                          : "Checkout"}
                       </span>
                     </LocalizedClientLink>
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
+              <div className="flex flex-1 flex-col items-center justify-center bg-white p-8 text-center">
                 <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-voltra-cyan-soft text-voltra-cyan-text border border-voltra-cyan-text/20">
                   <ShoppingBag fill="currentColor" />
                 </div>
@@ -218,6 +245,7 @@ export default function CartDrawerPanel({
           </m.aside>
         </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   )
 }

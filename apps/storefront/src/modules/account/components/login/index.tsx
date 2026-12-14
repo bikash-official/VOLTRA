@@ -5,7 +5,7 @@ import { SubmitButton } from "@/modules/checkout/components/submit-button"
 import Button from "@/modules/common/components/button"
 import Input from "@/modules/common/components/input"
 import { Checkbox, Text } from "@medusajs/ui"
-import { useActionState } from "react"
+import { useActionState, useEffect, useState } from "react"
 
 type Props = {
   setCurrentView: (view: LOGIN_VIEW) => void
@@ -13,12 +13,29 @@ type Props = {
 
 const Login = ({ setCurrentView }: Props) => {
   const [message, formAction] = useActionState(login, null)
+  const [isQuoteRedirect, setIsQuoteRedirect] = useState(false)
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const reason = new URLSearchParams(window.location.search).get("reason")
+      setIsQuoteRedirect(reason === "quote")
+    }
+  }, [])
 
   return (
     <div
       className="max-w-sm w-full h-full flex flex-col justify-center gap-6 my-auto"
       data-testid="login-page"
     >
+      {isQuoteRedirect && (
+        <div
+          data-testid="quote-signin-notice"
+          className="rounded-control border border-voltra-cyan-text/30 bg-voltra-cyan-soft px-3.5 py-2.5 text-xs font-medium text-voltra-dark"
+        >
+          Sign in to request a corporate quote — or register a VOLTRA B2B
+          company account below.
+        </div>
+      )}
       <div className="mb-1">
         <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-voltra-cyan-hover font-semibold mb-1.5">
           VOLTRA Australia

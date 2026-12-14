@@ -253,12 +253,12 @@ export function ProductCard({
           href={`/products/${handle}`}
           className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
         >
-          <p className="mb-1 truncate text-xs font-medium text-neutral-500">
+          <p className="mb-1 truncate text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500">
             {brand}
           </p>
           <h3
             data-testid="product-title"
-            className="font-sans text-sm font-semibold leading-snug text-voltra-dark line-clamp-2 min-h-[2.5rem] transition-colors duration-micro group-hover:text-voltra-cyan-text"
+            className="font-sans text-sm font-semibold leading-[1.25] tracking-[-0.01em] text-voltra-dark line-clamp-2 min-h-[2.25rem] transition-colors duration-micro group-hover:text-voltra-cyan-text"
           >
             {title}
           </h3>
@@ -338,7 +338,7 @@ export function ProductCard({
               <span
                 data-testid="price"
                 className={clx(
-                  "font-mono text-lg font-bold tabular-nums",
+                  "font-mono text-base small:text-lg font-semibold tabular-nums tracking-[-0.01em]",
                   isOnSale ? "text-voltra-cyan-text" : "text-voltra-dark"
                 )}
               >

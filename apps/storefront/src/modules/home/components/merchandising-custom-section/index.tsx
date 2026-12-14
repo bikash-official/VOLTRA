@@ -41,7 +41,7 @@ export default function MerchandisingCustomSection({
           <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-voltra-cyan">
             {section.linked_collection?.title || section.kind.replace(/_/g, " ")}
           </span>
-          <h2 className="mt-1 text-xl small:text-2xl font-bold text-white">
+          <h2 className="mt-1 font-display text-xl small:text-2xl font-semibold tracking-[-0.015em] text-white">
             {section.title}
           </h2>
           {section.subtitle && (

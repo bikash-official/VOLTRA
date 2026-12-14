@@ -66,19 +66,23 @@ const config: Config = {
       fontSize: {
         "display-xl": [
           "3rem",
-          { lineHeight: "1.08", letterSpacing: "-0.025em", fontWeight: "700" },
+          { lineHeight: "1.06", letterSpacing: "-0.02em", fontWeight: "700" },
         ],
         "display-lg": [
           "2.25rem",
-          { lineHeight: "1.12", letterSpacing: "-0.02em", fontWeight: "700" },
+          { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "700" },
         ],
         "heading-md": [
           "1.5rem",
-          { lineHeight: "1.25", letterSpacing: "-0.015em", fontWeight: "600" },
+          { lineHeight: "1.22", letterSpacing: "-0.015em", fontWeight: "600" },
+        ],
+        "heading-sm": [
+          "1.25rem",
+          { lineHeight: "1.25", letterSpacing: "-0.01em", fontWeight: "600" },
         ],
         "spec-label": [
           "0.75rem",
-          { lineHeight: "1.35", letterSpacing: "0.02em", fontWeight: "500" },
+          { lineHeight: "1.35", letterSpacing: "0.08em", fontWeight: "500" },
         ],
       },
       maxWidth: {

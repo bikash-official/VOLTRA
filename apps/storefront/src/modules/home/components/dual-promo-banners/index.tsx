@@ -60,7 +60,7 @@ export default function DualPromoBanners() {
               <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-voltra-cyan">
                 {banner.eyebrow}
               </span>
-              <h3 className="text-xl small:text-2xl font-bold leading-snug text-white">
+              <h3 className="font-display text-xl small:text-2xl font-semibold tracking-[-0.015em] leading-snug text-white">
                 {banner.title}
               </h3>
               <p className="text-xs small:text-sm text-slate-200 leading-relaxed">

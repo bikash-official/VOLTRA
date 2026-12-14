@@ -41,11 +41,158 @@ export function SimpleSocialIcon({
   }
 }
 
-export const PAYMENT_BADGES = [
-  { id: "visa", label: "Visa", short: "VISA" },
-  { id: "mastercard", label: "Mastercard", short: "MC" },
-  { id: "amex", label: "American Express", short: "AMEX" },
-  { id: "paypal", label: "PayPal", short: "PayPal" },
-  { id: "apple-pay", label: "Apple Pay", short: "Apple Pay" },
-  { id: "google-pay", label: "Google Pay", short: "G Pay" },
-] as const
+export type PaymentBadgeId =
+  | "visa"
+  | "mastercard"
+  | "amex"
+  | "paypal"
+  | "apple-pay"
+  | "google-pay"
+
+export const PAYMENT_BADGES: Array<{
+  id: PaymentBadgeId
+  label: string
+}> = [
+  { id: "visa", label: "Visa" },
+  { id: "mastercard", label: "Mastercard" },
+  { id: "amex", label: "American Express" },
+  { id: "paypal", label: "PayPal" },
+  { id: "apple-pay", label: "Apple Pay" },
+  { id: "google-pay", label: "Google Pay" },
+]
+
+export function PaymentBrandMark({
+  id,
+  className = "h-5 w-auto",
+}: {
+  id: PaymentBadgeId
+  className?: string
+}) {
+  switch (id) {
+    case "visa":
+      return (
+        <svg viewBox="0 0 64 20" className={className} aria-hidden="true">
+          <text
+            x="32"
+            y="15"
+            textAnchor="middle"
+            fill="#FFFFFF"
+            fontFamily="system-ui, -apple-system, sans-serif"
+            fontStyle="italic"
+            fontWeight="800"
+            fontSize="14"
+            letterSpacing="1.5"
+          >
+            VISA
+          </text>
+          <path d="M5 4h8l-2 3.5H3.5L5 4Z" fill="#F7B600" />
+        </svg>
+      )
+    case "mastercard":
+      return (
+        <svg viewBox="0 0 44 24" className={className} aria-hidden="true">
+          <circle cx="15" cy="12" r="8" fill="#EB001B" />
+          <circle cx="27" cy="12" r="8" fill="#F79E1B" />
+          <path
+            d="M21 5.75a8 8 0 0 1 0 12.5 8 8 0 0 1 0-12.5Z"
+            fill="#FF5F00"
+          />
+        </svg>
+      )
+    case "amex":
+      return (
+        <svg viewBox="0 0 56 20" className={className} aria-hidden="true">
+          <rect x="0" y="1" width="56" height="18" rx="3" fill="#016FD0" />
+          <text
+            x="28"
+            y="14"
+            textAnchor="middle"
+            fill="#FFFFFF"
+            fontFamily="system-ui, -apple-system, sans-serif"
+            fontWeight="700"
+            fontSize="10"
+            letterSpacing="1"
+          >
+            AMEX
+          </text>
+        </svg>
+      )
+    case "paypal":
+      return (
+        <svg viewBox="0 0 74 20" className={className} aria-hidden="true">
+          <path
+            d="M7.2 3h4.5c2.2 0 3.6 1 3.3 3.1-.3 2.5-2 3.8-4.5 3.8H9.2L8.4 15H5.5L7.2 3Z"
+            fill="#0079C1"
+          />
+          <path
+            d="M10.4 6h4c2 0 3.2.9 2.9 2.8-.3 2.2-1.8 3.4-4 3.4h-1.2L11.4 17H8.8l1.6-11Z"
+            fill="#00457C"
+          />
+          <text
+            x="45"
+            y="14"
+            textAnchor="middle"
+            fill="#FFFFFF"
+            fontFamily="system-ui, -apple-system, sans-serif"
+            fontWeight="700"
+            fontSize="11"
+          >
+            PayPal
+          </text>
+        </svg>
+      )
+    case "apple-pay":
+      return (
+        <svg viewBox="0 0 66 20" className={className} aria-hidden="true">
+          <path
+            d="M15.4 6.1c.6-.7 1-1.7.9-2.7-.9 0-2 .6-2.6 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.6-1.2Zm.8 1.5c-1.4-.1-2.6.8-3.3.8-.7 0-1.7-.7-2.8-.7-1.5 0-2.8.9-3.6 2.2-1.5 2.7-.4 6.6 1.1 8.8.7 1.1 1.6 2.2 2.7 2.2 1.1 0 1.5-.7 2.8-.7 1.3 0 1.7.7 2.8.7 1.2 0 1.9-1 2.7-2.1.8-1.2 1.2-2.4 1.2-2.5 0-.1-2.3-.9-2.3-3.5 0-2.2 1.8-3.2 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7Z"
+            transform="translate(0 -1.5) scale(0.85)"
+            fill="#FFFFFF"
+          />
+          <text
+            x="40"
+            y="14"
+            textAnchor="middle"
+            fill="#FFFFFF"
+            fontFamily="system-ui, -apple-system, sans-serif"
+            fontWeight="600"
+            fontSize="12"
+          >
+            Pay
+          </text>
+        </svg>
+      )
+    case "google-pay":
+      return (
+        <svg viewBox="0 0 64 20" className={className} aria-hidden="true">
+          <path
+            d="M17.64 10.2c0-.57-.05-1.12-.15-1.64H10v3.1h4.29a3.66 3.66 0 0 1-1.59 2.4v2h2.57c1.5-1.39 2.37-3.43 2.37-5.86Z"
+            fill="#4285F4"
+          />
+          <path
+            d="M10 18c2.16 0 3.97-.72 5.29-1.94l-2.57-2c-.72.48-1.64.77-2.72.77-2.09 0-3.86-1.41-4.49-3.31H2.85v2.06A7.99 7.99 0 0 0 10 18Z"
+            fill="#34A853"
+          />
+          <path
+            d="M5.51 11.52A4.8 4.8 0 0 1 5.26 10c0-.53.09-1.04.25-1.52V6.42H2.85A7.99 7.99 0 0 0 2 10c0 1.29.31 2.51.85 3.58l2.66-2.06Z"
+            fill="#FBBC05"
+          />
+          <path
+            d="M10 5.17c1.18 0 2.23.41 3.06 1.2l2.3-2.3C13.96 2.79 12.15 2 10 2a7.99 7.99 0 0 0-7.15 4.42l2.66 2.06c.63-1.9 2.4-3.31 4.49-3.31Z"
+            fill="#EA4335"
+          />
+          <text
+            x="40"
+            y="14"
+            textAnchor="middle"
+            fill="#FFFFFF"
+            fontFamily="system-ui, -apple-system, sans-serif"
+            fontWeight="600"
+            fontSize="12"
+          >
+            Pay
+          </text>
+        </svg>
+      )
+  }
+}
