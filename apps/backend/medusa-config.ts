@@ -126,7 +126,18 @@ if (isHttpsProd) {
   }
 }
 
+const adminBackendUrl =
+  normalizeOptionalEnv(process.env.MEDUSA_ADMIN_BACKEND_URL) ||
+  normalizeOptionalEnv(process.env.MEDUSA_BACKEND_URL);
+
 module.exports = defineConfig({
+  ...(adminBackendUrl
+    ? {
+        admin: {
+          backendUrl: adminBackendUrl,
+        },
+      }
+    : {}),
   projectConfig: {
     databaseUrl: resolvedDatabaseUrl,
     ...(redisUrl ? { redisUrl } : {}),

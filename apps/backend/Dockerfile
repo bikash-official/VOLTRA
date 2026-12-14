@@ -12,6 +12,10 @@ COPY apps/storefront/package.json ./apps/storefront/package.json
 RUN pnpm install --frozen-lockfile --filter @voltra/backend...
 
 FROM deps AS builder
+ARG MEDUSA_BACKEND_URL=http://localhost:9000
+ARG MEDUSA_ADMIN_BACKEND_URL=
+ENV MEDUSA_BACKEND_URL=${MEDUSA_BACKEND_URL}
+ENV MEDUSA_ADMIN_BACKEND_URL=${MEDUSA_ADMIN_BACKEND_URL}
 COPY apps/backend ./apps/backend
 RUN pnpm --filter @voltra/backend build
 
