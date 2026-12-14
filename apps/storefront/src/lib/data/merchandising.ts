@@ -1,4 +1,7 @@
 import "server-only"
+import { getOrSetServerTtlCache } from "@/lib/util/server-ttl-cache"
+
+const SIXTY_SEC_MS = 60 * 1000
 
 const BACKEND_URL = (
   process.env.MEDUSA_BACKEND_URL ||
@@ -159,33 +162,47 @@ async function fetchStoreMerchandising<T>(path: string): Promise<T | null> {
 }
 
 export async function getStoreMerchandisingHome(): Promise<StoreMerchandisingHome | null> {
-  return fetchStoreMerchandising<StoreMerchandisingHome>(
-    "/store/merchandising/home"
+  return getOrSetServerTtlCache(
+    "merchandising:home",
+    () => fetchStoreMerchandising<StoreMerchandisingHome>("/store/merchandising/home"),
+    SIXTY_SEC_MS
   )
 }
 
 export async function getStoreAnnouncements(): Promise<
   StoreAnnouncementSlide[]
 > {
-  const res = await fetchStoreMerchandising<{
-    announcements: StoreAnnouncementSlide[]
-  }>("/store/merchandising/announcements")
-  return res?.announcements ?? []
+  return getOrSetServerTtlCache(
+    "merchandising:announcements",
+    async () => {
+      const res = await fetchStoreMerchandising<{
+        announcements: StoreAnnouncementSlide[]
+      }>("/store/merchandising/announcements")
+      return res?.announcements ?? []
+    },
+    SIXTY_SEC_MS
+  )
 }
 
 export async function getStoreActiveCampaigns(): Promise<{
   server_time: string
   campaigns: StoreCampaign[]
 }> {
-  const res = await fetchStoreMerchandising<{
-    server_time: string
-    campaigns: StoreCampaign[]
-  }>("/store/merchandising/active-campaigns")
-  return (
-    res ?? {
-      server_time: new Date().toISOString(),
-      campaigns: [],
-    }
+  return getOrSetServerTtlCache(
+    "merchandising:active-campaigns",
+    async () => {
+      const res = await fetchStoreMerchandising<{
+        server_time: string
+        campaigns: StoreCampaign[]
+      }>("/store/merchandising/active-campaigns")
+      return (
+        res ?? {
+          server_time: new Date().toISOString(),
+          campaigns: [],
+        }
+      )
+    },
+    SIXTY_SEC_MS
   )
 }
 

@@ -37,7 +37,7 @@ const Login = ({ setCurrentView }: Props) => {
         </div>
       )}
       <div className="mb-1">
-        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-voltra-cyan-hover font-semibold mb-1.5">
+        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-voltra-cyan-text font-semibold mb-1.5">
           VOLTRA Australia
         </p>
         <Text className="text-3xl font-bold tracking-tight text-voltra-dark text-left">

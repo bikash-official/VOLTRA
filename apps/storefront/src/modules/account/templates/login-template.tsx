@@ -1,8 +1,10 @@
 "use client"
 
+import { HOME_MEDIA } from "@/lib/util/home-media"
 import Login from "@/modules/account/components/login"
 import Register from "@/modules/account/components/register"
 import LogoIcon from "@/modules/common/icons/logo"
+import SafeImage from "@/modules/common/components/safe-image"
 import { HttpTypes } from "@medusajs/types"
 import { CheckCircleSolid, ShieldCheck } from "@medusajs/icons"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
@@ -53,14 +55,16 @@ const LoginTemplate = ({ regions }: { regions: HttpTypes.StoreRegion[] }) => {
         </div>
 
         <div className="relative overflow-hidden bg-gradient-to-br from-voltra-black via-voltra-dark to-voltra-elevated text-white p-8 small:p-12 flex flex-col justify-between">
+          <SafeImage
+            src={HOME_MEDIA.bannerCustomPc.url}
+            alt={HOME_MEDIA.bannerCustomPc.alt}
+            fill
+            sizes="(max-width: 1023px) 100vw, 50vw"
+            className="object-cover opacity-35"
+          />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-20"
-            style={{
-              backgroundImage:
-                "linear-gradient(to right, rgba(148,163,184,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.18) 1px, transparent 1px)",
-              backgroundSize: "40px 40px",
-            }}
+            className="pointer-events-none absolute inset-0 bg-gradient-to-br from-voltra-black/95 via-voltra-black/80 to-voltra-dark/90"
           />
           <div
             aria-hidden="true"

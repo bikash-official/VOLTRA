@@ -2,21 +2,25 @@
 
 import { sdk } from "@/lib/config"
 import medusaError from "@/lib/util/medusa-error"
+import { getOrSetServerTtlCache } from "@/lib/util/server-ttl-cache"
 import { HttpTypes } from "@medusajs/types"
 import { getCacheOptions } from "./cookies"
 
-export const listRegions = async (): Promise<HttpTypes.StoreRegion[]> => {
-  const next = {
-    ...(await getCacheOptions("regions")),
-  }
+const ONE_HOUR_MS = 60 * 60 * 1000
 
-  return sdk.client
-    .fetch<{ regions: HttpTypes.StoreRegion[] }>(`/store/regions`, {
-      method: "GET",
-      next,
-    })
-    .then(({ regions }: { regions: HttpTypes.StoreRegion[] }) => regions)
-    .catch(medusaError)
+export const listRegions = async (): Promise<HttpTypes.StoreRegion[]> => {
+  return getOrSetServerTtlCache(
+    "regions:list",
+    async () =>
+      sdk.client
+        .fetch<{ regions: HttpTypes.StoreRegion[] }>(`/store/regions`, {
+          method: "GET",
+          next: { revalidate: 3600 },
+        })
+        .then(({ regions }: { regions: HttpTypes.StoreRegion[] }) => regions)
+        .catch(medusaError),
+    ONE_HOUR_MS
+  )
 }
 
 export const retrieveRegion = async (

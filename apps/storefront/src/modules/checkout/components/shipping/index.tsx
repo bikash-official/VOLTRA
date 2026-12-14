@@ -194,7 +194,7 @@ const Shipping: React.FC<ShippingProps> = ({
                         <span className="text-sm font-semibold text-voltra-dark inline-flex items-center gap-1.5">
                           {meta.isClickAndCollect ? (
                             <MapPin
-                              className="w-3.5 h-3.5 text-voltra-cyan-hover shrink-0"
+                              className="w-3.5 h-3.5 text-voltra-cyan-text shrink-0"
                               aria-hidden="true"
                             />
                           ) : (
@@ -244,7 +244,7 @@ const Shipping: React.FC<ShippingProps> = ({
                 >
                   <div className="flex items-start gap-2.5">
                     <MapPin
-                      className="w-4 h-4 text-voltra-cyan-hover mt-0.5 shrink-0"
+                      className="w-4 h-4 text-voltra-cyan-text mt-0.5 shrink-0"
                       aria-hidden="true"
                     />
                     <div className="text-xs leading-relaxed text-voltra-dark">

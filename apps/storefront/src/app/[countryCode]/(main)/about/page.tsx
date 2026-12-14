@@ -33,7 +33,7 @@ export default function AboutPage() {
 
       <div className="grid grid-cols-1 mobile:grid-cols-2 gap-4 my-2">
         <div className="rounded-control border border-border-subtle bg-surface-subtle p-4">
-          <p className="font-mono text-[11px] uppercase tracking-wider text-voltra-cyan-hover font-semibold mb-1">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-voltra-cyan-text font-semibold mb-1">
             01 · Transparent AUD &amp; GST Pricing
           </p>
           <p className="text-sm text-text-secondary">
@@ -44,7 +44,7 @@ export default function AboutPage() {
         </div>
 
         <div className="rounded-control border border-border-subtle bg-surface-subtle p-4">
-          <p className="font-mono text-[11px] uppercase tracking-wider text-voltra-cyan-hover font-semibold mb-1">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-voltra-cyan-text font-semibold mb-1">
             02 · Rule-Checked Custom PC Builder
           </p>
           <p className="text-sm text-text-secondary">
@@ -55,7 +55,7 @@ export default function AboutPage() {
         </div>
 
         <div className="rounded-control border border-border-subtle bg-surface-subtle p-4">
-          <p className="font-mono text-[11px] uppercase tracking-wider text-voltra-cyan-hover font-semibold mb-1">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-voltra-cyan-text font-semibold mb-1">
             03 · 6-Point Workshop QC &amp; Serial Logging
           </p>
           <p className="text-sm text-text-secondary">
@@ -66,7 +66,7 @@ export default function AboutPage() {
         </div>
 
         <div className="rounded-control border border-border-subtle bg-surface-subtle p-4">
-          <p className="font-mono text-[11px] uppercase tracking-wider text-voltra-cyan-hover font-semibold mb-1">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-voltra-cyan-text font-semibold mb-1">
             04 · Corporate &amp; Education Procurement
           </p>
           <p className="text-sm text-text-secondary">

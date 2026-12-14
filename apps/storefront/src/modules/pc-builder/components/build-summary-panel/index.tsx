@@ -78,7 +78,7 @@ function BuildSummaryInner({
       {/* Header & Live AUD Price */}
       <div className="flex items-start justify-between gap-3 border-b border-border-subtle pb-4">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-voltra-cyan-hover font-semibold">
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-voltra-cyan-text font-semibold">
             Custom PC Configuration
           </p>
           <h2 className="text-lg font-bold text-voltra-dark">

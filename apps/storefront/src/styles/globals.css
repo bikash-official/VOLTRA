@@ -38,6 +38,11 @@
     --vt-border-strong-rgb: 209 213 219;
   }
 
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   html {
     scroll-behavior: smooth;
   }
@@ -48,7 +53,35 @@
   }
 }
 
+@keyframes vt-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.vt-marquee-track {
+  animation: vt-marquee 40s linear infinite;
+  will-change: transform;
+}
+
+@media (max-width: 767px) {
+  .vt-marquee-track {
+    animation: none;
+    transform: none;
+    will-change: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .vt-marquee-track {
+    animation: none !important;
+    animation-name: none !important;
+    animation-play-state: paused !important;
+    transform: none !important;
+  }
   *,
   *::before,
   *::after {

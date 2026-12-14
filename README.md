@@ -55,7 +55,7 @@ VOLTRA is an Australia-first computer hardware, gaming systems, custom PC config
 
 ## Default Local Credentials
 
-For full role matrices and operational routes, see [docs/ADMIN.md](./docs/ADMIN.md).
+For the non-technical owner architecture guide, daily workflow, and unified login cheat sheet, see [docs/HOW_IT_WORKS.md](./docs/HOW_IT_WORKS.md). For full role matrices and operational routes, see [docs/ADMIN.md](./docs/ADMIN.md).
 
 | Portal | URL | Email | Password |
 | --- | --- | --- | --- |
@@ -73,7 +73,8 @@ voltra-commerce/
 │   ├── backend/        # @voltra/backend — Commerce API, workflows, modules (company, quote, approval, assembly), Admin UI extensions
 │   └── storefront/     # @voltra/storefront — Next.js 16 App Router storefront, PC Builder, Workshop QC UI
 ├── docs/
-│   └── ADMIN.md        # Operations admin modules, roles, routes & credentials
+│   ├── ADMIN.md        # Operations admin modules, roles, routes & credentials
+│   └── HOW_IT_WORKS.md # Non-technical owner guide, daily workflow & unified URLs
 ├── infrastructure/     # Modular AWS Terraform (ap-southeast-2)
 ├── docker-compose.yml
 ├── DEPLOYMENT_RUNBOOK.md

@@ -7,6 +7,7 @@ import type { CandidateCompatibilityStatus } from "@/lib/pc-builder/compatibilit
 import LocalizedClientLink from "@/modules/common/components/localized-client-link"
 import PlaceholderImage from "@/modules/common/icons/placeholder-image"
 import SafeImage from "@/modules/common/components/safe-image"
+import { isTestSvgAsset } from "@/lib/util/home-media"
 import ShoppingBag from "@/modules/common/icons/shopping-bag"
 import { CheckMini, ExclamationCircle } from "@medusajs/icons"
 import { HttpTypes } from "@medusajs/types"
@@ -157,7 +158,12 @@ export function ProductCard({
                 loading={priority ? "eager" : "lazy"}
                 fetchPriority={priority ? "high" : undefined}
                 sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 24vw"
-                className="object-contain p-4 transition-transform duration-ui ease-standard group-hover:scale-[1.02]"
+                className={clx(
+                  "transition-transform duration-ui ease-standard group-hover:scale-[1.03]",
+                  isTestSvgAsset(thumbnail)
+                    ? "object-contain p-4"
+                    : "object-cover"
+                )}
                 draggable={false}
                 fallback={
                   <div className="flex h-full w-full items-center justify-center">

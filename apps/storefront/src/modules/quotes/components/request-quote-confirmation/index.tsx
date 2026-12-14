@@ -42,11 +42,11 @@ export const RequestQuoteConfirmation = ({
         <Dialog.Content className="z-[100] fixed top-[50%] left-[50%] max-h-[85vh] w-[92vw] max-w-[460px] translate-x-[-50%] translate-y-[-50%] rounded-card border border-border-subtle bg-surface-page p-6 shadow-2xl focus:outline-none">
           <div className="flex items-start justify-between gap-3 border-b border-border-subtle pb-4 mb-4">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-control bg-voltra-cyan/15 text-voltra-cyan-hover">
+              <div className="flex h-9 w-9 items-center justify-center rounded-control bg-voltra-cyan/15 text-voltra-cyan-text">
                 <DocumentText className="w-5 h-5" />
               </div>
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-voltra-cyan-hover font-semibold">
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-voltra-cyan-text font-semibold">
                   B2B Corporate Quote
                 </p>
                 <Dialog.Title className="text-lg font-bold text-voltra-dark">

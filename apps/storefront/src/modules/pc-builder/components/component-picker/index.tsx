@@ -144,7 +144,7 @@ export function ComponentPicker({
       <div className="rounded-card border border-border-subtle bg-surface-page p-4 small:p-5 shadow-card-rest flex flex-col gap-3">
         <div className="flex flex-col tablet:flex-row tablet:items-center justify-between gap-3">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-voltra-cyan-hover font-semibold">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-voltra-cyan-text font-semibold">
               Step {activeStep.stepNumber} of {PC_BUILDER_STEPS.length}
             </p>
             <h2 className="text-xl font-bold text-voltra-dark mt-0.5">

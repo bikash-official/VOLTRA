@@ -24,7 +24,7 @@ export default function CheckoutLayout({
               <span className="text-sm mobile:text-base font-bold tracking-tight text-voltra-dark">
                 VOLTRA
               </span>
-              <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-voltra-cyan-hover font-semibold">
+              <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-voltra-cyan-text font-semibold">
                 Commerce AU · Checkout
               </span>
             </span>

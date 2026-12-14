@@ -148,6 +148,137 @@ export function getCategoryPhoto(handle: string): PromoPhotoAsset {
   return CATEGORY_PHOTO_MAP[handle.toLowerCase()] ?? HOME_MEDIA.bannerCoreFest
 }
 
+export function isTestSvgAsset(url?: string | null): boolean {
+  if (!url || typeof url !== "string") {
+    return false
+  }
+  const lower = url.trim().toLowerCase()
+  return /\.svg($|\?)/i.test(lower)
+}
+
+const PRODUCT_ANGLE_SETS: Record<string, PromoPhotoAsset[]> = {
+  cpus: [
+    HOME_MEDIA.bannerFlashDeals,
+    HOME_MEDIA.heroSpotlight,
+    HOME_MEDIA.bannerCoreFest,
+  ],
+  gpus: [
+    HOME_MEDIA.bannerCustomPc,
+    HOME_MEDIA.heroSpotlight,
+    HOME_MEDIA.promoGamingBonus,
+  ],
+  motherboards: [
+    HOME_MEDIA.bannerFlashDeals,
+    HOME_MEDIA.ram,
+    HOME_MEDIA.heroSpotlight,
+  ],
+  ram: [
+    HOME_MEDIA.ram,
+    HOME_MEDIA.bannerFlashDeals,
+    HOME_MEDIA.heroSpotlight,
+  ],
+  ssds: [
+    HOME_MEDIA.promoSsdDeals,
+    HOME_MEDIA.bannerFlashDeals,
+    HOME_MEDIA.bannerCoreFest,
+  ],
+  hdds: [
+    HOME_MEDIA.promoSsdDeals,
+    HOME_MEDIA.bannerB2B,
+    HOME_MEDIA.bannerFlashDeals,
+  ],
+  "gaming-pcs": [
+    HOME_MEDIA.promoGamingBonus,
+    HOME_MEDIA.heroSpotlight,
+    HOME_MEDIA.cases,
+  ],
+  laptops: [
+    HOME_MEDIA.laptops,
+    HOME_MEDIA.bannerCoreFest,
+    HOME_MEDIA.peripherals,
+  ],
+  monitors: [
+    HOME_MEDIA.monitors,
+    HOME_MEDIA.bannerCoreFest,
+    HOME_MEDIA.promoGamingBonus,
+  ],
+  cooling: [
+    HOME_MEDIA.promoCooling,
+    HOME_MEDIA.heroSpotlight,
+    HOME_MEDIA.cases,
+  ],
+  cases: [
+    HOME_MEDIA.cases,
+    HOME_MEDIA.heroSpotlight,
+    HOME_MEDIA.promoGamingBonus,
+  ],
+  "power-supplies": [
+    HOME_MEDIA.promoCooling,
+    HOME_MEDIA.bannerCustomPc,
+    HOME_MEDIA.cases,
+  ],
+  peripherals: [
+    HOME_MEDIA.peripherals,
+    HOME_MEDIA.monitors,
+    HOME_MEDIA.bannerCoreFest,
+  ],
+  networking: [
+    HOME_MEDIA.bannerB2B,
+    HOME_MEDIA.bannerFlashDeals,
+    HOME_MEDIA.bannerCoreFest,
+  ],
+}
+
+/**
+ * Returns 3 hardware photography angles matched to a product's category or title,
+ * ensuring seeded test SKUs render real multi-angle hardware visuals cleanly.
+ */
+export function getProductPhotoAngles(product: {
+  handle?: string | null
+  title?: string | null
+  categories?: Array<{ handle?: string | null; name?: string | null }> | null
+}): PromoPhotoAsset[] {
+  const categoryHandle =
+    product.categories
+      ?.map((cat) => cat?.handle?.toLowerCase())
+      .find((handle): handle is string => Boolean(handle && PRODUCT_ANGLE_SETS[handle])) ??
+    null
+
+  if (categoryHandle) {
+    return PRODUCT_ANGLE_SETS[categoryHandle]
+  }
+
+  const hay = `${product.handle ?? ""} ${product.title ?? ""}`.toLowerCase()
+  const keywordMap: Array<[RegExp, string]> = [
+    [/rtx|rx-|gpu|geforce|radeon|graphics|vram/, "gpus"],
+    [/ryzen|core-i|cpu|processor|threadripper|lga|am5/, "cpus"],
+    [/mobo|motherboard|b650|x670|z790|chipset/, "motherboards"],
+    [/ddr4|ddr5|ram|dimm|memory|trident|vengeance/, "ram"],
+    [/nvme|ssd|m\.2|pcie-gen/, "ssds"],
+    [/hdd|nas|hard-drive|vaultnas|ironwolf/, "hdds"],
+    [/prebuilt|desktop|workstation|rig|gaming-pc/, "gaming-pcs"],
+    [/laptop|notebook|thinkpad|ultrabook/, "laptops"],
+    [/monitor|oled|ultrawide|display|hz/, "monitors"],
+    [/aio|cooler|fan|liquid|radiator|heatsink/, "cooling"],
+    [/case|chassis|airflow|atx-tower|mid-tower/, "cases"],
+    [/psu|power-supply|watt|80-plus|sfx|atx-3/, "power-supplies"],
+    [/mouse|keyboard|headset|webcam|peripheral/, "peripherals"],
+    [/router|switch|wifi|ethernet|networking|nas-gateway/, "networking"],
+  ]
+
+  for (const [pattern, key] of keywordMap) {
+    if (pattern.test(hay)) {
+      return PRODUCT_ANGLE_SETS[key]
+    }
+  }
+
+  return [
+    HOME_MEDIA.heroSpotlight,
+    HOME_MEDIA.bannerCustomPc,
+    HOME_MEDIA.bannerFlashDeals,
+  ]
+}
+
 const BRAND_DOMAIN_MAP: Record<string, string> = {
   amd: "amd.com",
   intel: "intel.com",

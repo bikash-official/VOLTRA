@@ -1,4 +1,8 @@
 import "server-only"
+import { getOrSetServerTtlCache } from "@/lib/util/server-ttl-cache"
+
+const ONE_HOUR_MS = 60 * 60 * 1000
+const FIVE_MIN_MS = 5 * 60 * 1000
 
 const BACKEND_URL = (
   process.env.MEDUSA_BACKEND_URL ||
@@ -108,123 +112,167 @@ export interface StoreComparableAttribute {
 export async function listPublishedCmsPages(
   type?: "blog" | "guide" | "page_block"
 ): Promise<StoreCmsPage[]> {
-  try {
-    const qs = type ? `?type=${encodeURIComponent(type)}` : ""
-    const res = await fetch(`${BACKEND_URL}/store/content${qs}`, {
-      headers: getStoreHeaders(),
-      cache: "no-store",
-    })
-    if (!res.ok) return []
-    const json = (await res.json()) as { pages?: StoreCmsPage[] }
-    return Array.isArray(json.pages) ? json.pages : []
-  } catch {
-    return []
-  }
+  return getOrSetServerTtlCache(
+    `cms:pages:${type ?? "all"}`,
+    async () => {
+      try {
+        const qs = type ? `?type=${encodeURIComponent(type)}` : ""
+        const res = await fetch(`${BACKEND_URL}/store/content${qs}`, {
+          headers: getStoreHeaders(),
+          next: { revalidate: 300 },
+        })
+        if (!res.ok) return []
+        const json = (await res.json()) as { pages?: StoreCmsPage[] }
+        return Array.isArray(json.pages) ? json.pages : []
+      } catch {
+        return []
+      }
+    },
+    FIVE_MIN_MS
+  )
 }
 
 export async function getPublishedCmsPageBySlug(
   slug: string
 ): Promise<StoreCmsPage | null> {
-  try {
-    const res = await fetch(
-      `${BACKEND_URL}/store/content/${encodeURIComponent(slug)}`,
-      {
-        headers: getStoreHeaders(),
-        cache: "no-store",
+  return getOrSetServerTtlCache(
+    `cms:slug:${slug}`,
+    async () => {
+      try {
+        const res = await fetch(
+          `${BACKEND_URL}/store/content/${encodeURIComponent(slug)}`,
+          {
+            headers: getStoreHeaders(),
+            next: { revalidate: 300 },
+          }
+        )
+        if (!res.ok) return null
+        const json = (await res.json()) as { page?: StoreCmsPage }
+        return json.page ?? null
+      } catch {
+        return null
       }
-    )
-    if (!res.ok) return null
-    const json = (await res.json()) as { page?: StoreCmsPage }
-    return json.page ?? null
-  } catch {
-    return null
-  }
+    },
+    FIVE_MIN_MS
+  )
 }
 
 export async function listStoreActiveCoupons(
   collectionHandle?: string
 ): Promise<StoreCouponDto[]> {
-  try {
-    const qs = collectionHandle
-      ? `?collection=${encodeURIComponent(collectionHandle)}`
-      : ""
-    const res = await fetch(`${BACKEND_URL}/store/coupons${qs}`, {
-      headers: getStoreHeaders(),
-      cache: "no-store",
-    })
-    if (!res.ok) return []
-    const json = (await res.json()) as { coupons?: StoreCouponDto[] }
-    return Array.isArray(json.coupons) ? json.coupons : []
-  } catch {
-    return []
-  }
+  return getOrSetServerTtlCache(
+    `coupons:active:${collectionHandle ?? "all"}`,
+    async () => {
+      try {
+        const qs = collectionHandle
+          ? `?collection=${encodeURIComponent(collectionHandle)}`
+          : ""
+        const res = await fetch(`${BACKEND_URL}/store/coupons${qs}`, {
+          headers: getStoreHeaders(),
+          next: { revalidate: 300 },
+        })
+        if (!res.ok) return []
+        const json = (await res.json()) as { coupons?: StoreCouponDto[] }
+        return Array.isArray(json.coupons) ? json.coupons : []
+      } catch {
+        return []
+      }
+    },
+    FIVE_MIN_MS
+  )
 }
 
 export async function listStoreModuleBrands(options?: {
   featured?: boolean
 }): Promise<StoreModuleBrand[]> {
-  try {
-    const qs = options?.featured ? "?featured=true" : ""
-    const res = await fetch(`${BACKEND_URL}/store/brands${qs}`, {
-      headers: getStoreHeaders(),
-      cache: "no-store",
-    })
-    if (!res.ok) return []
-    const json = (await res.json()) as { brands?: StoreModuleBrand[] }
-    return Array.isArray(json.brands) ? json.brands : []
-  } catch {
-    return []
-  }
+  return getOrSetServerTtlCache(
+    `brands:module:${options?.featured ? "featured" : "all"}`,
+    async () => {
+      try {
+        const qs = options?.featured ? "?featured=true" : ""
+        const res = await fetch(`${BACKEND_URL}/store/brands${qs}`, {
+          headers: getStoreHeaders(),
+          next: { revalidate: 3600 },
+        })
+        if (!res.ok) return []
+        const json = (await res.json()) as { brands?: StoreModuleBrand[] }
+        return Array.isArray(json.brands) ? json.brands : []
+      } catch {
+        return []
+      }
+    },
+    ONE_HOUR_MS
+  )
 }
 
 export async function getStoreModuleBrandByHandle(
   handle: string
 ): Promise<StoreModuleBrand | null> {
-  try {
-    const res = await fetch(
-      `${BACKEND_URL}/store/brands/${encodeURIComponent(handle)}`,
-      {
-        headers: getStoreHeaders(),
-        cache: "no-store",
+  return getOrSetServerTtlCache(
+    `brands:handle:${handle}`,
+    async () => {
+      try {
+        const res = await fetch(
+          `${BACKEND_URL}/store/brands/${encodeURIComponent(handle)}`,
+          {
+            headers: getStoreHeaders(),
+            next: { revalidate: 3600 },
+          }
+        )
+        if (!res.ok) return null
+        const json = (await res.json()) as { brand?: StoreModuleBrand }
+        return json.brand ?? null
+      } catch {
+        return null
       }
-    )
-    if (!res.ok) return null
-    const json = (await res.json()) as { brand?: StoreModuleBrand }
-    return json.brand ?? null
-  } catch {
-    return null
-  }
+    },
+    ONE_HOUR_MS
+  )
 }
 
 export async function listStorePublishedPrebuilts(
   category?: string
 ): Promise<StorePrebuiltRecipe[]> {
-  try {
-    const qs = category ? `?category=${encodeURIComponent(category)}` : ""
-    const res = await fetch(`${BACKEND_URL}/store/prebuilts${qs}`, {
-      headers: getStoreHeaders(),
-      cache: "no-store",
-    })
-    if (!res.ok) return []
-    const json = (await res.json()) as { prebuilts?: StorePrebuiltRecipe[] }
-    return Array.isArray(json.prebuilts) ? json.prebuilts : []
-  } catch {
-    return []
-  }
+  return getOrSetServerTtlCache(
+    `prebuilts:${category ?? "all"}`,
+    async () => {
+      try {
+        const qs = category ? `?category=${encodeURIComponent(category)}` : ""
+        const res = await fetch(`${BACKEND_URL}/store/prebuilts${qs}`, {
+          headers: getStoreHeaders(),
+          next: { revalidate: 300 },
+        })
+        if (!res.ok) return []
+        const json = (await res.json()) as { prebuilts?: StorePrebuiltRecipe[] }
+        return Array.isArray(json.prebuilts) ? json.prebuilts : []
+      } catch {
+        return []
+      }
+    },
+    FIVE_MIN_MS
+  )
 }
 
 export async function listStoreComparisonAttributes(): Promise<
   StoreComparableAttribute[]
 > {
-  try {
-    const res = await fetch(`${BACKEND_URL}/store/comparison/attributes`, {
-      headers: getStoreHeaders(),
-      cache: "no-store",
-    })
-    if (!res.ok) return []
-    const json = (await res.json()) as { attributes?: StoreComparableAttribute[] }
-    return Array.isArray(json.attributes) ? json.attributes : []
-  } catch {
-    return []
-  }
+  return getOrSetServerTtlCache(
+    "comparison:attributes",
+    async () => {
+      try {
+        const res = await fetch(`${BACKEND_URL}/store/comparison/attributes`, {
+          headers: getStoreHeaders(),
+          next: { revalidate: 3600 },
+        })
+        if (!res.ok) return []
+        const json = (await res.json()) as {
+          attributes?: StoreComparableAttribute[]
+        }
+        return Array.isArray(json.attributes) ? json.attributes : []
+      } catch {
+        return []
+      }
+    },
+    ONE_HOUR_MS
+  )
 }

@@ -4,7 +4,6 @@ import { listCollections } from "@/lib/data/collections"
 import { getStoreMerchandisingHome } from "@/lib/data/merchandising"
 import { getProductsById, listProducts } from "@/lib/data/products"
 import { getRegion, listRegions } from "@/lib/data/regions"
-import { PageTransition } from "@/lib/motion"
 import { HOME_MEDIA, optimizeUnsplashUrl } from "@/lib/util/home-media"
 import { getProductPrice } from "@/lib/util/get-product-price"
 import { getTaxDisplayLabel } from "@/lib/util/money"
@@ -14,10 +13,9 @@ import {
   toJsonLd,
 } from "@/lib/util/product-structured-data"
 import { getSiteOrigin, listCountryCodes, STORE_NAME } from "@/lib/util/site"
+import { getOrSetServerTtlCache } from "@/lib/util/server-ttl-cache"
 import { buildRegionsReturnPolicies } from "@/lib/util/store-policies"
 import AboutBlurbStrip from "@/modules/home/components/about-blurb-strip"
-import DualPromoBanners from "@/modules/home/components/dual-promo-banners"
-import FeaturedBrandsStrip from "@/modules/home/components/featured-brands-strip"
 import Hero, { type HeroShowcaseProduct } from "@/modules/home/components/hero"
 import MerchandisingCustomSection from "@/modules/home/components/merchandising-custom-section"
 import TrendingNow from "@/modules/home/components/trending-now"
@@ -25,20 +23,38 @@ import type { ProductCardProps } from "@/modules/products/components/product-car
 import { Metadata } from "next"
 import dynamicImport from "next/dynamic"
 
-const NewArrivalsCarousel = dynamicImport(
-  () => import("@/modules/home/components/new-arrivals-carousel"),
-  {
-    loading: () => (
-      <div className="content-container py-8 min-h-[460px]" aria-hidden="true" />
-    ),
-  }
-)
-
 const PopularCategoriesRail = dynamicImport(
   () => import("@/modules/home/components/popular-categories-rail"),
   {
     loading: () => (
       <div className="content-container py-8 min-h-[260px]" aria-hidden="true" />
+    ),
+  }
+)
+
+const FeaturedBrandsStrip = dynamicImport(
+  () => import("@/modules/home/components/featured-brands-strip"),
+  {
+    loading: () => (
+      <div className="content-container py-8 min-h-[200px]" aria-hidden="true" />
+    ),
+  }
+)
+
+const DualPromoBanners = dynamicImport(
+  () => import("@/modules/home/components/dual-promo-banners"),
+  {
+    loading: () => (
+      <div className="content-container py-6 small:py-8 min-h-[260px]" aria-hidden="true" />
+    ),
+  }
+)
+
+const NewArrivalsCarousel = dynamicImport(
+  () => import("@/modules/home/components/new-arrivals-carousel"),
+  {
+    loading: () => (
+      <div className="content-container py-8 min-h-[460px]" aria-hidden="true" />
     ),
   }
 )
@@ -105,17 +121,27 @@ export default async function Home(props: {
       limit: 50,
       fields: "id,name,handle,parent_category_id",
     }).catch(() => []),
-    listCollections({ limit: "6", fields: "id,handle,products.id" }).catch(() => ({
-      collections: [],
-    })),
+    getOrSetServerTtlCache(
+      "home:collections",
+      () =>
+        listCollections({ limit: "6", fields: "id,handle,products.id" }).catch(
+          () => ({ collections: [] })
+        ),
+      60_000
+    ),
     listBrands(countryCode, { featured: true }).catch(() => []),
-    listProducts({
-      countryCode,
-      queryParams: {
-        limit: 12,
-        order: "-created_at",
-      },
-    }).catch(() => ({ response: { products: [], count: 0 } })),
+    getOrSetServerTtlCache(
+      `home:latest-products:${countryCode}`,
+      () =>
+        listProducts({
+          countryCode,
+          queryParams: {
+            limit: 12,
+            order: "-created_at",
+          },
+        }).catch(() => ({ response: { products: [], count: 0 } })),
+      60_000
+    ),
     getStoreMerchandisingHome().catch(() => null),
   ])
 
@@ -144,10 +170,15 @@ export default async function Home(props: {
 
   const mergedProducts =
     region && mergedProductIds.length > 0
-      ? await getProductsById({
-          ids: mergedProductIds,
-          regionId: region.id,
-        }).catch(() => [])
+      ? await getOrSetServerTtlCache(
+          `home:merged-products:${region.id}:${mergedProductIds.join(",")}`,
+          () =>
+            getProductsById({
+              ids: mergedProductIds,
+              regionId: region.id,
+            }).catch(() => []),
+          60_000
+        )
       : []
 
   const mergedById = new Map(mergedProducts.map((p) => [p.id, p]))
@@ -348,17 +379,25 @@ export default async function Home(props: {
     },
   ]
 
-  // Emit viewport-scoped hero LCP preload links so browser fetches mobile WebP immediately
-  const spotlightRawUrl =
-    spotlightSection?.image_url || HOME_MEDIA.heroSpotlight.url
-  const firstBannerRawUrl =
-    heroBanners[0]?.image_url || HOME_MEDIA.bannerCoreFest.url
+  // Emit viewport-scoped hero LCP preload links targeting local compressed WebP assets
+  const hasCustomSpotlight = Boolean(
+    spotlightSection?.image_url &&
+      spotlightSection.image_url !== HOME_MEDIA.heroSpotlight.url
+  )
+  const hasCustomBanner = Boolean(
+    heroBanners[0]?.image_url &&
+      heroBanners[0].image_url !== HOME_MEDIA.bannerCoreFest.url
+  )
 
-  const mobileSpotlightPreload = optimizeUnsplashUrl(spotlightRawUrl, 380, 50)
-  const desktopBannerPreload = optimizeUnsplashUrl(firstBannerRawUrl, 860, 72)
+  const mobileSpotlightPreload = hasCustomSpotlight
+    ? optimizeUnsplashUrl(spotlightSection!.image_url!, 380, 56)
+    : "/images/hero/spotlight-mobile.webp"
+  const desktopBannerPreload = hasCustomBanner
+    ? optimizeUnsplashUrl(heroBanners[0]!.image_url!, 820, 70)
+    : "/images/hero/banner-desktop.webp"
 
   return (
-    <PageTransition className="flex flex-col">
+    <div className="flex flex-col">
       <link
         rel="preload"
         as="image"
@@ -390,6 +429,6 @@ export default async function Home(props: {
       <div data-testid="homepage-ordered-sections">
         {renderOrderedBodySections()}
       </div>
-    </PageTransition>
+    </div>
   )
 }

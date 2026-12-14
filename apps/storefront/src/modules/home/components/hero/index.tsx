@@ -1,12 +1,5 @@
 "use client"
 
-import {
-  angledSlide,
-  clipReveal,
-  glowPulse,
-  logoReveal,
-  VT_EASE_EXPO,
-} from "@/lib/motion"
 import type { StoreHomepageSection } from "@/lib/data/merchandising"
 import {
   HOME_MEDIA,
@@ -16,7 +9,6 @@ import {
 import LocalizedClientLink from "@/modules/common/components/localized-client-link"
 import SafeImage from "@/modules/common/components/safe-image"
 import { ArrowRight, ChevronLeft, ChevronRight } from "@medusajs/icons"
-import { AnimatePresence, m, useReducedMotion } from "motion/react"
 import { useCallback, useEffect, useRef, useState } from "react"
 
 export interface HeroShowcaseProduct {
@@ -41,6 +33,7 @@ interface HeroBannerSlide {
   secondaryLabel?: string
   secondaryHref?: string
   image: string
+  mobileImage?: string
   imageAlt: string
   accent: string
 }
@@ -56,7 +49,8 @@ const HERO_SLIDES: HeroBannerSlide[] = [
     href: "/pc-builder",
     secondaryLabel: "Shop Gaming Gear",
     secondaryHref: "/store",
-    image: HOME_MEDIA.bannerCoreFest.url,
+    image: "/images/hero/banner-desktop.webp",
+    mobileImage: "/images/hero/banner-mobile.webp",
     imageAlt: HOME_MEDIA.bannerCoreFest.alt,
     accent: "from-voltra-cyan via-sky-400 to-voltra-cyan-hover",
   },
@@ -105,7 +99,7 @@ const PROMO_TILES = [
     title: "Ready-to-Ship Gaming PCs",
     subcopy: "Assembled in Sydney with serial logging and 6-point QC sign-off",
     href: "/categories/gaming-pcs",
-    image: HOME_MEDIA.promoGamingBonus.url,
+    image: "/images/hero/promo-gaming.webp",
     imageAlt: HOME_MEDIA.promoGamingBonus.alt,
   },
   {
@@ -114,7 +108,7 @@ const PROMO_TILES = [
     title: "High-Capacity NVMe SSDs & NAS",
     subcopy: "7,400 MB/s M.2 2280 drives & 8 TB–12 TB CMR arrays in AUD",
     href: "/categories/ssds",
-    image: HOME_MEDIA.promoSsdDeals.url,
+    image: "/images/hero/promo-ssd.webp",
     imageAlt: HOME_MEDIA.promoSsdDeals.alt,
   },
   {
@@ -123,7 +117,7 @@ const PROMO_TILES = [
     title: "360mm AIO Coolers & ATX 3.0 PSUs",
     subcopy: "AM5/LGA1700 liquid cooling & modular 80+ Gold power supplies",
     href: "/categories/cooling",
-    image: HOME_MEDIA.promoCooling.url,
+    image: "/images/hero/promo-cooling.webp",
     imageAlt: HOME_MEDIA.promoCooling.alt,
   },
 ]
@@ -144,7 +138,6 @@ export default function Hero({
   bannerSlides = [],
   promoTiles = [],
 }: HeroProps) {
-  const shouldReduceMotion = useReducedMotion()
   const [slideIndex, setSlideIndex] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
   const touchStartX = useRef<number | null>(null)
@@ -167,7 +160,14 @@ export default function Hero({
             (s.linked_collection?.handle
               ? `/collections/${s.linked_collection.handle}`
               : "/deals"),
-          image: s.image_url || HOME_MEDIA.bannerCoreFest.url,
+          image:
+            s.image_url && s.image_url !== HOME_MEDIA.bannerCoreFest.url
+              ? s.image_url
+              : "/images/hero/banner-desktop.webp",
+          mobileImage:
+            !s.image_url || s.image_url === HOME_MEDIA.bannerCoreFest.url
+              ? "/images/hero/banner-mobile.webp"
+              : undefined,
           imageAlt: s.title,
           accent:
             idx % 2 === 0
@@ -191,7 +191,7 @@ export default function Hero({
             (t.linked_collection?.handle
               ? `/collections/${t.linked_collection.handle}`
               : "/deals"),
-          image: t.image_url || HOME_MEDIA.promoGamingBonus.url,
+          image: t.image_url || "/images/hero/promo-gaming.webp",
           imageAlt: t.title,
         }))
       : PROMO_TILES
@@ -205,17 +205,26 @@ export default function Hero({
   }, [slides.length])
 
   useEffect(() => {
-    if (shouldReduceMotion || isPaused || slides.length <= 1) {
+    if (isPaused || slides.length <= 1) {
+      return
+    }
+    const reduced =
+      typeof window !== "undefined" &&
+      (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        window.innerWidth < 768)
+    if (reduced) {
       return
     }
     const timer = window.setInterval(goNext, 5000)
     return () => window.clearInterval(timer)
-  }, [goNext, isPaused, shouldReduceMotion, slides.length])
+  }, [goNext, isPaused, slides.length])
 
   const activeSlide = slides[slideIndex % slides.length]
-  const disableMotion = Boolean(shouldReduceMotion)
 
-  const spotlightImage = spotlightSection?.image_url || HOME_MEDIA.heroSpotlight.url
+  const hasCustomSpotlight = Boolean(
+    spotlightSection?.image_url &&
+      spotlightSection.image_url !== HOME_MEDIA.heroSpotlight.url
+  )
   const spotlightAlt = spotlightSection?.title || HOME_MEDIA.heroSpotlight.alt
   const spotlightTitle =
     spotlightSection?.title || "Custom Rig Configurator · Build & Verify Live"
@@ -225,43 +234,48 @@ export default function Hero({
   const spotlightCtaLabel = spotlightSection?.cta_label || "Start PC Builder"
   const spotlightCtaHref = spotlightSection?.cta_href || "/pc-builder"
 
-  const spotlightImageMobile = optimizeUnsplashUrl(spotlightImage, 380, 50)
-  const spotlightImageDesktop = optimizeUnsplashUrl(spotlightImage, 640, 72)
-  const spotlightSrcSet = buildUnsplashSrcSet(spotlightImage, [
-    { width: 380, quality: 50 },
-    { width: 640, quality: 72 },
-  ])
+  const spotlightImageMobile = hasCustomSpotlight
+    ? optimizeUnsplashUrl(spotlightSection!.image_url!, 380, 56)
+    : "/images/hero/spotlight-mobile.webp"
+  const spotlightImageDesktop = hasCustomSpotlight
+    ? optimizeUnsplashUrl(spotlightSection!.image_url!, 640, 70)
+    : "/images/hero/spotlight-desktop.webp"
+  const spotlightSrcSet = hasCustomSpotlight
+    ? buildUnsplashSrcSet(spotlightSection!.image_url!, [
+        { width: 380, quality: 56 },
+        { width: 640, quality: 70 },
+      ])
+    : "/images/hero/spotlight-mobile.webp 380w, /images/hero/spotlight-desktop.webp 640w"
 
-  const activeSlideMobile = optimizeUnsplashUrl(activeSlide.image, 380, 50)
-  const activeSlideDesktop = optimizeUnsplashUrl(activeSlide.image, 860, 72)
-  const activeSlideSrcSet = buildUnsplashSrcSet(activeSlide.image, [
-    { width: 380, quality: 50 },
-    { width: 640, quality: 68 },
-    { width: 860, quality: 72 },
-  ])
+  const activeSlideMobile = activeSlide.mobileImage
+    ? activeSlide.mobileImage
+    : optimizeUnsplashUrl(activeSlide.image, 420, 56)
+  const activeSlideDesktop = activeSlide.mobileImage
+    ? activeSlide.image
+    : optimizeUnsplashUrl(activeSlide.image, 820, 70)
+  const activeSlideSrcSet = activeSlide.mobileImage
+    ? `${activeSlide.mobileImage} 420w, ${activeSlide.image} 820w`
+    : buildUnsplashSrcSet(activeSlide.image, [
+        { width: 420, quality: 56 },
+        { width: 640, quality: 68 },
+        { width: 820, quality: 70 },
+      ])
 
   return (
     <section
       aria-label="VOLTRA Australia Hero"
-      className="bg-voltra-black border-b border-voltra-cyan/25 py-5 small:py-7"
+      className="bg-voltra-black border-b border-voltra-cyan/25 py-5 small:py-7 overflow-x-clip"
     >
       <div className="content-container flex flex-col gap-4">
         {/* Top 2 zones: Left Spotlight Card + Right Promotional Carousel */}
         <div className="grid grid-cols-1 small:grid-cols-12 gap-4 items-stretch">
           {/* ZONE 1 — LEFT: Build of the Month Spotlight (Mobile LCP target) */}
           <div className="small:col-span-4 relative overflow-hidden rounded-card border border-voltra-cyan/55 bg-voltra-card text-white shadow-cyan-glow min-h-[340px] small:min-h-[410px] flex flex-col justify-between group">
-            <m.picture
-              variants={disableMotion ? undefined : clipReveal}
-              initial={disableMotion ? false : "visible"}
-              animate="visible"
-              className="pointer-events-none absolute inset-0 h-full w-full"
-            >
-              {spotlightSrcSet && (
-                <source
-                  media="(max-width: 639px)"
-                  srcSet={spotlightImageMobile}
-                />
-              )}
+            <picture className="pointer-events-none absolute inset-0 h-full w-full">
+              <source
+                media="(max-width: 639px)"
+                srcSet={spotlightImageMobile}
+              />
               <img
                 src={spotlightImageDesktop}
                 srcSet={spotlightSrcSet}
@@ -274,7 +288,7 @@ export default function Hero({
                 fetchPriority="high"
                 className="h-full w-full object-cover transition-transform duration-section group-hover:scale-[1.03]"
               />
-            </m.picture>
+            </picture>
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-gradient-to-t from-voltra-black via-voltra-black/75 to-voltra-black/35"
@@ -329,91 +343,61 @@ export default function Hero({
               touchStartX.current = null
             }}
           >
-            <AnimatePresence mode="wait" initial={false}>
-              <m.div
-                key={activeSlide.id}
-                initial={disableMotion ? false : { opacity: 0.4, scale: 1.01 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={disableMotion ? undefined : { opacity: 0.35 }}
-                transition={{ duration: 0.35, ease: VT_EASE_EXPO }}
-                className="absolute inset-0"
-              >
-                <picture className="pointer-events-none absolute inset-0 h-full w-full">
-                  {activeSlideSrcSet && (
-                    <source
-                      media="(max-width: 639px)"
-                      srcSet={activeSlideMobile}
-                    />
-                  )}
-                  <img
-                    src={activeSlideDesktop}
-                    srcSet={activeSlideSrcSet}
-                    sizes="(max-width: 1023px) 100vw, 66vw"
-                    alt={activeSlide.imageAlt}
-                    width={860}
-                    height={460}
-                    loading="eager"
-                    decoding="async"
-                    fetchPriority="high"
-                    className="h-full w-full object-cover"
-                  />
-                </picture>
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-r from-voltra-black/95 via-voltra-black/75 to-voltra-black/35"
+            <div
+              key={activeSlide.id}
+              className="absolute inset-0 transition-opacity duration-300"
+            >
+              <picture className="pointer-events-none absolute inset-0 h-full w-full">
+                <source
+                  media="(max-width: 639px)"
+                  srcSet={activeSlideMobile}
                 />
-                <div
-                  aria-hidden="true"
-                  className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${activeSlide.accent}`}
+                <img
+                  src={activeSlideDesktop}
+                  srcSet={activeSlideSrcSet}
+                  sizes="(max-width: 1023px) 100vw, 66vw"
+                  alt={activeSlide.imageAlt}
+                  width={820}
+                  height={460}
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
+                  className="h-full w-full object-cover"
                 />
-              </m.div>
-            </AnimatePresence>
+              </picture>
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-r from-voltra-black/95 via-voltra-black/75 to-voltra-black/35"
+              />
+              <div
+                aria-hidden="true"
+                className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${activeSlide.accent}`}
+              />
+            </div>
 
             <div className="relative z-10 flex h-full flex-col justify-between p-6 small:p-10">
               <div className="max-w-xl flex flex-col gap-3">
-                <m.span
-                  variants={disableMotion ? undefined : logoReveal}
-                  initial={disableMotion ? false : "visible"}
-                  animate="visible"
-                  className="inline-flex w-fit items-center gap-2 rounded-control border border-voltra-cyan/50 bg-voltra-cyan-soft-dark/80 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-voltra-cyan"
-                >
+                <span className="inline-flex w-fit items-center gap-2 rounded-control border border-voltra-cyan/50 bg-voltra-cyan-soft-dark/80 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-voltra-cyan">
                   <span className="h-1.5 w-1.5 rounded-full bg-voltra-cyan" aria-hidden="true" />
                   <span>{activeSlide.badge}</span>
-                </m.span>
+                </span>
 
-                <m.h1
-                  variants={disableMotion ? undefined : logoReveal}
-                  initial={disableMotion ? false : "visible"}
-                  animate="visible"
-                  className="font-display italic text-[1.65rem] mobile:text-[1.95rem] tablet:text-[2.25rem] small:text-display-lg font-bold uppercase tracking-[-0.02em] leading-[1.1] text-white text-balance"
-                >
+                <h1 className="font-display italic text-[1.65rem] mobile:text-[1.95rem] tablet:text-[2.25rem] small:text-display-lg font-bold uppercase tracking-[-0.02em] leading-[1.1] text-white text-balance">
                   {activeSlide.title}
-                </m.h1>
+                </h1>
 
-                <m.p
-                  variants={disableMotion ? undefined : angledSlide}
-                  initial={disableMotion ? false : "visible"}
-                  animate="visible"
-                  className="text-sm small:text-base text-slate-200 leading-relaxed max-w-lg"
-                >
+                <p className="text-sm small:text-base text-slate-200 leading-relaxed max-w-lg">
                   {activeSlide.subtitle}
-                </m.p>
+                </p>
 
                 <div className="flex flex-wrap items-center gap-3 pt-2">
-                  <m.div
-                    variants={disableMotion ? undefined : glowPulse}
-                    initial="rest"
-                    animate={disableMotion ? "rest" : "pulse"}
-                    className="rounded-control"
+                  <LocalizedClientLink
+                    href={activeSlide.href}
+                    className="inline-flex h-11 items-center gap-2 rounded-control bg-voltra-cyan hover:bg-voltra-cyan-hover px-5 text-sm font-bold text-voltra-black shadow-[0_0_20px_rgba(0,229,255,0.28)] hover:shadow-[0_0_26px_rgba(0,229,255,0.45)] active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan"
                   >
-                    <LocalizedClientLink
-                      href={activeSlide.href}
-                      className="inline-flex h-11 items-center gap-2 rounded-control bg-voltra-cyan hover:bg-voltra-cyan-hover px-5 text-sm font-bold text-voltra-black active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan"
-                    >
-                      <span>{activeSlide.ctaLabel}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </LocalizedClientLink>
-                  </m.div>
+                    <span>{activeSlide.ctaLabel}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </LocalizedClientLink>
 
                   <LocalizedClientLink
                     href={activeSlide.secondaryHref || "/store"}

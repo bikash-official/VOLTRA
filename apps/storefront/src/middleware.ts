@@ -13,7 +13,7 @@ const IS_HTTPS_ORIGIN = (process.env.NEXT_PUBLIC_BASE_URL || "").startsWith(
 
 const regionMapCache = {
   regionMap: new Map<string, HttpTypes.StoreRegion>(),
-  regionMapUpdated: Date.now(),
+  regionMapUpdated: 0,
 }
 
 async function getRegionMap(cacheId: string) {
@@ -87,7 +87,12 @@ async function getCountryCode(
 
     const urlCountryCode = request.nextUrl.pathname.split("/")[1]?.toLowerCase()
 
-    if (urlCountryCode && regionMap.has(urlCountryCode)) {
+    // Never allow /app (Medusa backend admin path) to resolve as a storefront country
+    if (
+      urlCountryCode &&
+      urlCountryCode !== "app" &&
+      regionMap.has(urlCountryCode)
+    ) {
       countryCode = urlCountryCode
     } else if (regionMap.has(DEFAULT_REGION)) {
       countryCode = DEFAULT_REGION
@@ -95,13 +100,14 @@ async function getCountryCode(
       countryCode = regionMap.keys().next().value
     }
 
-    return countryCode
+    return countryCode || DEFAULT_REGION
   } catch (error) {
     if (process.env.NODE_ENV === "development") {
       console.error(
         "Middleware.ts: Error resolving country code. Ensure regions are seeded in VOLTRA Operations Admin and backend URL env vars are set."
       )
     }
+    return DEFAULT_REGION
   }
 }
 
@@ -121,10 +127,38 @@ async function setCacheId(request: NextRequest, response: NextResponse) {
   return newCacheId
 }
 
+const PROXY_BACKEND_ORIGIN = (
+  process.env.MEDUSA_BACKEND_URL ||
+  process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL ||
+  "https://d24snzp7x5wine.cloudfront.net"
+).replace(/\/$/, "")
+
+function isUnifiedBackendProxyPath(pathname: string): boolean {
+  if (pathname === "/app" || pathname.startsWith("/app/")) return true
+  if (pathname.startsWith("/auth/")) return true
+  if (pathname.startsWith("/store/")) return true
+  if (
+    pathname.startsWith("/admin/") &&
+    pathname !== "/admin/assembly" &&
+    !pathname.startsWith("/admin/assembly/")
+  ) {
+    return true
+  }
+  return false
+}
+
 /**
- * Middleware to handle region selection and cache id.
+ * Middleware to handle unified admin/API runtime proxying, region selection, and cache id.
  */
 export async function middleware(request: NextRequest) {
+  const { pathname, search } = request.nextUrl
+
+  if (isUnifiedBackendProxyPath(pathname)) {
+    return NextResponse.rewrite(
+      new URL(`${pathname}${search}`, PROXY_BACKEND_ORIGIN)
+    )
+  }
+
   const searchParams = request.nextUrl.searchParams
   const cartId = searchParams.get("cart_id")
   const checkoutStep = searchParams.get("step")
@@ -138,22 +172,39 @@ export async function middleware(request: NextRequest) {
   // Set a cache id to invalidate the cache for this instance only
   const cacheId = await setCacheId(request, response)
 
-  const regionMap = await getRegionMap(cacheId)
+  const regionMap = await getRegionMap(cacheId).catch(() => null)
 
-  const countryCode = regionMap && (await getCountryCode(request, regionMap))
+  const resolvedCountry = regionMap
+    ? await getCountryCode(request, regionMap)
+    : DEFAULT_REGION
+  const countryCode =
+    resolvedCountry && resolvedCountry !== "app" ? resolvedCountry : DEFAULT_REGION
 
   const urlHasCountryCode =
     countryCode &&
     request.nextUrl.pathname.split("/")[1]?.toLowerCase() === countryCode
 
-  const isRoot = request.nextUrl.pathname === "/" && countryCode && !cartId
+  const isRoot = request.nextUrl.pathname === "/"
 
-  // Serve the page directly instead of redirecting to set the cache cookie, and
-  // serve the default region at "/", so cookieless agents and crawlers get content.
-  if ((urlHasCountryCode && (!cartId || cartIdCookie)) || isRoot) {
-    const pageResponse = isRoot
-      ? NextResponse.rewrite(new URL(`/${countryCode}`, request.url))
-      : NextResponse.next()
+  // Always redirect "/" cleanly to "/au" (or active default region), never "/app"
+  if (isRoot && !cartId) {
+    const rootRedirect = NextResponse.redirect(
+      new URL(`/${countryCode}${request.nextUrl.search || ""}`, request.url),
+      307
+    )
+    if (!cacheIdCookie) {
+      rootRedirect.cookies.set("_medusa_cache_id", cacheId, {
+        maxAge: 60 * 60 * 24,
+        sameSite: "lax",
+        secure: IS_HTTPS_ORIGIN,
+      })
+    }
+    return rootRedirect
+  }
+
+  // Pass through localized country routes without redundant redirect
+  if (urlHasCountryCode && (!cartId || cartIdCookie)) {
+    const pageResponse = NextResponse.next()
     if (!cacheIdCookie) {
       pageResponse.cookies.set("_medusa_cache_id", cacheId, {
         maxAge: 60 * 60 * 24,
@@ -198,6 +249,6 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!api/|admin/|ucp/|buy/|\\.well-known/|_next/static|_next/image|favicon.ico|images/|assets/|.*\\.(?:png|svg|jpg|jpeg|gif|webp)$).*)",
+    "/((?!api/|admin/assembly(?:/|$)|ucp/|buy/|\\.well-known/|_next/static|_next/image|favicon.ico|images/|assets/|.*\\.(?:png|svg|jpg|jpeg|gif|webp)$).*)",
   ],
 }

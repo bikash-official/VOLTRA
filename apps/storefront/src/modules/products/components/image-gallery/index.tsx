@@ -1,12 +1,17 @@
 "use client"
 
 import { VT_EASE_EXPO } from "@/lib/motion"
+import {
+  getProductPhotoAngles,
+  isTestSvgAsset,
+  optimizeUnsplashUrl,
+} from "@/lib/util/home-media"
 import PlaceholderImage from "@/modules/common/icons/placeholder-image"
+import SafeImage from "@/modules/common/components/safe-image"
 import { ArrowLeftMini, ArrowRightMini } from "@medusajs/icons"
 import { HttpTypes } from "@medusajs/types"
 import { clx } from "@medusajs/ui"
 import { AnimatePresence, m, useReducedMotion } from "motion/react"
-import Image from "next/image"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 
 type ImageGalleryProps = {
@@ -24,29 +29,50 @@ const ImageGallery = ({ product }: ImageGalleryProps) => {
   const mobileRailRef = useRef<HTMLDivElement | null>(null)
 
   const galleryImages = useMemo<GalleryEntry[]>(() => {
-    const entries: GalleryEntry[] = []
+    const photoEntries: GalleryEntry[] = []
+    const svgEntries: GalleryEntry[] = []
     const seenUrls = new Set<string>()
 
-    for (const img of product?.images ?? []) {
-      if (img?.url && !seenUrls.has(img.url)) {
-        seenUrls.add(img.url)
-        entries.push({
-          id: img.id || img.url,
-          url: img.url,
-          alt: (img.metadata?.alt as string) || product.title,
-        })
+    const registerAsset = (
+      id: string,
+      url: string | null | undefined,
+      alt: string,
+      prepend = false
+    ) => {
+      if (!url || seenUrls.has(url)) {
+        return
+      }
+      seenUrls.add(url)
+      const target = isTestSvgAsset(url) ? svgEntries : photoEntries
+      const entry = { id, url, alt }
+      if (prepend) {
+        target.unshift(entry)
+      } else {
+        target.push(entry)
       }
     }
 
-    if (product?.thumbnail && !seenUrls.has(product.thumbnail)) {
-      entries.unshift({
-        id: "thumbnail",
-        url: product.thumbnail,
-        alt: product.title,
-      })
+    for (const img of product?.images ?? []) {
+      registerAsset(
+        img.id || img.url || "img",
+        img?.url,
+        (img.metadata?.alt as string) || product.title
+      )
     }
 
-    return entries
+    registerAsset("thumbnail", product?.thumbnail, product?.title, true)
+
+    if (photoEntries.length > 0) {
+      return [...photoEntries, ...svgEntries]
+    }
+
+    const fallbackAngles = getProductPhotoAngles(product).map((angle, idx) => ({
+      id: `angle-${idx + 1}`,
+      url: optimizeUnsplashUrl(angle.url, 960, 76),
+      alt: `${product.title} — ${angle.alt}`,
+    }))
+
+    return [...fallbackAngles, ...svgEntries]
   }, [product])
 
   const [selectedIndex, setSelectedIndex] = useState(0)
@@ -120,12 +146,16 @@ const ImageGallery = ({ product }: ImageGalleryProps) => {
                       : "border-border-subtle hover:border-border-strong"
                   )}
                 >
-                  <Image
+                  <SafeImage
                     src={image.url}
                     alt={`${image.alt} thumbnail ${index + 1}`}
                     fill
                     sizes="80px"
-                    className="object-contain p-1.5"
+                    className={
+                      isTestSvgAsset(image.url)
+                        ? "object-contain p-1.5"
+                        : "object-cover"
+                    }
                   />
                 </button>
               </li>
@@ -153,14 +183,18 @@ const ImageGallery = ({ product }: ImageGalleryProps) => {
                   transition={{ duration: 0.22, ease: VT_EASE_EXPO }}
                   className="relative h-full w-full"
                 >
-                  <Image
+                  <SafeImage
                     src={activeImage.url}
                     alt={activeImage.alt}
                     fill
                     priority
                     fetchPriority="high"
                     sizes="(max-width: 1023px) 92vw, 52vw"
-                    className="object-contain p-6"
+                    className={
+                      isTestSvgAsset(activeImage.url)
+                        ? "object-contain p-6"
+                        : "object-cover"
+                    }
                     draggable={false}
                   />
                 </m.div>
@@ -210,14 +244,18 @@ const ImageGallery = ({ product }: ImageGalleryProps) => {
                   key={image.id}
                   className="relative aspect-[4/3] w-full shrink-0 snap-center bg-surface-subtle p-4"
                 >
-                  <Image
+                  <SafeImage
                     src={image.url}
                     alt={`${image.alt} image ${idx + 1}`}
                     fill
                     priority={idx === 0}
                     fetchPriority={idx === 0 ? "high" : "auto"}
                     sizes="92vw"
-                    className="object-contain p-4"
+                    className={
+                      isTestSvgAsset(image.url)
+                        ? "object-contain p-4"
+                        : "object-cover"
+                    }
                     draggable={false}
                   />
                 </div>

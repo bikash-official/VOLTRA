@@ -130,9 +130,13 @@ export default async function PaginatedProducts({
             className="grid grid-cols-1 tablet:grid-cols-2 small:grid-cols-3 large:grid-cols-4 gap-4 w-full"
             data-testid="products-list"
           >
-            {paginatedProducts.map((p) => (
+            {paginatedProducts.map((p, idx) => (
               <li key={p.id}>
-                <ProductPreview product={p} region={region} />
+                <ProductPreview
+                  product={p}
+                  region={region}
+                  priority={idx < 2}
+                />
               </li>
             ))}
           </ul>

@@ -1,19 +1,23 @@
 import { listCategories } from "@/lib/data/categories"
 import { SEARCH_PRICE_CURRENCIES } from "@/lib/search-client"
-import LocalizedClientLink from "@/modules/common/components/localized-client-link"
-import LogoIcon from "@/modules/common/icons/logo"
 import { MegaMenuWrapper } from "@/modules/layout/components/mega-menu"
 import { NavShell } from "@/modules/layout/components/nav-shell"
 import NavSessionActions from "@/modules/layout/components/nav-session-actions"
 import Search from "@/modules/layout/components/search"
 import SkeletonMegaMenu from "@/modules/skeletons/components/skeleton-mega-menu"
+import Image from "next/image"
+import Link from "next/link"
 import { Suspense } from "react"
 
 export async function NavigationHeader({
+  countryCode = "au",
   currencyCode = SEARCH_PRICE_CURRENCIES[0],
 }: {
+  countryCode?: string
   currencyCode?: string
 }) {
+  const activeCountry =
+    countryCode && countryCode.toLowerCase() !== "app" ? countryCode : "au"
   const categories = await listCategories({
     fields: "id,name,handle,parent_category_id",
   }).catch(() => [])
@@ -28,22 +32,23 @@ export async function NavigationHeader({
             </div>
           </Suspense>
 
-          <LocalizedClientLink
+          <Link
             className="small:order-1 flex items-center gap-2.5 w-fit shrink-0 rounded-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan"
-            href="/"
-            aria-label="VOLTRA Home"
+            href={`/${activeCountry}`}
+            prefetch={true}
+            aria-label="VOLTRA home"
             data-testid="nav-brand-logo"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src="/voltra-logo.svg"
               alt="VOLTRA"
               width={136}
               height={24}
+              priority
+              unoptimized
               className="h-6 mobile:h-7 w-auto drop-shadow-[0_0_12px_rgba(0,229,255,0.35)]"
             />
-            <span className="sr-only">VOLTRA</span>
-          </LocalizedClientLink>
+          </Link>
         </div>
 
         <div className="flex items-center gap-1.5 small:gap-2.5 shrink-0">

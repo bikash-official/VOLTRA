@@ -6,6 +6,8 @@ import { GeistMono } from "geist/font/mono"
 import { GeistSans } from "geist/font/sans"
 import { Metadata } from "next"
 import { Space_Grotesk } from "next/font/google"
+import { Suspense } from "react"
+import { NavigationProgress } from "@/modules/common/components/navigation-progress"
 import "@/styles/globals.css"
 
 const spaceGrotesk = Space_Grotesk({
@@ -58,6 +60,9 @@ export default function RootLayout(props: { children: React.ReactNode }) {
       </head>
       <body className="font-sans bg-surface-page text-voltra-dark leading-[1.6] antialiased">
         <MotionProvider>
+          <Suspense fallback={null}>
+            <NavigationProgress />
+          </Suspense>
           <main className="relative min-h-screen">{props.children}</main>
           <Toaster className="z-[99999]" position="bottom-left" />
           {isVercelRuntime ? <Analytics /> : null}

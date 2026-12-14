@@ -26,7 +26,7 @@ const DUAL_BANNERS = [
     href: "/categories/gaming-pcs",
     image: HOME_MEDIA.promoGamingBonus.url,
     imageAlt: HOME_MEDIA.promoGamingBonus.alt,
-    pillClass: "bg-indigo-600 text-white hover:bg-indigo-700",
+    pillClass: "bg-white text-voltra-black hover:bg-voltra-cyan",
   },
 ] as const
 

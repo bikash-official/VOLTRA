@@ -9,6 +9,8 @@ import {
   SimpleSocialIcon,
 } from "@/modules/common/icons/simple-brand-icons"
 import { Clock, MapPin, Phone } from "@medusajs/icons"
+import Image from "next/image"
+import Link from "next/link"
 
 const SOCIAL_CHANNELS: Array<{
   network: "facebook" | "instagram" | "youtube" | "x" | "linkedin"
@@ -21,7 +23,13 @@ const SOCIAL_CHANNELS: Array<{
   { network: "linkedin", label: "VOLTRA LinkedIn" },
 ]
 
-export default async function Footer() {
+export default async function Footer({
+  countryCode = "au",
+}: {
+  countryCode?: string
+} = {}) {
+  const activeCountry =
+    countryCode && countryCode.toLowerCase() !== "app" ? countryCode : "au"
   const productCategories = await listCategories({
     offset: 0,
     limit: 6,
@@ -34,7 +42,7 @@ export default async function Footer() {
 
   return (
     <footer
-      className="relative overflow-hidden bg-voltra-black text-slate-300 border-t border-voltra-cyan/25 w-full"
+      className="relative overflow-x-clip bg-voltra-black text-slate-300 border-t border-voltra-cyan/25 w-full"
       data-testid="site-footer"
     >
       <div className="content-container relative z-10 flex flex-col pt-12 small:pt-16 pb-8">
@@ -42,20 +50,21 @@ export default async function Footer() {
         <div className="grid grid-cols-1 large:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           {/* Left Showroom / Brand Column */}
           <div className="large:col-span-3 flex flex-col gap-5">
-            <LocalizedClientLink
-              href="/"
+            <Link
+              href={`/${activeCountry}`}
+              prefetch={true}
               className="inline-flex items-center gap-2.5 w-fit rounded-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan"
               aria-label="VOLTRA Home"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src="/voltra-logo.svg"
                 alt="VOLTRA"
                 width={150}
                 height={27}
+                unoptimized
                 className="h-7 w-auto"
               />
-            </LocalizedClientLink>
+            </Link>
 
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-voltra-cyan">
               BUILD. PLAY. DOMINATE.
@@ -374,6 +383,7 @@ export default async function Footer() {
               {PAYMENT_BADGES.map((badge) => (
                 <li key={badge.id}>
                   <span
+                    role="img"
                     aria-label={badge.label}
                     title={`${badge.label} (Supported once Stripe keys are configured)`}
                     className="inline-flex h-8 min-w-[54px] items-center justify-center rounded-control border border-white/15 bg-voltra-elevated px-2.5"

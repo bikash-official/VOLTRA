@@ -1,9 +1,12 @@
 "use server"
 
 import { sdk } from "@/lib/config"
+import { getOrSetServerTtlCache } from "@/lib/util/server-ttl-cache"
 import { HttpTypes } from "@medusajs/types"
 import { cache } from "react"
-import { getCacheOptions } from "./cookies"
+
+const ONE_HOUR_MS = 60 * 60 * 1000
+const FIFTEEN_MIN_MS = 15 * 60 * 1000
 
 const fetchCategoriesDeduped = cache(
   async (
@@ -11,24 +14,25 @@ const fetchCategoriesDeduped = cache(
     fields: string,
     extraQueryJson: string
   ): Promise<HttpTypes.StoreProductCategory[]> => {
-    const next = {
-      ...(await getCacheOptions("categories")),
-    }
-    const extraQuery = extraQueryJson ? JSON.parse(extraQueryJson) : {}
-
-    return sdk.client
-      .fetch<{ product_categories: HttpTypes.StoreProductCategory[] }>(
-        "/store/product-categories",
-        {
+    const cacheKey = `categories:list:${limit}:${fields}:${extraQueryJson}`
+    return getOrSetServerTtlCache(
+      cacheKey,
+      async () => {
+        const extraQuery = extraQueryJson ? JSON.parse(extraQueryJson) : {}
+        const { product_categories } = await sdk.client.fetch<{
+          product_categories: HttpTypes.StoreProductCategory[]
+        }>("/store/product-categories", {
           query: {
             fields,
             limit,
             ...extraQuery,
           },
-          next,
-        }
-      )
-      .then(({ product_categories }) => product_categories)
+          next: { revalidate: 3600 },
+        })
+        return product_categories
+      },
+      ONE_HOUR_MS
+    )
   }
 )
 
@@ -57,20 +61,22 @@ export const getCategoryByHandle = async (
 ): Promise<HttpTypes.StoreProductCategory> => {
   const handle = `${categoryHandle.join("/")}`
 
-  const next = {
-    ...(await getCacheOptions("categories")),
-  }
-
-  return sdk.client
-    .fetch<HttpTypes.StoreProductCategoryListResponse>(
-      `/store/product-categories`,
-      {
-        query: {
-          fields: "*category_children, *products",
-          handle,
-        },
-        next,
-      }
-    )
-    .then(({ product_categories }) => product_categories[0])
+  return getOrSetServerTtlCache(
+    `categories:handle:${handle}`,
+    async () => {
+      const { product_categories } =
+        await sdk.client.fetch<HttpTypes.StoreProductCategoryListResponse>(
+          `/store/product-categories`,
+          {
+            query: {
+              fields: "*category_children, *products",
+              handle,
+            },
+            next: { revalidate: 900 },
+          }
+        )
+      return product_categories[0]
+    },
+    FIFTEEN_MIN_MS
+  )
 }

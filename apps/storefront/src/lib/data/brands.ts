@@ -19,9 +19,11 @@ import {
   type PlpFilterState,
 } from "@/lib/util/plp-filters"
 import { sortProducts } from "@/lib/util/sort-products"
+import { getOrSetServerTtlCache } from "@/lib/util/server-ttl-cache"
 import { HttpTypes } from "@medusajs/types"
 
 const BRAND_PAGE_FETCH_LIMIT = 100
+const ONE_HOUR_MS = 60 * 60 * 1000
 
 async function listAllProductsForCountry(
   countryCode: string
@@ -58,24 +60,30 @@ export async function listBrands(
   countryCode: string = DEFAULT_COUNTRY_CODE,
   options?: { featured?: boolean }
 ): Promise<BrandSummary[]> {
-  const moduleBrands = await listStoreModuleBrands(options)
-  if (moduleBrands.length > 0) {
-    return moduleBrands.map((b) => ({
-      handle: b.handle,
-      name: b.name,
-      letter: getBrandLetter(b.name),
-      productCount: b.productCount,
-      sampleThumbnail: b.logo_url ?? null,
-      logo_url: b.logo_url ?? null,
-      description: b.description ?? null,
-      featured: Boolean(b.featured),
-      sort_order: b.sort_order,
-      accentIndex: getBrandAccentIndex(b.handle),
-    }))
-  }
+  return getOrSetServerTtlCache(
+    `brands:list:${countryCode}:${options?.featured ? "featured" : "all"}`,
+    async () => {
+      const moduleBrands = await listStoreModuleBrands(options)
+      if (moduleBrands.length > 0) {
+        return moduleBrands.map((b) => ({
+          handle: b.handle,
+          name: b.name,
+          letter: getBrandLetter(b.name),
+          productCount: b.productCount,
+          sampleThumbnail: b.logo_url ?? null,
+          logo_url: b.logo_url ?? null,
+          description: b.description ?? null,
+          featured: Boolean(b.featured),
+          sort_order: b.sort_order,
+          accentIndex: getBrandAccentIndex(b.handle),
+        }))
+      }
 
-  const products = await listAllProductsForCountry(countryCode)
-  return aggregateBrandsFromProducts(products)
+      const products = await listAllProductsForCountry(countryCode)
+      return aggregateBrandsFromProducts(products)
+    },
+    ONE_HOUR_MS
+  )
 }
 
 export async function getProductsByBrand(

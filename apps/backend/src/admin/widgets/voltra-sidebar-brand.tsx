@@ -110,10 +110,18 @@ const VOLTRASidebarBrandWidget = () => {
     role === "fulfillment_technician" ||
     role === "qc_manager";
 
+  const workshopUrl =
+    typeof window !== "undefined" &&
+    window.location.hostname !== "localhost" &&
+    window.location.hostname !== "127.0.0.1"
+      ? "https://voltra-new.vercel.app/admin/assembly"
+      : "http://localhost:8000/admin/assembly";
+
   return (
     <div className="px-3 pb-2">
       <div
         className="rounded-lg border px-3 py-2.5 text-white"
+        data-testid="sidebar-voltra-brand-logo"
         style={{
           background: "linear-gradient(135deg, #000000 0%, #0A0A0A 100%)",
           borderColor: "rgba(0, 229, 255, 0.45)",
@@ -121,18 +129,27 @@ const VOLTRASidebarBrandWidget = () => {
       >
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <span
-              className="inline-block h-2 w-2 rounded-full shrink-0"
-              style={{ backgroundColor: "#06B6D4" }}
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 64 64"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
               aria-hidden="true"
-            />
-            <span className="truncate text-xs font-semibold tracking-tight text-white">
+              className="shrink-0"
+            >
+              <path
+                d="M10 15H27L34 39L49 15H56L37 51H23L15 22L8 15H10Z"
+                fill="#00E5FF"
+              />
+            </svg>
+            <span className="truncate text-xs font-bold italic tracking-[0.04em] text-white">
               VOLTRA AU
             </span>
           </div>
           <span
             className="font-mono text-[10px] font-semibold uppercase"
-            style={{ color: "#22D3EE" }}
+            style={{ color: "#00E5FF" }}
           >
             AUD
           </span>
@@ -141,7 +158,7 @@ const VOLTRASidebarBrandWidget = () => {
         {role && (
           <div
             className="mt-1 truncate font-mono text-[10px] uppercase tracking-wider"
-            style={{ color: "#38BDF8" }}
+            style={{ color: "#33E8FF" }}
             data-testid="sidebar-staff-role"
           >
             Role: {role}
@@ -150,11 +167,11 @@ const VOLTRASidebarBrandWidget = () => {
 
         {canOpenWorkshop && (
           <a
-            href="http://localhost:8000/admin/assembly"
+            href={workshopUrl}
             target="_blank"
             rel="noreferrer"
             className="mt-1.5 inline-block text-[11px] font-medium hover:underline"
-            style={{ color: "#94A3B8" }}
+            style={{ color: "#9CA3AF" }}
           >
             Workshop QC Portal ↗
           </a>

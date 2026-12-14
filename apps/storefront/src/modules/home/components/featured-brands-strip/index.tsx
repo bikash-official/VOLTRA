@@ -38,7 +38,7 @@ export default function FeaturedBrandsStrip({
   return (
     <section
       aria-labelledby="featured-brands-heading"
-      className="bg-surface-page border-t border-border-subtle py-8 small:py-10"
+      className="bg-surface-page border-t border-border-subtle py-8 small:py-10 overflow-x-clip"
       data-testid="featured-brands-section"
     >
       <div className="content-container flex flex-col gap-5">

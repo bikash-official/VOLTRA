@@ -39,15 +39,16 @@ const VOLTRALoginHeaderWidget = () => {
   return (
     <div ref={rootRef} className="w-full flex flex-col items-center">
       <div
-        className="mb-3 flex h-[52px] w-[52px] items-center justify-center rounded-xl border shadow-sm"
+        className="mb-3 flex h-[54px] items-center gap-2.5 rounded-xl border px-4 shadow-sm"
+        data-testid="login-voltra-logo"
         style={{
           background: "#000000",
           borderColor: "rgba(0, 229, 255, 0.55)",
         }}
       >
         <svg
-          width="32"
-          height="32"
+          width="30"
+          height="30"
           viewBox="0 0 64 64"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -58,6 +59,12 @@ const VOLTRALoginHeaderWidget = () => {
             fill="#00E5FF"
           />
         </svg>
+        <span
+          className="text-base font-bold italic tracking-[0.06em]"
+          style={{ color: "#00E5FF" }}
+        >
+          VOLTRA
+        </span>
       </div>
 
       <div className="mb-4 text-center">

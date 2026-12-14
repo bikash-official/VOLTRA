@@ -35,7 +35,10 @@ export default async function PageLayout(props: {
   return (
     <SessionProvider session={session}>
       <WishlistSyncBridge />
-      <NavigationHeader currencyCode={region?.currency_code} />
+      <NavigationHeader
+        countryCode={countryCode}
+        currencyCode={region?.currency_code}
+      />
       <QuickLinkStrip />
       <AnnouncementBar
         currencyCode={region?.currency_code?.toUpperCase() || "AUD"}
@@ -46,7 +49,7 @@ export default async function PageLayout(props: {
 
       {props.children}
 
-      <Footer />
+      <Footer countryCode={countryCode} />
 
       <SessionFreeShippingNudge />
       <LiveChatMount />

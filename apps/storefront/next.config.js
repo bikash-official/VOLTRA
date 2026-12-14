@@ -125,9 +125,58 @@ const nextConfig = {
         source: "/:countryCode/products/:handle",
         headers: [{ key: "Vary", value: "Accept" }],
       },
+      {
+        source: "/_next/static/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/:asset(voltra-logo\\.svg|voltra-icon\\.svg|favicon\\.svg|manifest\\.webmanifest)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/api/storefront/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, s-maxage=60, stale-while-revalidate=300",
+          },
+        ],
+      },
+      {
+        source: "/:countryCode/(store|deals|brands|categories/:path*|collections/:path*|guides/:path*|blog/:path*)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, s-maxage=10, stale-while-revalidate=60",
+          },
+        ],
+      },
     ]
   },
   async rewrites() {
+    const proxyBackendOrigin = (
+      process.env.MEDUSA_BACKEND_URL || "https://d24snzp7x5wine.cloudfront.net"
+    ).replace(/\/$/, "")
+
     return {
       beforeFiles: [
         {
@@ -138,6 +187,30 @@ const nextConfig = {
           source: "/:countryCode/products/:handle([^/.]+)",
           has: [{ type: "header", key: "accept", value: ".*text/markdown.*" }],
           destination: "/:countryCode/products/:handle/markdown",
+        },
+      ],
+      afterFiles: [
+        // Unified single-domain reverse proxy for Operations Admin & APIs
+        // (runs after Next.js pages so /admin/assembly stays local to storefront)
+        {
+          source: "/app",
+          destination: `${proxyBackendOrigin}/app`,
+        },
+        {
+          source: "/app/:path*",
+          destination: `${proxyBackendOrigin}/app/:path*`,
+        },
+        {
+          source: "/admin/:path*",
+          destination: `${proxyBackendOrigin}/admin/:path*`,
+        },
+        {
+          source: "/store/:path*",
+          destination: `${proxyBackendOrigin}/store/:path*`,
+        },
+        {
+          source: "/auth/:path*",
+          destination: `${proxyBackendOrigin}/auth/:path*`,
         },
       ],
     }

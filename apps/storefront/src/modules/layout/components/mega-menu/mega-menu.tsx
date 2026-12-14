@@ -249,6 +249,7 @@ const MegaMenu = ({
 
         <LocalizedClientLink
           href="/deals"
+          prefetch={true}
           className="group relative inline-flex h-9 items-center rounded-control px-2.5 text-sm font-medium text-slate-200 hover:text-voltra-cyan transition-colors duration-micro whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan"
         >
           <span>Deals</span>
@@ -260,6 +261,7 @@ const MegaMenu = ({
 
         <LocalizedClientLink
           href="/brands"
+          prefetch={true}
           className="group relative inline-flex h-9 items-center rounded-control px-2.5 text-sm font-medium text-slate-200 hover:text-voltra-cyan transition-colors duration-micro whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan"
         >
           <span>All Brands &amp; Stores</span>
@@ -271,6 +273,7 @@ const MegaMenu = ({
 
         <LocalizedClientLink
           href="/store"
+          prefetch={true}
           className="group relative inline-flex h-9 items-center rounded-control px-2.5 text-sm font-medium text-slate-200 hover:text-voltra-cyan transition-colors duration-micro whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan"
         >
           <span>All Products</span>

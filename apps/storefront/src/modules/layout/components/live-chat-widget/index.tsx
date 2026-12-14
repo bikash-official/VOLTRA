@@ -91,7 +91,7 @@ export default function LiveChatWidget() {
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
-        aria-label="Open VOLTRA live chat (Tawk.to dev placeholder)"
+        aria-label="Live Chat Dev — Open VOLTRA support quick links"
         data-testid="live-chat-trigger"
         className="inline-flex h-11 items-center gap-2 rounded-full border border-voltra-cyan/40 bg-voltra-black px-4 text-xs font-semibold text-white shadow-lg hover:bg-voltra-dark transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-voltra-cyan"
       >

@@ -56,7 +56,7 @@ export default function NewArrivalsCarousel({
   return (
     <section
       aria-labelledby="new-arrivals-heading"
-      className="content-container py-8 small:py-12"
+      className="content-container py-8 small:py-12 overflow-x-clip"
       data-testid="new-arrivals-section"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}

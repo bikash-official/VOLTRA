@@ -5,7 +5,9 @@ import type {
 } from "@/lib/data/merchandising"
 import { PageTransition } from "@/lib/motion"
 import { getCollectionCampaignMeta } from "@/lib/util/collections"
+import { HOME_MEDIA } from "@/lib/util/home-media"
 import LocalizedClientLink from "@/modules/common/components/localized-client-link"
+import SafeImage from "@/modules/common/components/safe-image"
 import BundleCard from "@/modules/deals/components/bundle-card"
 import DealCountdown from "@/modules/deals/components/deal-countdown"
 import ProductPreview from "@/modules/products/components/product-preview"
@@ -54,7 +56,19 @@ export default function DealsTemplate({
       <div className="content-container flex flex-col gap-8">
         {/* Hero Banner */}
         <section className="rounded-card border border-border-subtle bg-gradient-to-br from-voltra-black via-voltra-dark to-voltra-elevated p-6 small:p-10 text-white shadow-card-rest overflow-hidden relative">
-          <div className="flex flex-col large:flex-row large:items-end justify-between gap-6">
+          <SafeImage
+            src={HOME_MEDIA.bannerFlashDeals.url}
+            alt={HOME_MEDIA.bannerFlashDeals.alt}
+            fill
+            priority
+            sizes="(max-width: 1023px) 100vw, 1280px"
+            className="object-cover opacity-25"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-voltra-black/95 via-voltra-black/80 to-voltra-black/65"
+          />
+          <div className="relative z-10 flex flex-col large:flex-row large:items-end justify-between gap-6">
             <div className="max-w-2xl flex flex-col gap-3">
               <div className="inline-flex items-center gap-2 rounded-full border border-voltra-cyan/35 bg-voltra-cyan/10 px-3 py-1 w-fit font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-voltra-cyan">
                 <Tag className="w-3.5 h-3.5" aria-hidden="true" />

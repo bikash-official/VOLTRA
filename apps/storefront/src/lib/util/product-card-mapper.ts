@@ -1,4 +1,9 @@
 import type { StorefrontVariantAvailability } from "@/lib/data/inventory"
+import {
+  getProductPhotoAngles,
+  isTestSvgAsset,
+  optimizeUnsplashUrl,
+} from "@/lib/util/home-media"
 import { getProductPrice } from "@/lib/util/get-product-price"
 import { getTaxDisplayLabel } from "@/lib/util/money"
 import { resolvePriceDrop } from "@/lib/util/price-history"
@@ -133,11 +138,20 @@ export function mapStoreProductToCardProps(
       ? variantMeta.warranty_months
       : null
 
+  const rawThumbnail = product.thumbnail ?? product.images?.[0]?.url ?? null
+  const primaryPhoto = getProductPhotoAngles(product)[0]
+  const resolvedThumbnail =
+    rawThumbnail && !isTestSvgAsset(rawThumbnail)
+      ? rawThumbnail
+      : primaryPhoto?.url
+      ? optimizeUnsplashUrl(primaryPhoto.url, 600, 72)
+      : rawThumbnail
+
   return {
     id: product.id,
     title: product.title,
     handle: product.handle,
-    thumbnail: product.thumbnail ?? product.images?.[0]?.url ?? null,
+    thumbnail: resolvedThumbnail,
     brand: brandName,
     sku: purchasableVariant?.sku ?? variants[0]?.sku ?? null,
     formattedPrice: cheapestPrice?.calculated_price ?? null,

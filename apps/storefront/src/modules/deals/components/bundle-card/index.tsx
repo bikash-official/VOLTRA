@@ -50,7 +50,7 @@ export default function BundleCard({
     >
       <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-2">
-          <span className="rounded-full bg-voltra-cyan/15 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-voltra-cyan-hover">
+          <span className="rounded-full bg-voltra-cyan/15 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-voltra-cyan-text">
             HARDWARE BUNDLE
           </span>
           {bundle.pricing.savingsPercent > 0 && (

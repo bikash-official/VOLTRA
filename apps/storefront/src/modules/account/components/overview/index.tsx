@@ -38,7 +38,7 @@ const Overview = ({
       {/* Account Greeting Header */}
       <div className="rounded-card border border-border-subtle bg-surface-page p-5 small:p-6 shadow-card-rest flex flex-col tablet:flex-row tablet:items-center justify-between gap-3">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-voltra-cyan-hover font-semibold">
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-voltra-cyan-text font-semibold">
             {company ? "B2B Corporate Account" : "Customer Dashboard"}
           </p>
           <h1
@@ -91,7 +91,7 @@ const Overview = ({
               <span className="font-mono uppercase tracking-wider font-semibold">
                 Spending Limit
               </span>
-              <ShieldCheck className="w-4 h-4 text-voltra-cyan-hover" />
+              <ShieldCheck className="w-4 h-4 text-voltra-cyan-text" />
             </div>
             <p
               className="text-lg font-bold font-mono tabular-nums text-voltra-dark"
